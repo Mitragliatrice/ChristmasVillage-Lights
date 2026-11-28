@@ -63,7 +63,9 @@ Decided in the planning conversation on 2026-11-27. Each item says what we chose
   - **Front face (lit side):** printed white to bounce light forward. Strip channels, pixel arms/brackets,
     side "wings" that wrap row ends forward toward side windows, slide-in baffles.
   - **Back face (dark side):** XIAO pocket, antenna flag, wire routing, USB-C exit, house name label.
-- Backs of houses are the dark side. Back windows (if any) may stay dark or leak a little light.
+- Backs of houses are the dark side. Back windows are not lit individually. **Light leaking out the back is
+  fine** (decided 2026-11-28 on the Victorian, whose back is fully windowed); only bleed between rooms on the
+  front matters.
 - **L-foot** keeps the panel standing (not a full base plate).
 - **Baffles are optional** per house (`rooms` parameter). One-room buildings get none and use 2 to 3 pixels
   spread wide as a single segment.
@@ -109,7 +111,8 @@ Decided in the planning conversation on 2026-11-27. Each item says what we chose
   - **Baffles:** printed flat, white / black / white sandwich, 0.8 mm each (2.4 mm total). The black core
     blocks room-to-room bleed; the white faces bounce light out each room's windows. Fallback: solid black
     2 mm (slightly dimmer rooms).
-  - **Panel:** printed back-face down. Bottom ~1.5 mm black (blocks light out the back, hides electronics),
+  - **Panel:** printed back-face down. Bottom ~1.5 mm black (hides electronics; blocking light out the back
+    is no longer required, see above),
     everything above white (front skin, channels, arms, wings grow upward without supports). This also sets
     the panel's print orientation. The label on the black back face is painted white in the slicer.
   - Some bleed (mostly around baffle edges where they meet the ceramic) is accepted for the first rounds.

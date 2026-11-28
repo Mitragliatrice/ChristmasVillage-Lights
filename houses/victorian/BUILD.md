@@ -84,9 +84,8 @@ Heights are from the table, window centers. x is from the main facade's left cor
 - Turret windows on both levels at the right end (the turret is at the house's back-left corner).
 - Main back wall ~153 mm wide, ~181 with the turret (photo, tape along the base).
 
-**The back-wall panel blocks all of these.** PLAN puts the panel just inside the back wall with a black back
-face, so the back windows stay dark. That's fine if the Victorian's back faces a wall in the display, and a
-real design change if it doesn't. Open question 0.
+**Decided (Colton, 2026-11-28):** the back windows aren't lit individually, and light leaking out the back
+is fine. Only bleed between the front rooms (across the baffles) matters.
 
 **Gable peaks:** the dark triangles under each gable's top bracket look like painted brick, not openings.
 Confirm.
@@ -159,9 +158,6 @@ the segments above go into it.
 
 ## Open questions
 
-0. **Back windows: keep dark or light?** Keeping them dark follows PLAN as written. Lighting them means a
-   different module layout for this house (for example a center panel with pixels facing both ways), which
-   changes a PLAN decision, so it's Colton's call.
 1. **USB exit.** No cord notch is visible, and the rim sits flat on the table. A cable under the rim would
    rock the house. Options: a thin printed riser frame under the rim with a cable slot (loose, nothing
    attached to the ceramic), or a flat USB cable under the back edge. Needs Colton's call after checking
