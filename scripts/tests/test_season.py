@@ -48,18 +48,39 @@ def test_calendar_uses_date_nights_and_nightly_elsewhere():
 
 def test_timers_cover_season_with_right_playlists():
     c = _compiled()
-    ranges = [((t["start"]["mon"], t["start"]["day"]), (t["end"]["mon"], t["end"]["day"]), t["macro"])
+    ranges = [((t["start"]["mon"], t["start"]["day"]), (t["end"]["mon"], t["end"]["day"]), t["macro"], t["dow"])
               for t in c.timers]
+    wk, we = c.playlists["nightly"], c.playlists["weekend"]
     assert ranges == [
-        ((11, 25), (12, 23), c.playlists["nightly"]),
-        ((12, 24), (12, 24), c.playlists["12-24"]),
-        ((12, 25), (12, 25), c.playlists["12-25"]),
-        ((12, 26), (12, 31), c.playlists["nightly"]),
-        ((1, 1), (1, 6), c.playlists["nightly"]),
+        ((11, 25), (12, 23), wk, 0b1001111), ((11, 25), (12, 23), we, 0b0110000),
+        ((12, 24), (12, 24), c.playlists["12-24"], 127),
+        ((12, 25), (12, 25), c.playlists["12-25"], 127),
+        ((12, 26), (12, 31), wk, 0b1001111), ((12, 26), (12, 31), we, 0b0110000),
+        ((1, 1), (1, 6), wk, 0b1001111), ((1, 1), (1, 6), we, 0b0110000),
     ]
+    assert len(c.timers) == season.MAX_TIMERS
     assert (c.timers[0]["hour"], c.timers[0]["min"]) == (16, 30)
-    assert (c.timers[2]["hour"], c.timers[2]["min"]) == (6, 0)
-    assert all(t["dow"] == 127 and t["en"] == 1 for t in c.timers)
+    assert (c.timers[3]["hour"], c.timers[3]["min"]) == (6, 0)
+    assert all(t["en"] == 1 for t in c.timers)
+
+
+def test_weekend_story_on_fridays_and_saturdays():
+    house = _vic()
+    c = season.compile_house(house, storylib.load_story(house), _season(), year=2026)
+    by_date = {d: n.key for d, n in c.calendar}
+    assert by_date[dt.date(2026, 12, 4)] == "weekend"    # Friday
+    assert by_date[dt.date(2026, 12, 5)] == "weekend"    # Saturday
+    assert by_date[dt.date(2026, 12, 6)] == "nightly"    # Sunday
+    assert by_date[dt.date(2026, 12, 24)] == "12-24"     # Thursday, but Christmas Eve wins
+
+
+def test_no_weekend_story_means_one_timer_per_run(tmp_path):
+    house = _vic()
+    p = tmp_path / "story.yaml"
+    p.write_text('house: victorian\nnightly:\n  - {at: "17:00", rooms: {all: warm}}\n'
+                 '  - {at: "23:00", rooms: {all: off}}\n')
+    c = season.compile_house(house, storylib.load_story(house, p), _season(), year=2026)
+    assert [t["dow"] for t in c.timers] == [127] * 4   # Nov 25-Dec 23, Dec 24 (Santa), Dec 25-31, Jan 1-6
 
 
 def test_playlist_timing_matches_story():
@@ -88,10 +109,16 @@ def test_santa_flash_only_on_christmas_eve_and_offset_by_position():
 
 
 def test_santa_night_without_its_own_story_gets_a_copy_of_nightly():
-    c = _compiled(santa={"date": "12-20", "at": "24:00", "duration": 20, "flash": 1.5})
-    assert "12-20" in c.playlists
-    by_date = {season.mmdd(d): n.key for d, n in c.calendar}
-    assert by_date["12-20"] == "12-20" and by_date["12-19"] == "nightly"
+    house = _vic()
+    s = _season(end="12-31", santa={"date": "12-19", "at": "24:00", "duration": 20, "flash": 1.5})
+    st = storylib.load_story(house)
+    st.dates = {}
+    c = season.compile_house(house, st, s, year=2026)
+    assert "12-19" in c.playlists
+    by_date = {season.mmdd(d): n for d, n in c.calendar}
+    assert by_date["12-19"].key == "12-19"
+    assert by_date["12-19"].name == "weekend nights + Santa"     # Dec 19 2026 is a Saturday
+    assert by_date["12-18"].key == "weekend"
 
 
 def test_effect_names_become_board_ids():
@@ -174,3 +201,11 @@ def test_wall_clock_after_midnight_uses_previous_nights_story():
     tl = show.story_show(houses, clock="wall", now_minutes=30, date="12-24", season=_season(), log=lambda m: None)
     future = [e for e in tl.sorted() if e.t > 0]
     assert future and "1:00 AM" in future[0].label
+
+
+def test_show_preview_weekend():
+    houses = [_vic()]
+    tl = show.story_show(houses, date="weekend", season=_season(), log=lambda m: None)
+    assert any("neighbors" in e.label for e in tl.events)
+    tl = show.story_show(houses, date="nightly", season=_season(), log=lambda m: None)
+    assert not any("neighbors" in e.label for e in tl.events)

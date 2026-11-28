@@ -106,6 +106,7 @@ scripts or this guide if any are wrong:
 - [ ] Segments survive a power cycle (boot preset 1).
 - [ ] `season.py victorian` reports no read-back problems: confirms `POST /upload` writes presets.json, and the
       `timers.ins` keys (`hour`, `min`, `macro`, `dow`, `start`/`end` `mon`/`day`), 8 timer slots, and NTP time
-      zone index 6 = US Mountain. Check Config → Time & Macros shows the timers with their date ranges.
+      zone index 6 = US Mountain, and the `dow` weekday bits (bit 0 = Monday ... bit 6 = Sunday: a weekend
+      timer should show only Fri and Sat checked). Check Config → Time & Macros shows the timers with their date ranges.
 - [ ] Set the board's clock a minute before a scene (or edit a timer to fire in 2 minutes) and watch the playlist
       step through scenes.

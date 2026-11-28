@@ -46,12 +46,15 @@ list of looks: `houses/_template/story.yaml`.
 
 The season (late Nov to early Jan) runs on the boards themselves: `season.py` turns each story into WLED
 presets, playlists and dated timers, so no computer stays on. Christmas Eve and Christmas Day can have their
-own stories (`dates:` in story.yaml), and Santa's sweep (`village.yaml` `season.santa`) is added to Christmas Eve.
+own stories (`dates:` in story.yaml), weekend nights can have a later one (`weekend:`, Fri + Sat by default),
+and Santa's sweep (`village.yaml` `season.santa`) is added to Christmas Eve. Each board has 8 timers;
+`season.py --dry-run` shows how many a house uses.
 
 ```bash
 python scripts/season.py --dry-run                          # the season calendar for every house
 python scripts/season.py victorian                          # load it onto the board
 python scripts/show.py story victorian --dry-run --date 12-24   # preview one night
+python scripts/show.py story victorian --dry-run --date weekend # the weekend story
 python scripts/show.py story victorian --dry-run            # one story hour = 60 s
 python scripts/show.py story --hour 20                      # whole village, faster
 python scripts/show.py story --clock wall                   # real times of day; catches up if started late

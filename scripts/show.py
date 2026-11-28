@@ -176,7 +176,13 @@ def story_show(houses, hour: float = 60.0, clock: str = "compressed", now_minute
             today -= _dt.timedelta(days=1)
         if date is None:
             date = f"{today.month:02d}-{today.day:02d}"
-    nights = [(house, st.night_for(date)) for house, st in loaded]
+    weekend = date == "weekend"
+    if date and date not in ("weekend", "nightly"):
+        import season as seasonlib
+        y = seasonlib.season_year()
+        d = _dt.date(y if int(date[:2]) >= 7 else y + 1, int(date[:2]), int(date[3:]))
+        weekend = seasonlib.is_weekend(d, season or vlib.DEFAULT_SEASON)
+    nights = [(house, st.night_for(date, weekend=weekend)) for house, st in loaded]
     if clock == "wall":
         origin, scale = now_minutes, 60.0
     else:
@@ -300,7 +306,8 @@ class Player:
 def build(show: str, houses, args) -> Timeline:
     if show == "story":
         now = storylib.parse_clock(args.now) if args.now else None
-        date = storylib.parse_mmdd(args.date) if args.date else None
+        date = args.date if args.date in ("weekend", "nightly") else (
+            storylib.parse_mmdd(args.date) if args.date else None)
         return story_show(houses, hour=args.hour, clock=args.clock, now_minutes=now, date=date,
                           season=args.season)
     if show == "santa":
@@ -323,7 +330,8 @@ def main(argv=None) -> int:
     p.add_argument("--hour", type=float, default=60.0, help="story: real seconds per story hour (compressed)")
     p.add_argument("--clock", choices=["compressed", "wall"], default="compressed",
                    help="story: compressed time, or real times of day")
-    p.add_argument("--date", help="story: which night (MM-DD, e.g. 12-24); default nightly, or today with --clock wall")
+    p.add_argument("--date", help="story: which night: MM-DD (e.g. 12-24), 'weekend' or 'nightly'; default nightly, "
+                        "or today with --clock wall")
     p.add_argument("--now", help="story --clock wall: pretend it is this time (HH:MM), for dry runs")
     p.add_argument("--realtime", action="store_true", help="with --dry-run, wait real time between steps")
     args = p.parse_args(argv)

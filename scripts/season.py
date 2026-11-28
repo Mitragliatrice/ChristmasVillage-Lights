@@ -56,15 +56,23 @@ class Compiled:
     timers: list[dict]
     calendar: list[tuple[dt.date, storylib.Night]]
     playlists: dict[str, int] = field(default_factory=dict)  # night key -> playlist preset id
+    timer_labels: list[tuple] = field(default_factory=list)  # (start, end, label, night) per timer
     notes: list[str] = field(default_factory=list)
 
 
-def season_dates(start: str, end: str) -> list[dt.date]:
-    """Every date from start to end (MM-DD), wrapping past New Year. Uses a fixed non-leap year."""
-    s = dt.date(2001, *map(int, storylib.parse_mmdd(start).split("-")))
-    e = dt.date(2001, *map(int, storylib.parse_mmdd(end).split("-")))
+def season_year(today: dt.date | None = None) -> int:
+    """The year the season starts in: this year from July on, otherwise last year (we're in January)."""
+    today = today or dt.date.today()
+    return today.year if today.month >= 7 else today.year - 1
+
+
+def season_dates(start: str, end: str, year: int | None = None) -> list[dt.date]:
+    """Every date from start to end (MM-DD), wrapping past New Year."""
+    year = year or season_year()
+    s = dt.date(year, *map(int, storylib.parse_mmdd(start).split("-")))
+    e = dt.date(year, *map(int, storylib.parse_mmdd(end).split("-")))
     if e < s:
-        e = e.replace(year=2002)
+        e = e.replace(year=year + 1)
     days = (e - s).days + 1
     return [s + dt.timedelta(days=i) for i in range(days)]
 
@@ -73,14 +81,21 @@ def mmdd(d: dt.date) -> str:
     return f"{d.month:02d}-{d.day:02d}"
 
 
-def nights_with_santa(story: storylib.Story, season: dict) -> dict[str, storylib.Night]:
-    """story nights keyed by 'nightly' / MM-DD. If Santa's date has no night of its own, it gets a copy
-    of the nightly scenes so the flash can be added to that one night only."""
+def is_weekend(d: dt.date, season: dict) -> bool:
+    return storylib.WEEKDAYS[d.weekday()] in [str(x).lower()[:3] for x in season.get("weekend_nights", [])]
+
+
+def nights_with_santa(story: storylib.Story, season: dict, year: int | None = None) -> dict[str, storylib.Night]:
+    """story nights keyed by 'nightly' / 'weekend' / MM-DD. If Santa's date has no night of its own, it gets
+    a copy of that date's regular night (weeknight or weekend, for this year) so the flash is added there only."""
     nights = {n.key: n for n in story.nights()}
     santa = season.get("santa") or {}
     date = santa.get("date")
     if date and date not in nights:
-        nights[date] = storylib.Night(date, "every night + Santa", story.nightly.scenes)
+        year = year or season_year()
+        d = dt.date(year if int(date[:2]) >= 7 else year + 1, int(date[:2]), int(date[3:]))
+        base = story.night_for(None, weekend=is_weekend(d, season))
+        nights[date] = storylib.Night(date, f"{base.name} + Santa", base.scenes)
     return nights
 
 
@@ -94,9 +109,10 @@ def _resolve_fx(payload: dict, fx_ids: dict[str, int]) -> dict:
 
 
 def compile_house(house: vlib.House, story: storylib.Story, season: dict,
-                  fx_ids: dict[str, int] | None = None) -> Compiled:
+                  fx_ids: dict[str, int] | None = None, year: int | None = None) -> Compiled:
     fx_ids = fx_ids or dict(storylib.FX_FALLBACK_IDS)
-    nights = nights_with_santa(story, season)
+    year = year or season_year()
+    nights = nights_with_santa(story, season, year)
     santa = season.get("santa") or {}
     presets: dict[str, dict] = {"0": {}}
 
@@ -115,7 +131,8 @@ def compile_house(house: vlib.House, story: storylib.Story, season: dict,
         next_id += 1
         return next_id - 1
 
-    for key in ["nightly"] + sorted(k for k in nights if k != "nightly"):
+    regular = [n.key for n in story.regular_nights()]
+    for key in regular + sorted(k for k in nights if k not in regular):
         night = nights[key]
         base = night.start
         events: list[tuple[int, int, int]] = []  # (t tenths after the first scene, preset id, transition)
@@ -162,32 +179,49 @@ def compile_house(house: vlib.House, story: storylib.Story, season: dict,
                      "playlist": {"ps": ps, "dur": durs, "transition": trans, "repeat": 1, "end": last_pid}})
         out.playlists[key] = pl_id
 
-    # Which night runs on each date of the season.
-    dates = season_dates(season["start"], season["end"])
-    out.calendar = [(d, nights.get(mmdd(d), nights["nightly"])) for d in dates]
+    # Which night runs on each date of the season (real weekdays for this season's year).
+    dates = season_dates(season["start"], season["end"], year)
+    out.calendar = [(d, nights.get(mmdd(d)) or story.night_for(None, weekend=is_weekend(d, season)))
+                    for d in dates]
     for (d, night), (_, nxt) in zip(out.calendar, out.calendar[1:]):
         if night.end - DAY > nxt.start:
-            raise SeasonError(f"{house.slug}: the {night.key} night on {mmdd(d)} runs until "
+            raise SeasonError(f"{house.slug}: the {night.name} story on {mmdd(d)} runs until "
                               f"{storylib.format_clock(night.end)}, past the next night's start "
                               f"({storylib.format_clock(nxt.start)})")
 
-    # Group consecutive dates that run the same night into timer ranges (split at New Year).
-    ranges: list[list] = []
-    for d, night in out.calendar:
-        if ranges and ranges[-1][2] == night.key and ranges[-1][1].year == d.year \
-                and (d - ranges[-1][1]).days == 1:
-            ranges[-1][1] = d
+    # Timers: one per special date, and for each run of regular dates (split at New Year) one timer, or two
+    # weekday-masked timers (weeknights / weekend) when the story has a weekend version.
+    special = {k for k in nights if k not in regular}
+    runs: list[list] = []
+    for d in dates:
+        key = mmdd(d) if mmdd(d) in special else "regular"
+        if runs and runs[-1][2] == key == "regular" and runs[-1][1].year == d.year:
+            runs[-1][1] = d
         else:
-            ranges.append([d, d, night.key])
-    for start, end, key in ranges:
+            runs.append([d, d, key])
+    wk_mask = storylib.weekday_mask(season.get("weekend_nights", []))
+    all_days = 0b1111111
+
+    def timer(start, end, key, dow, label):
         night = nights[key]
         out.timers.append({"en": 1, "hour": night.start // 60, "min": night.start % 60,
-                           "macro": out.playlists[key], "dow": 127,
+                           "macro": out.playlists[key], "dow": dow,
                            "start": {"mon": start.month, "day": start.day},
                            "end": {"mon": end.month, "day": end.day}})
+        out.timer_labels.append((start, end, label, night))
+
+    for start, end, key in runs:
+        if key != "regular":
+            timer(start, end, key, all_days, nights[key].name)
+        elif story.weekend and wk_mask:
+            timer(start, end, "nightly", all_days & ~wk_mask, f"weeknights ({_days(all_days & ~wk_mask)})")
+            timer(start, end, "weekend", wk_mask, f"weekend ({_days(wk_mask)})")
+        else:
+            timer(start, end, "nightly", all_days, "every night")
     if len(out.timers) > MAX_TIMERS:
         raise SeasonError(f"{house.slug}: needs {len(out.timers)} timers, WLED has {MAX_TIMERS}. "
-                          "Use fewer special dates or a shorter season.")
+                          "Use fewer special dates, or a season that ends by Dec 31 (each run of regular "
+                          "nights takes 2 timers with a weekend story, and New Year splits a run).")
     return out
 
 
@@ -200,18 +234,16 @@ def timer_cfg(compiled: Compiled, timezone: str) -> dict:
     return {"timers": {"ins": ins}, "if": {"ntp": {"en": True, "tz": WLED_TIMEZONES[timezone]}}}
 
 
+def _days(mask: int) -> str:
+    names = [d.capitalize() for i, d in enumerate(storylib.WEEKDAYS) if mask >> i & 1]
+    return ", ".join(names)
+
+
 def print_calendar(compiled: Compiled, log=print) -> None:
-    log(f"{compiled.slug}: {len(compiled.presets) - 1} presets, {len(compiled.timers)} timers")
-    rows, prev = [], None
-    for d, night in compiled.calendar:
-        if prev and prev[2] == night.key and (d - prev[1]).days == 1:
-            prev[1] = d
-        else:
-            prev = [d, d, night.key, night]
-            rows.append(prev)
-    for start, end, key, night in rows:
+    log(f"{compiled.slug}: {len(compiled.presets) - 1} presets, {len(compiled.timers)} of {MAX_TIMERS} timers")
+    for start, end, label, night in compiled.timer_labels:
         span = start.strftime("%b %d") + ("" if start == end else " - " + end.strftime("%b %d"))
-        log(f"  {span:<17} {night.name:<22} {storylib.format_clock(night.start)} to "
+        log(f"  {span:<17} {label:<38} {storylib.format_clock(night.start)} to "
             f"{storylib.format_clock(night.end)}, {len(night.scenes)} scenes")
     for note in compiled.notes:
         log(f"  {note}")

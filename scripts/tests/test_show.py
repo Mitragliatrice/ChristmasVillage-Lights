@@ -158,7 +158,7 @@ def test_story_show_compressed_timing():
 
 def test_story_show_wall_clock_catches_up():
     houses = vlib.resolve_addresses([_vic()], {})
-    tl = show.story_show(houses, clock="wall", now_minutes=21 * 60, log=lambda m: None)
+    tl = show.story_show(houses, clock="wall", now_minutes=21 * 60, date="nightly", log=lambda m: None)
     past = [e for e in tl.sorted() if e.t == 0]
     assert len(past) == 7                     # 4:30 PM .. 8:30 PM all applied at once, in order
     assert [e.seq for e in past] == sorted(e.seq for e in past)

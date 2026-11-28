@@ -5,7 +5,7 @@
 
 house: victorian
 
-# Every night of the season (Nov 25 - Jan 6) except the dates below.
+# Weeknights (Sun-Thu) of the season, except the dates below.
 nightly:
   - at: "16:30"
     name: dusk, the turret lamp is lit
@@ -76,6 +76,68 @@ nightly:
       turret: {look: lamp, bri: 60}
 
   - at: "25:00"
+    name: the watcher falls asleep
+    fade: 20
+    rooms:
+      turret: off
+
+# Friday and Saturday nights (village.yaml season.weekend_nights): neighbors visit, everyone stays up later.
+weekend:
+  - at: "16:30"
+    name: dusk, the turret lamp is lit
+    fade: 8
+    rooms:
+      turret: {look: lamp, bri: 110}
+  - at: "17:00"
+    name: everyone home
+    rooms:
+      family: warm
+  - at: "18:00"
+    name: a late, slow supper
+    fade: 6
+    rooms:
+      dining: candle
+      family: dim
+  - at: "19:00"
+    name: the neighbors come over
+    fade: 6
+    rooms:
+      dining: off
+      family: bright
+  - at: "21:00"
+    name: children upstairs, late for once
+    rooms:
+      bed_center: lamp
+  - at: "21:30"
+    name: children's lights out
+    fade: 10
+    rooms:
+      bed_center: nightlight
+      bed_left: {look: candle, bri: 140}
+  - at: "22:30"
+    name: grandmother's candle out
+    fade: 6
+    rooms:
+      bed_left: off
+  - at: "23:00"
+    name: the neighbors go home, fire for two
+    fade: 10
+    rooms:
+      family: fireplace
+  - at: "23:30"
+    name: parents go up
+    fade: 15
+    rooms:
+      family: off
+      bed_right: lamp
+  - at: "24:00"
+    name: parents asleep, only the turret watch left
+    fade: 10
+    rooms:
+      bed_right: off
+      bed_center: off
+      turret: {look: lamp, bri: 60}
+  - at: "25:30"
     name: the watcher falls asleep
     fade: 20
     rooms:

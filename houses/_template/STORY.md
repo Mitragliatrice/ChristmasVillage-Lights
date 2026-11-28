@@ -11,10 +11,14 @@ scenes, and `python scripts/show.py story <slug>` plays it. When the story chang
 |---|---|---|
 | | | |
 
-## Every night
+## Weeknights (Sunday to Thursday)
 
 The nightly story, scene by scene, with a story-clock time for each. Keep it to what the windows can show.
-It repeats every night of the season (late November to early January).
+It repeats every weeknight of the season (late November to early January).
+
+## Weekend nights (Friday and Saturday)
+
+Optional: how weekends differ (later bedtimes, visitors). Leave out to use the weeknight story every night.
 
 ## Christmas Eve and Christmas Day
 

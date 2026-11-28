@@ -5,8 +5,8 @@ are all placeholders to react to. `story.yaml` is the same story as timed scenes
 `python scripts/season.py victorian` loads the whole December season onto the board (preview any night with
 `python scripts/show.py story victorian --dry-run --date 12-24`).
 
-The season runs from Nov 25 to Jan 6 (`village.yaml` `season:`). The nightly story repeats every night;
-Christmas Eve and Christmas Day have their own.
+The season runs from Nov 25 to Jan 6 (`village.yaml` `season:`). One story repeats on weeknights (Sunday to
+Thursday), a later one on weekend nights (Friday and Saturday), and Christmas Eve and Christmas Day have their own.
 
 ## Who lives here
 
@@ -30,7 +30,7 @@ From the BUILD.md pixel map (16 pixels, with side-aimed wing pixels). Segment na
 | `bed_left` (upstairs left gable) | 12-13 | Grandmother's room | Candle look. |
 | `turret` (back-left) | 14-15 | The watcher's lookout | One pixel per level (14 lower, 15 upper). First lit at dusk, last out at night. |
 
-## Every night
+## Weeknights (Sunday to Thursday)
 
 | Story time | Scene | What the windows show |
 |---|---|---|
@@ -46,6 +46,24 @@ From the BUILD.md pixel map (16 pixels, with side-aimed wing pixels). Segment na
 | 10:30 PM | Parents asleep | Parents' room dark |
 | 11:00 PM | Only the turret watch is left | Nightlight off, turret lamp low |
 | 1:00 AM | The watcher falls asleep | Turret fades out |
+
+## Weekend nights (Friday and Saturday)
+
+Neighbors visit and everyone stays up about an hour later.
+
+| Story time | Scene | What the windows show |
+|---|---|---|
+| 4:30 PM | Turret lamp lit | Turret, low lamp |
+| 5:00 PM | Everyone home | Family room warm |
+| 6:00 PM | A late, slow supper | Dining candle, family dims |
+| 7:00 PM | The neighbors come over | Family room bright, dining dark |
+| 9:00 PM | Children upstairs, late for once | Children's room lamp |
+| 9:30 PM | Children's lights out | Nightlight; grandmother's candle |
+| 10:30 PM | Grandmother's candle out | Her room dark |
+| 11:00 PM | Neighbors go home | Family room fireplace |
+| 11:30 PM | Parents go up | Family fades, parents' lamp |
+| 12:00 AM | Parents asleep | Only the turret, low |
+| 1:30 AM | The watcher falls asleep | House dark |
 
 ## Christmas Eve
 
@@ -99,7 +117,7 @@ The one day the house lights up in the morning.
    Do they have a name?
 2. Who sleeps in which bedroom? Is the turret a person's lookout, a study, a sewing room?
 3. ~~Real time or a compressed loop?~~ Decided 2026-11-28: real times of day all season, run by the board itself.
-4. ~~Same story every night?~~ Decided: the same every night, except Christmas Eve and Christmas Day.
+4. ~~Same story every night?~~ Decided: a weeknight story and a weekend story, plus Christmas Eve and Christmas Day.
 5. Is the Christmas Eve / Christmas Day version above right? (Morning lights on Christmas Day, the children
    peeking after Santa.)
 6. Season dates: Nov 25 to Jan 6 in `village.yaml`. Change to when the village actually goes up and comes down.

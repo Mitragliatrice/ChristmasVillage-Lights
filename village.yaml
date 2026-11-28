@@ -19,6 +19,7 @@ season:
   start: "11-25"             # first night stories run (the village goes up around Dec 1)
   end: "01-06"               # last night
   timezone: US-MST           # WLED time zone (Mountain, with daylight saving); boards get time over WiFi (NTP)
+  weekend_nights: [fri, sat] # nights that play a house's `weekend` story (a night belongs to the day it starts)
   santa:                     # the village-wide sweep, compiled into every house's story for that night
     date: "12-24"            # night it happens (a night belongs to the date it starts on)
     at: "24:00"              # story clock: midnight

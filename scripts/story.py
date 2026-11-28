@@ -6,15 +6,17 @@ timed scenes). show.py plays story.yaml, so the lights follow the story.
 story.yaml shape (see houses/_template/story.yaml):
 
     house: victorian
-    nightly:                 # every night of the season, unless `dates` replaces that night
+    nightly:                 # every night of the season, unless `weekend` or `dates` replaces that night
       - at: "17:45"          # story clock, HH:MM. After midnight keep counting: "24:30" = 12:30 AM
         name: supper
         fade: 6              # seconds, optional (default 4)
         rooms:               # segment name (or "all") -> look name, or {look: ..., bri: ..., color: ...}
           dining: candle
           family: {look: warm, bri: 120}
+    weekend:                 # optional: Friday and Saturday nights (village.yaml season.weekend_nights)
+      - at: ...
     dates:
-      "12-24":               # MM-DD: this night's scenes replace the nightly ones
+      "12-24":               # MM-DD: this night's scenes replace the nightly/weekend ones
         name: Christmas Eve
         scenes: [...]
 
@@ -83,16 +85,24 @@ class Story:
     nightly: Night
     dates: dict[str, Night] = field(default_factory=dict)
     path: Path | None = None
+    weekend: Night | None = None
 
     @property
     def scenes(self) -> list[Scene]:
         return self.nightly.scenes
 
-    def night_for(self, mmdd: str | None) -> Night:
-        return self.dates.get(mmdd, self.nightly) if mmdd else self.nightly
+    def night_for(self, mmdd: str | None, weekend: bool = False) -> Night:
+        if mmdd and mmdd in self.dates:
+            return self.dates[mmdd]
+        if weekend and self.weekend:
+            return self.weekend
+        return self.nightly
+
+    def regular_nights(self) -> list[Night]:
+        return [self.nightly] + ([self.weekend] if self.weekend else [])
 
     def nights(self) -> list[Night]:
-        return [self.nightly] + [self.dates[k] for k in sorted(self.dates)]
+        return self.regular_nights() + [self.dates[k] for k in sorted(self.dates)]
 
 
 def parse_mmdd(text) -> str:
@@ -181,14 +191,18 @@ def load_story(house: vlib.House, path: Path | None = None) -> Story | None:
     if data.get("house", house.slug) != house.slug:
         raise StoryError(f"{path}: says house {data.get('house')!r}, expected {house.slug!r}")
     nightly_raw = data.get("nightly", data.get("scenes"))
-    nightly = Night("nightly", "every night", _parse_scenes(house, nightly_raw, "nightly"))
+    nightly = Night("nightly", "weeknights" if data.get("weekend") else "every night",
+                    _parse_scenes(house, nightly_raw, "nightly"))
+    weekend = None
+    if data.get("weekend"):
+        weekend = Night("weekend", "weekend nights", _parse_scenes(house, data["weekend"], "weekend"))
     dates = {}
     for key, raw in (data.get("dates") or {}).items():
         mmdd = parse_mmdd(key)
         if isinstance(raw, list):
             raw = {"scenes": raw}
         dates[mmdd] = Night(mmdd, str(raw.get("name") or mmdd), _parse_scenes(house, raw.get("scenes"), mmdd))
-    return Story(house.slug, nightly, dates, path)
+    return Story(house.slug, nightly, dates, path, weekend)
 
 
 def room_states(house: vlib.House, scenes: list[Scene], minutes: float) -> dict[str, dict]:
@@ -239,3 +253,17 @@ def santa_payload(house: vlib.House) -> dict:
 def describe(scene: Scene) -> str:
     parts = [f"{room}={look['_look']}" for room, look in scene.rooms.items()]
     return f"{scene.name} ({', '.join(parts)})" if parts else scene.name
+
+
+WEEKDAYS = ["mon", "tue", "wed", "thu", "fri", "sat", "sun"]
+
+
+def weekday_mask(days) -> int:
+    """WLED timer `dow` bits: bit 0 = Monday ... bit 6 = Sunday (verify on the pinned version)."""
+    mask = 0
+    for d in days:
+        d = str(d).lower()[:3]
+        if d not in WEEKDAYS:
+            raise StoryError(f"unknown weekday {d!r} (use mon, tue, ... sun)")
+        mask |= 1 << WEEKDAYS.index(d)
+    return mask
