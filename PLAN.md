@@ -147,10 +147,27 @@ Decided in the planning conversation on 2026-11-27. Each item says what we chose
 - Each house's rooms are WLED segments (contiguous pixel ranges).
 - Village "story" via a Python script over each house's WLED JSON API (and maybe an MCP later):
   bedtime room by room, bakery wakes first, church/bank on their own schedules, Santa flyover sweep.
+- **Every house has a storyline (decided 2026-11-28).** Written with Colton as each house is built and saved
+  in the house folder: `STORY.md` (the story in words) and `story.yaml` (the same story as timed scenes on a
+  story clock, per room, using named looks like candle, fireplace, nightlight). `show.py story` plays every
+  house's story on one shared clock, compressed or at real times of day (`--clock wall`, catching up on
+  scenes already past). The house's WLED script is its story; change both files together.
+- **The December season runs on each board (decided 2026-11-28, Colton).** The village goes up around Dec 1 and
+  runs ~30+ days unattended. Each story.yaml has a `nightly` (weeknight) story, an optional `weekend` story
+  (Friday and Saturday nights, `season.weekend_nights`), and date variants (Christmas Eve, Christmas Day). `scripts/season.py` compiles them into WLED presets (one per scene), a playlist per night, and WLED timers
+  with date ranges that start the right playlist each evening; boards keep time over WiFi (NTP, time zone in
+  `village.yaml` `season:`). Santa's sweep is compiled into every house's Christmas Eve playlist, offset by
+  its `show.x`. Why on the boards: no computer has to stay on all month, and each house keeps its story through
+  power blips (modular, like the rest of the design). Limits (checked in the WLED v16.0.1 source): 64 timers
+  on ESP32-C3, date ranges may wrap past New Year, presets 1-250, 100 playlist entries. Weeknight/weekend uses
+  weekday-masked timers (two per run of regular nights); the Victorian's whole season uses 9. If a board reboots mid-evening it shows its boot preset until the next evening's timer.
 - Back up each house's WLED config/presets into its folder so copies can be restored. WiFi passwords are
   believed to live in `wsec.json` (never commit it); `cfg.json` still holds the SSID, static IP and mDNS name,
   so strip those before committing. Verify on the pinned version.
-- **Pin one WLED version** for the whole village and record it in village.yaml.
+- **Pin one WLED version** for the whole village and record it in village.yaml. **Pinned: WLED 16.0.1**
+  (ESP32-C3 build), chosen 2026-11-28 as the current stable release (newest tag; 17.0 is still in development
+  on `main` with no beta yet). Confirm on the first-house bench test
+  (checklist at the end of `scripts/FLASHING.md`).
 - WLED LED setup: type SK6812 RGBW, color order GRB (verify on the first strip), auto-white mode None so
   scripts drive the white channel explicitly.
 - mDNS hostnames can be flaky: scripts support an optional per-site IP override file; DHCP reservations
@@ -158,6 +175,16 @@ Decided in the planning conversation on 2026-11-27. Each item says what we chose
 - OTA script that loops over village.yaml and updates each board (confirm the update endpoint on the pinned
   version).
 - Pixel indexes are **0-based** everywhere (WLED's convention).
+- Segment ranges in village.yaml use WLED's convention: `stop` is **exclusive** (`{start: 0, stop: 3}` = pixels
+  0 to 2), so values copy straight into WLED.
+- **Scripts (decided 2026-11-28):** `scripts/provision.py` pushes each house's config from village.yaml over
+  `/json/cfg` and saves its segments as **boot preset 1**; `backup.py` uses `/json/cfg` + `/presets.json` and
+  never downloads `wsec.json`; `show.py` (evening, bedtime, morning, santa) builds a timeline first so
+  `--dry-run` needs no hardware; `ota.py` updates one house at a time and stops at the first failure. Every
+  script takes `--dry-run`. Per-house show settings (`x`, `bedtime_rank`, `wake_rank`, `bedtime_segments`,
+  `bedtime: stay_lit`) live in a `show:` block in village.yaml. The IP override file is `hosts.local.yaml`
+  (gitignored). Houses not yet measured are marked `placeholder: true` and provision.py refuses them
+  without `--allow-placeholder`.
 - **Lib versioning:** tag lib releases (`lib-v1`, ...). Each house records the lib tag, OpenSCAD version and
   slicer project (3MF with filament and color-change settings). Committed STLs are the frozen artifact, so a
   later lib change never breaks an old house.

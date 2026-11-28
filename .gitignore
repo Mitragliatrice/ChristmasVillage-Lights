@@ -1,0 +1,8 @@
+__pycache__/
+.pytest_cache/
+# per-site IP overrides (see scripts/README.md)
+hosts.local.yaml
+# downloaded WLED binaries
+scripts/firmware/
+# WiFi passwords: never commit
+wsec.json

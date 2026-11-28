@@ -16,6 +16,9 @@ in the same commit.
 - Shared, reusable OpenSCAD parts go in `lib/`. House files only set measurements/options and call lib modules.
   If a house needs something new and it could help other houses, add it to `lib/`, not the house file.
 - Units are **millimeters** everywhere in OpenSCAD.
+- **Each house has a storyline**, discussed with Colton while the house is built: `STORY.md` in words,
+  `story.yaml` as timed scenes (a nightly story plus Christmas Eve / Christmas Day). `scripts/season.py` loads
+  it onto the house's board for the whole December season, so the lights follow the story. Change both together.
 - After a house is built and working: export STLs to `houses/<slug>/stl/`, back up WLED `cfg.json` and
   `presets.json` to `houses/<slug>/wled/` (strip WiFi credentials), fill in `BUILD.md`, add the house to
   `village.yaml`.
@@ -36,6 +39,8 @@ houses/
     stl/         exported print-ready parts
     wled/        cfg.json + presets.json backups
     BUILD.md     pixel map, wire lengths, pins, photos, notes
+    STORY.md     the house's storyline in words (who lives there, the evening scene by scene)
+    story.yaml   the same story as timed scenes; scripts/show.py story <slug> plays it
 scripts/         village-wide orchestration (Python, WLED JSON API)
 ```
 

@@ -1,0 +1,269 @@
+"""House storylines: load houses/<slug>/story.yaml and turn its scenes into a show timeline.
+
+Each house has a STORY.md (the story in words, written with Colton) and a story.yaml (the same story as
+timed scenes). show.py plays story.yaml, so the lights follow the story.
+
+story.yaml shape (see houses/_template/story.yaml):
+
+    house: victorian
+    nightly:                 # every night of the season, unless `weekend` or `dates` replaces that night
+      - at: "17:45"          # story clock, HH:MM. After midnight keep counting: "24:30" = 12:30 AM
+        name: supper
+        fade: 6              # seconds, optional (default 4)
+        rooms:               # segment name (or "all") -> look name, or {look: ..., bri: ..., color: ...}
+          dining: candle
+          family: {look: warm, bri: 120}
+    weekend:                 # optional: Friday and Saturday nights (village.yaml season.weekend_nights)
+      - at: ...
+    dates:
+      "12-24":               # MM-DD: this night's scenes replace the nightly/weekend ones
+        name: Christmas Eve
+        scenes: [...]
+
+Rooms a scene doesn't mention keep whatever they were doing. A night belongs to the date it starts on.
+"""
+
+from __future__ import annotations
+
+from dataclasses import dataclass, field
+from pathlib import Path
+
+import yaml
+
+import village as vlib
+
+# Named looks. `fx` is a WLED effect *name*; show.py turns it into the device's effect id
+# (GET /json/eff) and falls back to FX_FALLBACK_IDS in dry runs.
+LOOKS: dict[str, dict] = {
+    "off": {"on": False},
+    "warm": {"on": True, "bri": 255, "col": [0, 0, 0, 255], "fx": "Solid"},
+    "dim": {"on": True, "bri": 90, "col": [0, 0, 0, 255], "fx": "Solid"},
+    "nightlight": {"on": True, "bri": 18, "col": [0, 0, 0, 255], "fx": "Solid"},
+    "lamp": {"on": True, "bri": 200, "col": [60, 20, 0, 255], "fx": "Solid"},
+    "candle": {"on": True, "bri": 220, "col": [255, 90, 0, 120], "fx": "Candle", "sx": 96, "ix": 224},
+    "fireplace": {"on": True, "bri": 230, "col": [255, 60, 0, 60], "fx": "Fire Flicker", "sx": 110, "ix": 160},
+    "moonlight": {"on": True, "bri": 30, "col": [20, 40, 120, 0], "fx": "Solid"},
+    "bright": {"on": True, "bri": 255, "col": [255, 200, 140, 255], "fx": "Solid"},
+}
+# WLED effect ids (wled00/FX.h, same in v16.0.1). Only used when the board's effect list can't be read.
+FX_FALLBACK_IDS = {"Solid": 0, "Fire Flicker": 45, "Candle": 88}
+
+DEFAULT_FADE = 4.0
+
+
+class StoryError(ValueError):
+    pass
+
+
+@dataclass
+class Scene:
+    at: str
+    minutes: int  # story clock, minutes after midnight (may exceed 24 h)
+    name: str
+    fade: float
+    rooms: dict[str, dict] = field(default_factory=dict)  # segment name -> resolved look
+
+
+@dataclass
+class Night:
+    key: str  # "nightly" or "MM-DD"
+    name: str
+    scenes: list[Scene]
+
+    @property
+    def start(self) -> int:
+        return self.scenes[0].minutes
+
+    @property
+    def end(self) -> int:
+        return self.scenes[-1].minutes
+
+
+@dataclass
+class Story:
+    slug: str
+    nightly: Night
+    dates: dict[str, Night] = field(default_factory=dict)
+    path: Path | None = None
+    weekend: Night | None = None
+
+    @property
+    def scenes(self) -> list[Scene]:
+        return self.nightly.scenes
+
+    def night_for(self, mmdd: str | None, weekend: bool = False) -> Night:
+        if mmdd and mmdd in self.dates:
+            return self.dates[mmdd]
+        if weekend and self.weekend:
+            return self.weekend
+        return self.nightly
+
+    def regular_nights(self) -> list[Night]:
+        return [self.nightly] + ([self.weekend] if self.weekend else [])
+
+    def nights(self) -> list[Night]:
+        return self.regular_nights() + [self.dates[k] for k in sorted(self.dates)]
+
+
+def parse_mmdd(text) -> str:
+    try:
+        mm, dd = str(text).split("-")
+        m, d = int(mm), int(dd)
+    except ValueError:
+        raise StoryError(f"bad date {text!r}, expected MM-DD (e.g. 12-24)") from None
+    if not (1 <= m <= 12 and 1 <= d <= 31):
+        raise StoryError(f"bad date {text!r}")
+    return f"{m:02d}-{d:02d}"
+
+
+def parse_clock(text) -> int:
+    try:
+        hh, mm = str(text).split(":")
+        h, m = int(hh), int(mm)
+    except ValueError:
+        raise StoryError(f"bad time {text!r}, expected HH:MM") from None
+    if not (0 <= h < 30 and 0 <= m < 60):
+        raise StoryError(f"bad time {text!r} (hours 0-29, use 24:30 for 12:30 AM)")
+    return h * 60 + m
+
+
+def format_clock(minutes: float) -> str:
+    m = int(round(minutes))
+    h = (m // 60) % 24
+    suffix = "AM" if h < 12 else "PM"
+    return f"{(h % 12) or 12}:{m % 60:02d} {suffix}"
+
+
+def resolve_look(spec, where: str) -> dict:
+    if spec is False:  # YAML reads a bare `off` as false
+        spec = "off"
+    if isinstance(spec, str):
+        spec = {"look": spec}
+    if not isinstance(spec, dict) or "look" not in spec:
+        raise StoryError(f"{where}: expected a look name or {{look: ..., bri: ...}}, got {spec!r}")
+    name = spec["look"]
+    if name not in LOOKS:
+        raise StoryError(f"{where}: unknown look {name!r} (known: {', '.join(LOOKS)})")
+    look = dict(LOOKS[name])
+    for key in ("bri", "sx", "ix"):
+        if key in spec:
+            look[key] = int(spec[key])
+    if "color" in spec:
+        look["col"] = [int(c) for c in spec["color"]]
+    if "effect" in spec:
+        look["fx"] = str(spec["effect"])
+    look["_look"] = name
+    return look
+
+
+def _parse_scenes(house: vlib.House, raw_scenes, label: str) -> list[Scene]:
+    seg_names = [s.name for s in house.segments] or [house.slug]
+    scenes, last = [], -1
+    for n, raw in enumerate(raw_scenes or []):
+        name = raw.get("name") or f"scene {n + 1}"
+        where = f"{house.slug} story, {label}, scene {name!r}"
+        minutes = parse_clock(raw.get("at"))
+        if minutes < last:
+            raise StoryError(f"{where}: at {raw.get('at')} is earlier than the scene before it")
+        last = minutes
+        rooms: dict[str, dict] = {}
+        for room, spec in (raw.get("rooms") or {}).items():
+            look = resolve_look(spec, f"{where}, room {room!r}")
+            targets = seg_names if room == "all" else [room]
+            for t in targets:
+                if t not in seg_names:
+                    raise StoryError(f"{where}: no segment {t!r} in village.yaml (have {', '.join(seg_names)})")
+                rooms[t] = look
+        scenes.append(Scene(str(raw.get("at")), minutes, name, float(raw.get("fade", DEFAULT_FADE)), rooms))
+    if not scenes:
+        raise StoryError(f"{house.slug} story, {label}: no scenes")
+    if scenes[0].minutes >= 24 * 60:
+        raise StoryError(f"{house.slug} story, {label}: the first scene must start before 24:00")
+    return scenes
+
+
+def load_story(house: vlib.House, path: Path | None = None) -> Story | None:
+    """None if the house has no story.yaml yet."""
+    path = Path(path) if path else house.folder / "story.yaml"
+    if not path.exists():
+        return None
+    data = yaml.safe_load(path.read_text()) or {}
+    if data.get("house", house.slug) != house.slug:
+        raise StoryError(f"{path}: says house {data.get('house')!r}, expected {house.slug!r}")
+    nightly_raw = data.get("nightly", data.get("scenes"))
+    nightly = Night("nightly", "weeknights" if data.get("weekend") else "every night",
+                    _parse_scenes(house, nightly_raw, "nightly"))
+    weekend = None
+    if data.get("weekend"):
+        weekend = Night("weekend", "weekend nights", _parse_scenes(house, data["weekend"], "weekend"))
+    dates = {}
+    for key, raw in (data.get("dates") or {}).items():
+        mmdd = parse_mmdd(key)
+        if isinstance(raw, list):
+            raw = {"scenes": raw}
+        dates[mmdd] = Night(mmdd, str(raw.get("name") or mmdd), _parse_scenes(house, raw.get("scenes"), mmdd))
+    return Story(house.slug, nightly, dates, path, weekend)
+
+
+def room_states(house: vlib.House, scenes: list[Scene], minutes: float) -> dict[str, dict]:
+    """Every room's look after all scenes up to `minutes` (rooms start off)."""
+    seg_names = [s.name for s in house.segments] or [house.slug]
+    state = {n: dict(LOOKS["off"], _look="off") for n in seg_names}
+    for sc in scenes:
+        if sc.minutes > minutes:
+            break
+        state.update(sc.rooms)
+    return state
+
+
+def full_payload(house: vlib.House, rooms: dict[str, dict], fade: float = 1.0) -> dict:
+    """Payload that sets every room explicitly (used to restore after Santa)."""
+    sc = Scene("", 0, "", fade, rooms)
+    return scene_payload(house, sc)
+
+
+def scene_payload(house: vlib.House, scene: Scene, first: bool = False) -> dict:
+    """POST /json/state body for one scene. `fx` stays a name until the player resolves it.
+
+    The first scene also turns off every room it doesn't mention, so the story starts from a dark house.
+    """
+    seg_names = [s.name for s in house.segments] or [house.slug]
+    segs = [{"id": i, "on": False} for i, n in enumerate(seg_names) if first and n not in scene.rooms]
+    for room, look in scene.rooms.items():
+        seg = {"id": seg_names.index(room)}
+        seg.update({k: v for k, v in look.items() if not k.startswith("_")})
+        if "col" in seg:
+            seg["col"] = [seg["col"]]
+        segs.append(seg)
+    segs.sort(key=lambda s: s["id"])
+    payload = {"tt": max(0, round(scene.fade * 10)), "seg": segs}
+    if any(look.get("on") for look in scene.rooms.values()):
+        payload["on"] = True  # master on if any room lights up
+    return payload
+
+
+SANTA_LOOK = {"on": True, "bri": 255, "col": [255, 255, 255, 255], "fx": "Solid", "_look": "santa"}
+
+
+def santa_payload(house: vlib.House) -> dict:
+    seg_names = [s.name for s in house.segments] or [house.slug]
+    return dict(scene_payload(house, Scene("", 0, "santa", 0, {n: SANTA_LOOK for n in seg_names})), bri=255)
+
+
+def describe(scene: Scene) -> str:
+    parts = [f"{room}={look['_look']}" for room, look in scene.rooms.items()]
+    return f"{scene.name} ({', '.join(parts)})" if parts else scene.name
+
+
+WEEKDAYS = ["mon", "tue", "wed", "thu", "fri", "sat", "sun"]
+
+
+def weekday_mask(days) -> int:
+    """WLED timer `dow` bits: bit 0 = Monday ... bit 6 = Sunday (verify on the pinned version)."""
+    mask = 0
+    for d in days:
+        d = str(d).lower()[:3]
+        if d not in WEEKDAYS:
+            raise StoryError(f"unknown weekday {d!r} (use mon, tue, ... sun)")
+        mask |= 1 << WEEKDAYS.index(d)
+    return mask
