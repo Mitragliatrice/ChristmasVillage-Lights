@@ -10,7 +10,7 @@
 | 26 AWG silicone wire (red / white / black, see STANDARDS.md) | short lengths | Board to strip, riser, turret pixels |
 | 330 ohm resistor | 1 | Inline on data wire, after the shifter |
 | SN74AHCT1G125DBVR on a SparkFun BOB-00717 adapter | 1 | Level shifter, standard on every house. Adapter has 6 pads, chip 5 pins: record the pad mapping in STANDARDS.md after the first build |
-| Printed module | 1 set | Panel, L-foot, brackets, wings, baffles as needed |
+| Printed module | 1 set | Panel, L-foot or platform, brackets, wings, baffles as needed |
 
 ## Buy once (shared)
 

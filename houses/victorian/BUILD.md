@@ -213,16 +213,25 @@ back-face down):
   resistor. The leads are only a few cm long, as PLAN wants.
 - **Riser:** three grooves up the back of the right wing, from row 1's end to row 2's start.
 - **Turret wires:** three grooves from row 2's end (left corner) over to the turret post.
-- **Antenna:** the patch sits in its own recess on the back face, upper middle, facing the back wall, with
+- **Antenna:** the patch sits in its own recess on the back face, in the middle between the two rows
+  (the panel is only 98 tall now), facing the back wall, with
   its own U.FL cable channel up from the XIAO, away from the data grooves (left) and the riser (right).
   (PLAN changed 2026-11-28: was a tab off the side edge, which won't fit through the opening.)
-- **Label** "Victorian" debossed in the middle (the PLAN standard: ~0.6 mm deep, 5 to 6 mm letters, painted white in the slicer). Loose parts (baffles, shelf) get the short tag `VIC`.
+- **Label** "Victorian" debossed along the top edge, above row 2's grooves (the PLAN standard: ~0.6 mm deep, 5 to 6 mm letters, painted white in the slicer). Loose parts (baffles, shelf) get the short tag `VIC`.
 
 **Panel stands upright, no lean** (Colton, 2026-11-28). The back wall leans into the house going up, so
 the panel doesn't hug it. It stands vertical, ~10 mm forward of the back lip (wings angle back to the lip), as tall as it needs to be.
-Checked (Colton, 2026-11-28): standing straight up from the back lip of the opening,
-a panel as tall as the fit card (113.5 mm) fits fine. The card
-had a little play left and right, so ~116 mm wide fits.
+**Height (Colton's ruler, 2026-11-28):** the ceiling is about **100 mm** above the table just above the back
+lip, and about 110 to 115 mm at 50 mm forward of it. At the panel (10 mm forward) that is ~102, so the
+**panel is 98 mm tall**. This replaces the earlier 113.5 from the upright card test (the card must have leaned
+forward into the taller part). Row 2 at z 80 only needs the panel to reach ~90. The card had a little play
+left and right, so ~116 mm wide fits. The upstairs baffles follow the ceiling slope (about 97 at the panel,
+rising to ~109 at 50 mm forward), with their foam top lips closing the rest.
+
+**Base: a full platform** (Colton, 2026-11-28), not an L-foot. A thin white plate runs forward from the
+panel's foot and fills most of the opening (~116 x 67). It keeps the panel from tipping, bounces light, and
+its edges carry small bumpers that center the module in the opening. A channel on its underside leads the
+USB cable out toward the back.
 
 **Card position:** the x values assume the card sat centered in the opening (about 2.75 mm clear each side).
 If it sat hard against one side, everything shifts by that much.
@@ -256,7 +265,7 @@ From the plan review (2026-11-28). Not decided yet, just things to look at:
    foot against the rim's inner edge would center it.
 4. **Strip hold-down:** the channels should grip the strip (adhesive fails in attic heat), with a clip at
    each wing end. Check with a real scrap that both corner bends land between LEDs.
-5. **Antenna lead length:** measure it before fixing the recess position (XIAO lower left, patch upper middle).
+5. **Antenna lead length:** measure it before fixing the recess position (XIAO lower left, patch in the middle).
 6. **Dim scenes:** nightlight levels have few brightness steps. One pixel at a moderate level looks smoother
    than a whole room at minimum.
 

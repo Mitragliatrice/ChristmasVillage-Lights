@@ -66,7 +66,11 @@ Decided in the planning conversation on 2026-11-27. Each item says what we chose
 - Backs of houses are the dark side. Back windows are not lit individually. **Light leaking out the back is
   fine** (decided 2026-11-28 on the Victorian, whose back is fully windowed); only bleed between rooms on the
   front matters.
-- **L-foot** keeps the panel standing (not a full base plate).
+- **Base:** an **L-foot** keeps the panel standing by default. **A house can choose a full platform instead**
+  (Colton, 2026-11-28, on the Victorian): a thin plate running forward from the panel's foot that fills most
+  of the bottom opening. It keeps the tall panel from tipping, gives the module a white floor to bounce
+  light, carries locating bumpers that center the module in the opening, and has a channel for the USB
+  cable. It still has to pass through the opening. Changed from "not a full base plate".
 - **Floor shelf (optional, per house):** a horizontal shelf sticking straight out of the panel front at the
   floor line, printed as part of the panel (grows straight up from the bed, no supports). Upper-floor baffles
   sit on it, the riser passes through a notch at one end. It must fit through the opening like everything
@@ -84,7 +88,7 @@ Decided in the planning conversation on 2026-11-27. Each item says what we chose
   - Same treatment up the riser and to turret pixels.
   - Chamfered pass-through holes front to back, gentle bends only, strain-relief clamp at the USB-C exit.
   - Antenna cable gets its own channel, on the opposite side from the data wire.
-- **Antenna:** the patch sticks to the **back face** of the panel, in its own shallow recess, upper middle,
+- **Antenna:** the patch sticks to the **back face** of the panel, in its own shallow recess, upper middle (or mid-height on a short panel),
   away from the data wire and the riser, facing the house's back wall (ceramic barely blocks WiFi). Changed
   2026-11-28 from an in-plane tab off the side edge: on the Victorian a tab won't fit through the bottom
   opening, and with the panel standing ~10 mm off the back wall there's room behind it. Make the recess
