@@ -208,8 +208,10 @@ def story_show(houses, hour: float = 60.0, clock: str = "compressed", now_minute
 
 SHOWS = {"evening": evening, "bedtime": bedtime, "morning": morning, "santa": santa, "story": story_show}
 
-# Fields copied when restoring a captured segment.
-SEG_RESTORE_KEYS = ("id", "on", "bri", "col", "fx", "sx", "ix", "pal", "c1", "c2", "c3", "rev", "mi")
+# Fields copied when restoring a captured segment. The flash only changes on/bri/col, so only those go
+# back. In particular no "fx": WLED unloads a running playlist when a JSON call sets an effect
+# (json.cpp), which would stop the board's own story for the night.
+SEG_RESTORE_KEYS = ("id", "on", "bri", "col")
 
 
 def restore_payload(captured: dict, transition: float = 1.0) -> dict:

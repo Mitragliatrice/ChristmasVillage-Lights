@@ -175,13 +175,75 @@ def test_timer_cfg_replaces_timers_and_sets_timezone():
         season.timer_cfg(_compiled(), "Mars")
 
 
+def _provisioned(house):
+    fake = wled.FakeWLED(pixel_count=house.pixel_count)
+    wled.WLEDClient("x", fake).set_state(wled.build_segments_state(house))
+    return fake
+
+
+def _push(house, fake, **kw):
+    st, s = storylib.load_story(house), _season()
+    return season.push(house, wled.WLEDClient("x", fake), lambda fx: season.compile_house(house, st, s, fx),
+                       s, "16.0.1", sleep=lambda x: None, log=lambda m: None, **kw)
+
+
+def test_push_refuses_board_whose_segments_dont_match():
+    house = _vic()
+    fake = wled.FakeWLED(pixel_count=17)  # flashed but never provisioned: one segment 0-17
+    with pytest.raises(wled.WLEDError, match="provision.py victorian"):
+        _push(house, fake)
+    assert "/presets.json" not in fake.files
+
+
+def test_push_reports_a_board_with_no_clock_or_the_wrong_time():
+    house = _vic()
+    fake = _provisioned(house)
+    fake.clock = dt.datetime(1970, 1, 1, 0, 0, 30)
+    assert any("no clock" in p for p in _push(house, fake, now=lambda: dt.datetime(2026, 12, 1, 15, 0)))
+    fake = _provisioned(house)  # two hours off: wrong time zone
+    problems = _push(house, fake, now=lambda: fake.clock + dt.timedelta(hours=2))
+    assert any("season.timezone" in p for p in problems)
+
+
+def test_parse_board_time():
+    assert season.parse_board_time("2026-12-1, 16:30:05") == dt.datetime(2026, 12, 1, 16, 30, 5)
+    assert season.parse_board_time("2026-12-1, 04:30:05 PM") == dt.datetime(2026, 12, 1, 16, 30, 5)
+    assert season.parse_board_time("2026-12-1, 12:05:00 AM") == dt.datetime(2026, 12, 1, 0, 5, 0)
+    assert season.parse_board_time("") is None
+
+
+def test_every_night_starts_on_at_normal_brightness_and_never_turns_master_off():
+    house = _vic()
+    compiled = _compiled()
+    scenes = [p for p in compiled.presets.values() if "seg" in p]
+    assert scenes
+    assert not [p for p in scenes if p.get("on") is False or p.get("bri") == 0]
+    first = storylib.scene_payload(house, storylib.load_story(house).nightly.scenes[0], first=True)
+    assert first["on"] is True and first["bri"] == house.default_bri
+
+
+def test_santa_restore_keeps_master_on_at_normal_brightness():
+    house = _vic()
+    back = storylib.full_payload(house, {})  # every room dark, like after lights-out
+    assert back["on"] is True and back["bri"] == house.default_bri
+
+
+def test_rgb_only_strip_gets_warm_rgb_instead_of_the_white_channel():
+    tree = vlib.load_village().get("tree")
+    sc = storylib.Scene("", 0, "", 1.0, {"tree": dict(storylib.LOOKS["warm"])})
+    col = storylib.scene_payload(tree, sc)["seg"][0]["col"][0]
+    assert len(col) == 3 and max(col) > 0
+    vic = storylib.scene_payload(_vic(), storylib.Scene("", 0, "", 1.0, {"family": dict(storylib.LOOKS["warm"])}))
+    assert len(vic["seg"][0]["col"][0]) == 4
+
+
 def test_push_to_fake_board():
     house = _vic()
-    fake = wled.FakeWLED(pixel_count=17)
+    fake = _provisioned(house)
     st = storylib.load_story(house)
     s = _season()
     problems = season.push(house, wled.WLEDClient("x", fake), lambda fx: season.compile_house(house, st, s, fx),
-                           s, "16.0.1", sleep=lambda x: None, log=lambda m: None)
+                           s, "16.0.1", sleep=lambda x: None, log=lambda m: None, now=lambda: fake.clock)
     assert problems == []
     assert "/presets.json" in fake.files
     assert fake.cfg["timers"]["ins"][0]["macro"] > 0

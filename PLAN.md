@@ -180,6 +180,9 @@ Decided in the planning conversation on 2026-11-27. Each item says what we chose
   power blips (modular, like the rest of the design). Limits (checked in the WLED v16.0.1 source): 64 timers
   on ESP32-C3, date ranges may wrap past New Year, presets 1-250, 100 playlist entries. Weeknight/weekend uses
   weekday-masked timers (two per run of regular nights); the Victorian's whole season uses 9. If a board reboots mid-evening it shows its boot preset until the next evening's timer.
+  Stories never switch the board's master power off (WLED pauses playlists while it is off) and each night's
+  first scene resets master brightness, so one odd night can't carry into the next. Turning a house off in the
+  app pauses its story; choosing an effect or preset in the app stops it until the next evening.
 - Back up each house's WLED config/presets into its folder so copies can be restored. WiFi passwords are
   believed to live in `wsec.json` (never commit it); `cfg.json` still holds the SSID, static IP and mDNS name,
   so strip those before committing. Verify on the pinned version.

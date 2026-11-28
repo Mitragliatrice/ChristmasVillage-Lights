@@ -196,7 +196,17 @@ def add_common_args(parser: argparse.ArgumentParser, houses_help: str = "house s
     parser.add_argument("--timeout", type=float, default=5.0, help="HTTP timeout in seconds")
 
 
-def houses_from_args(args: argparse.Namespace) -> tuple[Village, list[House]]:
+def houses_from_args(args: argparse.Namespace, log=print) -> tuple[Village, list[House]]:
+    """Houses named on the command line, or every house.
+
+    With no names and no --dry-run, houses still at `status: planned` (no board built yet) are left out,
+    so a village-wide run doesn't fail on houses that don't exist. Name a house to include it anyway.
+    """
     village = load_village(args.village)
-    houses = resolve_addresses(village.select(args.houses), load_hosts(args.hosts))
-    return village, houses
+    houses = village.select(args.houses)
+    if not args.houses and not getattr(args, "dry_run", False):
+        planned = [h.slug for h in houses if h.status == "planned"]
+        if planned:
+            log(f"(not built yet, skipped: {', '.join(planned)}. Name a house to include it.)")
+        houses = [h for h in houses if h.status != "planned"]
+    return village, resolve_addresses(houses, load_hosts(args.hosts))

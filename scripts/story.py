@@ -31,6 +31,7 @@ from pathlib import Path
 import yaml
 
 import village as vlib
+import wled as wledlib
 
 # Named looks. `fx` is a WLED effect *name*; show.py turns it into the device's effect id
 # (GET /json/eff) and falls back to FX_FALLBACK_IDS in dry runs.
@@ -217,15 +218,33 @@ def room_states(house: vlib.House, scenes: list[Scene], minutes: float) -> dict[
 
 
 def full_payload(house: vlib.House, rooms: dict[str, dict], fade: float = 1.0) -> dict:
-    """Payload that sets every room explicitly (used to restore after Santa)."""
+    """Payload that sets every room explicitly and puts master brightness back (used after Santa).
+
+    Master stays ON even when every room is dark: WLED pauses a running playlist while the light is off
+    (playlist.cpp: `if (bri == 0) return`), which would freeze the rest of the night's story.
+    """
     sc = Scene("", 0, "", fade, rooms)
-    return scene_payload(house, sc)
+    return dict(scene_payload(house, sc), on=True, bri=house.default_bri)
+
+
+RGB_WARM = (255, 160, 60)  # what the warm-white chip is approximated by on RGB-only strips (the tree)
+
+
+def _color_for(house: vlib.House, col: list[int]) -> list[int]:
+    """Looks are written as [r, g, b, w]. RGB-only strips have no white chip, so fold W into warm RGB."""
+    col = (list(col) + [0, 0, 0, 0])[:4]
+    if house.led_type in wledlib.RGBW_TYPES:
+        return col
+    w = col[3]
+    return [min(255, col[i] + w * RGB_WARM[i] // 255) for i in range(3)]
 
 
 def scene_payload(house: vlib.House, scene: Scene, first: bool = False) -> dict:
     """POST /json/state body for one scene. `fx` stays a name until the player resolves it.
 
-    The first scene also turns off every room it doesn't mention, so the story starts from a dark house.
+    The first scene of a night also turns off every room it doesn't mention and resets master brightness,
+    so each night starts from a known state whatever happened the night before. Master is never turned
+    off here: rooms go dark by segment, because WLED pauses playlists while the light is off.
     """
     seg_names = [s.name for s in house.segments] or [house.slug]
     segs = [{"id": i, "on": False} for i, n in enumerate(seg_names) if first and n not in scene.rooms]
@@ -233,11 +252,17 @@ def scene_payload(house: vlib.House, scene: Scene, first: bool = False) -> dict:
         seg = {"id": seg_names.index(room)}
         seg.update({k: v for k, v in look.items() if not k.startswith("_")})
         if "col" in seg:
-            seg["col"] = [seg["col"]]
+            # secondary color black: Candle blends between secondary and primary
+            seg["col"] = [_color_for(house, seg["col"]), [0, 0, 0, 0]]
+        if "fx" in seg:
+            seg["pal"] = 0  # default palette, so effects use the look's color
         segs.append(seg)
     segs.sort(key=lambda s: s["id"])
     payload = {"tt": max(0, round(scene.fade * 10)), "seg": segs}
-    if any(look.get("on") for look in scene.rooms.values()):
+    if first:
+        payload["on"] = True
+        payload["bri"] = house.default_bri
+    elif any(look.get("on") for look in scene.rooms.values()):
         payload["on"] = True  # master on if any room lights up
     return payload
 

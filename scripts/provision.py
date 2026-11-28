@@ -117,7 +117,8 @@ def main(argv=None) -> int:
             for prob in problems:
                 print(f"    {prob}")
         else:
-            print(f"{house.slug}: OK" + (" (dry run, simulated device)" if args.dry_run else ""))
+            print(f"{house.slug}: OK" + (" (dry run, simulated device)" if args.dry_run else
+                                         f". If its story is loaded, re-run: python scripts/season.py {house.slug}"))
     return 1 if failed else 0
 
 

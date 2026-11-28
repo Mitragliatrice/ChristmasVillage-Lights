@@ -50,6 +50,24 @@ own stories (`dates:` in story.yaml), weekend nights can have a later one (`week
 and Santa's sweep (`village.yaml` `season.santa`) is added to Christmas Eve. WLED 16 allows 64 timers per board;
 `season.py --dry-run` shows how many a house uses.
 
+`season.py` checks two things before and after loading a board: its segments must match `village.yaml` (run
+`provision.py <slug>` first, and re-run `season.py` after any re-provision), and its clock must be right
+(it gets time over WiFi; no clock means no stories).
+
+While the season is running, a night's story is a WLED playlist, and three things interrupt it
+(checked in the WLED 16.0.1 source):
+
+- **Turning the house off** in the WLED app pauses the story until it is turned back on. Stories never turn the
+  house off themselves; dark rooms are dark segments with the house still "on".
+- **Picking an effect or preset in the app** stops that night's story. The next evening's timer starts fresh.
+- **A reboot or power blip** mid-evening shows the boot preset (all rooms warm white) until the next evening.
+
+Running a live show from this folder (`show.py evening|bedtime|morning|story`) also takes over from the
+board's story for that night. `show.py santa` does not: its flash only touches brightness and color.
+
+With no house named, every script except `--dry-run` skips houses still at `status: planned`, so a
+village-wide `ota.py` or `backup.py` doesn't stop on a house that isn't built yet.
+
 ```bash
 python scripts/season.py --dry-run                          # the season calendar for every house
 python scripts/season.py victorian                          # load it onto the board

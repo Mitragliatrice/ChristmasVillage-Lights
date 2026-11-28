@@ -151,8 +151,6 @@ def compile_house(house: vlib.House, story: storylib.Story, season: dict,
             flash["n"] = f"{key} santa flash"
             rooms = storylib.room_states(house, night.scenes, at)
             restore = storylib.full_payload(house, rooms, fade=1.0)
-            if not restore.get("on"):
-                restore["on"] = False
             restore["n"] = f"{key} after santa"
             events.append((t, add(flash), 0))
             events.append((t + round(float(santa["flash"]) * 10), add(restore), 10))
@@ -245,11 +243,59 @@ def print_calendar(compiled: Compiled, log=print) -> None:
         log(f"  {note}")
 
 
+def parse_board_time(text: str) -> dt.datetime | None:
+    """info.time looks like "2026-12-1, 16:30:05" (plus " PM" when the board is set to 12-hour display)."""
+    try:
+        date, clock = str(text).split(", ")
+        y, mo, d = (int(x) for x in date.split("-"))
+        parts = clock.split(" ")
+        h, mi, s = (int(x) for x in parts[0].split(":"))
+        if len(parts) > 1:
+            h = h % 12 + (12 if parts[1].upper() == "PM" else 0)
+        return dt.datetime(y, mo, d, h, mi, s)
+    except (ValueError, IndexError):
+        return None
+
+
+def check_clock(client: wled.WLEDClient, *, now=dt.datetime.now, sleep=time.sleep, tries: int = 10) -> str | None:
+    """The stories only run if the board knows the date and time. Returns a problem, or None if it's right.
+
+    Compares the board's local time with this computer's (same time zone assumed). After a reboot the
+    board needs a few seconds to hear back from the internet time server, so this polls for a while.
+    """
+    board = None
+    for _ in range(tries):
+        board = parse_board_time(client.info().get("time", ""))
+        if board and board.year >= 2024:
+            break
+        sleep(3)
+    if board is None:
+        return "couldn't read the board's clock (info.time)"
+    if board.year < 2024:
+        return (f"the board has no clock (it says {board:%Y-%m-%d}). It gets time from the internet over "
+                "WiFi; check that its WiFi has internet access. Stories will not start until it does.")
+    off = abs((board - now()).total_seconds())
+    if off > 300:
+        return (f"the board's clock says {board:%Y-%m-%d %H:%M}, this computer says {now():%Y-%m-%d %H:%M}. "
+                "Check season.timezone in village.yaml.")
+    return None
+
+
+def check_segments(house, client: wled.WLEDClient) -> None:
+    """Scene presets address rooms by segment number, so the board's segments must match village.yaml."""
+    got = [(s.get("start"), s.get("stop")) for s in client.state().get("seg", []) if s.get("stop")]
+    want = [(s.start, s.stop) for s in house.segments] or [(0, house.pixel_count)]
+    if got != want:
+        raise wled.WLEDError(f"{house.slug}: the board's segments {got} don't match village.yaml {want}. "
+                             f"Run provision.py {house.slug} first.")
+
+
 def push(house, client: wled.WLEDClient, compiled_for, season: dict, pinned: str | None, *,
-         sleep=time.sleep, log=print) -> list[str]:
+         sleep=time.sleep, log=print, now=dt.datetime.now) -> list[str]:
     info = client.info()
     if pinned and info.get("ver") != pinned:
         raise wled.WLEDError(f"{house.slug}: board runs WLED {info.get('ver')}, village.yaml pins {pinned}")
+    check_segments(house, client)
     fx_ids = dict(storylib.FX_FALLBACK_IDS)
     try:
         names = client.get_json("/json/eff")
@@ -269,6 +315,9 @@ def push(house, client: wled.WLEDClient, compiled_for, season: dict, pinned: str
     problems = [f"cfg {p}" for p in wled.diff_subset(cfg, client.cfg())]
     got = client.presets()
     problems += [f"presets {p}" for p in wled.diff_subset(compiled.presets, got)]
+    clock = check_clock(client, now=now, sleep=sleep)
+    if clock:
+        problems.append(f"clock: {clock}")
     return problems
 
 
