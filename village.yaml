@@ -31,17 +31,17 @@ houses:
     placeholder: true        # PLACEHOLDER: not measured yet; pixel_count and segments are guesses
     led_type: sk6812-rgbw
     data_pin: D10
-    pixel_count: 16          # PLACEHOLDER
+    pixel_count: 14          # PLACEHOLDER until the fit print confirms (fit card, BUILD.md pixel map)
     charger_port: null
     abl_ma: 1000
     floors: 2
-    segments:                # PROVISIONAL draft from houses/victorian (PR #1), until calipers; stop is exclusive
+    segments:                # from the fit card (BUILD.md pixel map, PR #1), provisional; stop is exclusive
       - {name: family, start: 0, stop: 4}
-      - {name: dining, start: 4, stop: 7}
-      - {name: bed_right, start: 7, stop: 10}
-      - {name: bed_center, start: 10, stop: 12}
-      - {name: bed_left, start: 12, stop: 14}
-      - {name: turret, start: 14, stop: 16}
+      - {name: dining, start: 4, stop: 6}
+      - {name: bed_right, start: 6, stop: 8}
+      - {name: bed_center, start: 8, stop: 10}
+      - {name: bed_left, start: 10, stop: 12}
+      - {name: turret, start: 12, stop: 14}
     extras: [turret]         # names only; positions live in house.scad
     lib_version: null
     show:
