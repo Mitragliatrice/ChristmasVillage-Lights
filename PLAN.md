@@ -62,9 +62,16 @@ Decided in the planning conversation on 2026-11-27. Each item says what we chose
 - **Back wall panel, not a center post.** The panel stands just inside the back wall of the house.
   - **Front face (lit side):** printed white to bounce light forward. Strip channels, pixel arms/brackets,
     side "wings" that wrap row ends forward toward side windows, slide-in baffles.
-  - **Back face (dark side):** XIAO pocket, antenna flag, wire routing, USB-C exit, house name label.
-- Backs of houses are the dark side. Back windows (if any) may stay dark or leak a little light.
+  - **Back face (dark side):** XIAO pocket, antenna patch recess, wire routing, USB-C exit, house name label.
+- Backs of houses are the dark side. Back windows are not lit individually. **Light leaking out the back is
+  fine** (decided 2026-11-28 on the Victorian, whose back is fully windowed); only bleed between rooms on the
+  front matters.
 - **L-foot** keeps the panel standing (not a full base plate).
+- **Floor shelf (optional, per house):** a horizontal shelf sticking straight out of the panel front at the
+  floor line, printed as part of the panel (grows straight up from the bed, no supports). Upper-floor baffles
+  sit on it, the riser passes through a notch at one end. It must fit through the opening like everything
+  else, so it won't seal against the front wall; it blocks most floor-to-floor bleed, not all. Added
+  2026-11-28 for the Victorian (bedtime room by room needs a dark upstairs while downstairs is lit).
 - **Baffles are optional** per house (`rooms` parameter). One-room buildings get none and use 2 to 3 pixels
   spread wide as a single segment.
 - **One row of pixels per floor** by default. Tall windows (church, bank) may need 2 rows or a diffuser: test.
@@ -77,10 +84,11 @@ Decided in the planning conversation on 2026-11-27. Each item says what we chose
   - Same treatment up the riser and to turret pixels.
   - Chamfered pass-through holes front to back, gentle bends only, strain-relief clamp at the USB-C exit.
   - Antenna cable gets its own channel, on the opposite side from the data wire.
-- **Antenna flag:** a tab in the plane of the panel, extending off one side edge about mid-height, patch
-  stuck to its back, facing outward, away from pixel wiring and the USB cable. (In-plane, not sticking out
-  the back, so the panel still prints back-face down.) Make its size/height/side parametric (measure the
-  actual patch).
+- **Antenna:** the patch sticks to the **back face** of the panel, in its own shallow recess, upper middle,
+  away from the data wire and the riser, facing the house's back wall (ceramic barely blocks WiFi). Changed
+  2026-11-28 from an in-plane tab off the side edge: on the Victorian a tab won't fit through the bottom
+  opening, and with the panel standing ~10 mm off the back wall there's room behind it. Make the recess
+  size parametric (measure the actual patch).
 - **Single-pixel holder** in lib: a clip that grips one cut pixel by its edges with a stub to mount on a
   post or turret tube.
 - **House name label** debossed ~0.6 mm on the back face, letters 5 to 6 mm tall, printed in a second color.
@@ -104,12 +112,23 @@ Decided in the planning conversation on 2026-11-27. Each item says what we chose
   - Starting clearance ~0.25 mm per side (PETG); tune with a dovetail sample on the test coupon.
   - Why: no snap clips to fatigue over yearly storage, positive alignment, and the overlapping joint blocks
     light where a clip would leave a gap. Slot positions are fixed per house in its house file.
+  - **Reinforce every joint** (Colton, 2026-11-28): the dovetail rails, the baffle tongues and the shelf ledges.
+    - Slicer: lib exports a small **modifier STL** for each part that covers each joint plus ~3 mm around it,
+      through the full thickness. In Bambu Studio it is loaded as a modifier with 5 walls, 100% infill and
+      5 top/bottom layers; the rest of the part keeps normal settings. The saved `.3mf` project goes in
+      `houses/<slug>/stl/` so the modifiers are reproduced exactly.
+    - Geometry: the panel's rails grow straight up from the print bed, so pulling a baffle away from the panel
+      loads them across layer lines (PETG's weak direction). Give each rail a ~1 mm fillet at its root and
+      a root at least 3 mm wide, and keep the angled flank short. Baffle tongues and shelf ledges print in
+      plane, which is the strong direction.
+    - The test coupon's dovetail uses the same modifier, so the fit test is also a strength test.
 - **Light bleed:** white PETG is translucent, so color is set by layer height (cheap on the H2C: a few
   layer color changes per part, no painting or modifiers).
   - **Baffles:** printed flat, white / black / white sandwich, 0.8 mm each (2.4 mm total). The black core
     blocks room-to-room bleed; the white faces bounce light out each room's windows. Fallback: solid black
     2 mm (slightly dimmer rooms).
-  - **Panel:** printed back-face down. Bottom ~1.5 mm black (blocks light out the back, hides electronics),
+  - **Panel:** printed back-face down. Bottom ~1.5 mm black (hides electronics; blocking light out the back
+    is no longer required, see above),
     everything above white (front skin, channels, arms, wings grow upward without supports). This also sets
     the panel's print orientation. The label on the black back face is painted white in the slicer.
   - Some bleed (mostly around baffle edges where they meet the ceramic) is accepted for the first rounds.
@@ -231,6 +250,8 @@ Decided in the planning conversation on 2026-11-27. Each item says what we chose
 1. Order parts (see BOM.md).
 2. Measure the Victorian: inside width x depth of the bottom opening, height to upstairs windows, which walls
    have windows, rooms, turret window heights. Photos with a tape measure in frame.
+   Photo pass done 2026-11-28: draft spec and room plan in `houses/victorian/`; caliper list in
+   `houses/victorian/MEASURE.md` still to do before modeling.
 3. Measure the tree hole diameter. Measure smallest and largest house openings to size the shared lib.
 4. Build the shared OpenSCAD lib + the Victorian as house #1, print, test-fit.
 5. Quick test now: power a short piece of strip with an SP110E (Colton already owns four) under the Victorian in a dark room to check
