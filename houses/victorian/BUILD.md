@@ -76,7 +76,17 @@ Heights are from the table, window centers. x is from the main facade's left cor
     photo (persp). The front gables read 69 to 91, so assume they match until measured. Assigned to the
     **right bedroom** for now (see open question 4).
 
-**Back:** no photo yet. **TBD**. (Per PLAN, back windows may stay dark or leak a little.)
+**Back** (`photos/back.jpg`): fully windowed, as detailed as the front.
+
+- Two gables, each with an arched upstairs window and balcony (z ~70 to 90, persp).
+- Ground floor: 4 six-pane windows and a back door with a transom (center), all at about the same height as
+  the front ground windows (persp).
+- Turret windows on both levels at the right end (the turret is at the house's back-left corner).
+- Main back wall ~153 mm wide, ~181 with the turret (photo, tape along the base).
+
+**The back-wall panel blocks all of these.** PLAN puts the panel just inside the back wall with a black back
+face, so the back windows stay dark. That's fine if the Victorian's back faces a wall in the display, and a
+real design change if it doesn't. Open question 0.
 
 **Gable peaks:** the dark triangles under each gable's top bracket look like painted brick, not openings.
 Confirm.
@@ -149,6 +159,9 @@ the segments above go into it.
 
 ## Open questions
 
+0. **Back windows: keep dark or light?** Keeping them dark follows PLAN as written. Lighting them means a
+   different module layout for this house (for example a center panel with pixels facing both ways), which
+   changes a PLAN decision, so it's Colton's call.
 1. **USB exit.** No cord notch is visible, and the rim sits flat on the table. A cable under the rim would
    rock the house. Options: a thin printed riser frame under the rim with a cable slot (loose, nothing
    attached to the ceramic), or a flat USB cable under the back edge. Needs Colton's call after checking
@@ -184,4 +197,5 @@ the segments above go into it.
 - `photos/front-width.jpg`, `photos/front-height.jpg`, `photos/bottom-width.jpg`, `photos/bottom-depth.jpg`
   (downscaled copies of the 2026-11-28 tape photos), plus `photos/front-panels-circled.jpg`.
 - `photos/left-side.jpg`, `photos/right-side.jpg` (2026-11-28).
-- Still needed: the back, and one straight down into the opening with a ruler.
+- `photos/back.jpg` (2026-11-28).
+- Still needed: one straight down into the opening with a ruler.

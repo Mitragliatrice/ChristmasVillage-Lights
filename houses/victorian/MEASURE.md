@@ -3,6 +3,20 @@
 What's still needed before modeling. The photos gave rough numbers (see BUILD.md); these replace them.
 Measure in mm. Write the answer next to each line and commit, or paste them back to Claude.
 
+## Shortest list (do these first, in this order)
+
+1. Bottom opening, inside width and depth (#1, #2). The module has to pass through it.
+2. How far the room reaches past the opening on the left and right, just above the rim (#4). Sets the
+   panel width and the wing lengths.
+3. Inside depth, back wall to front wall, behind the door and behind the bay (#6). Sets how far the pixel
+   arms reach.
+4. Back wall thickness at a back window (#7). Sets where the panel stands.
+5. Turret hole in the left inside wall: size, height off the table, and the turret's inside size (#9).
+6. The block near the edge of the opening: what it is and how far it sticks in (#8).
+7. Rim flat all round, any gap for a USB cable (#15).
+
+Everything else below can be done with a ruler from the outside, or later.
+
 Before you start: note which edge of the rim is the **front**. All left/right below is looking at the front.
 
 ## Calipers (these set the panel size, must be within ~0.5 mm)
@@ -49,5 +63,4 @@ outer corner of the main front wall (not the turret).
 
 ## Photos to add (tape in frame, straight on)
 
-- Back. (Sides done 2026-11-28.)
 - Looking straight down into the opening with a ruler across it.
