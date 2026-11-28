@@ -27,6 +27,7 @@ error, could be off 5 to 10 mm. **TBD** = not visible in any photo yet.
 | Interior width / depth above the rim | **TBD** | | |
 | Wall thickness | **TBD** | | |
 | Cord notch in rim | none visible | photo | both bottom photos |
+| Rim (lip) thickness at the opening edge | **3.90** | caliper | `photos/lip-caliper.jpg` |
 
 **Orientation confirmed** by the inside photos (`photos/inside-up.jpg`, 2026-11-28): the "Byron Molds 1988"
 rim edge is the front, "Jennie 2017" is the back, and the turret is the curved pocket at the back-left.
@@ -35,10 +36,12 @@ rim edge is the front, "Jennie 2017" is the back, and the turret is the curved p
 center (the recessed center section behind the door and center gable), so the depth is shortest there.
 The dark spot low on the back wall in the inside photo is **not a hole** (Colton, 2026-11-28).
 
-**The opening is much narrower than the facade** (122 vs ~164). The green rim is 23 to 33 mm wide, far more
-than a ceramic wall, so the base is probably a thick flange and the room above it is wider than the hole.
-That decides how wide the panel can be and whether wings are needed to reach the outer windows, so it is
-the first caliper measurement.
+**The opening is much narrower than the facade** (122 vs ~164). The green rim is 23 to 33 mm wide but only
+**3.9 mm thick** at the opening edge, so it's a thin shelf with the hollow inside of the house above it. The
+rooms are wider than the opening, but the module still has to drop through the opening as the house is
+lowered over it, so in plan view everything (panel, arms, wings) must fit inside ~120 x 71. Side windows
+that sit outside that footprint get pixels aimed sideways from the panel ends, not wings that stick out
+past the opening. The fit card shows how much room there is.
 
 ## Windows by wall
 
@@ -141,7 +144,8 @@ Row heights: row 1 z ~36, row 2 z ~82. Pixel pitch is 16.7 mm, so 7 pixels span 
 | 12 to 13 | row 2, left | `bed_left` |
 | 14 to 15 | turret, lower then upper window level | `turret` |
 
-**Wings.** Both side window sets sit forward of the back wall, so each wing reaches forward from a panel end:
+**Wings.** Wings stay inside the opening footprint: they reach forward from the panel ends (not outward)
+and aim their pixels sideways at the side windows. Both side window sets sit forward of the back wall:
 the left wing to the six-pane window near the front, and the right wing about halfway forward to the side
 bay and gable windows. The right wing serves both floors, so it carries the end of row 1 and the start of
 row 2, next to the riser. The left wing runs along the left wall past the **turret passage** (the hole in the

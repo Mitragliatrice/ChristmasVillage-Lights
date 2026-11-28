@@ -27,6 +27,8 @@ usb_exit_side = "back"; // [plan] tentative, see BUILD.md open question 1
 
 // Rim (flat green underside of the base) width on each side, from the bottom photos.
 // Which edge is the front is a guess (turret bump assumed on the left). Confirm.
+lip_t         = 3.9;  // [caliper] thickness of the green rim at the opening edge (photos/lip-caliper.jpg).
+                      // Assumed = lip height: the inside opens out right above it. Confirm.
 rim_front     = 23;   // [photo]
 rim_back      = 28;   // [photo]
 rim_left      = 33;   // [photo] main body; the turret bump adds ~20 more

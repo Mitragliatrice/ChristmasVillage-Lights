@@ -14,8 +14,7 @@ The inside photos (2026-11-28) confirm the orientation: the "Byron Molds 1988" e
 The opening width and depth (~122 x 73) come from the tape photos and are good enough, because the panel
 keeps 2 mm clear on each side.
 
-a. **Lip height:** how tall the opening's edge is, from the table up to where the inside opens out
-   (how thick the base is). ______
+a. ~~Lip height~~: 3.90 mm by caliper (2026-11-28), assuming that's the green rim's thickness at the opening edge.
 
 ### 2. Cardboard fit card
 
@@ -25,7 +24,8 @@ can go in.
 
 1. Lay the house on its back. Slide the card in through the opening, printed side facing the front of the house,
    bottom edge at the rim, and let it lie against the inside of the back wall.
-2. **Fit:** does it go in and lie flat? If anything is in the way (the turret pocket, the center block),
+2. **Fit:** does it go in and lie flat? Slide it left and right too: how far past each side of the opening
+   can it go before it hits a wall? L ______ R ______ If anything is in the way (the turret pocket, the center block),
    trim the card until it fits and keep the scraps' shape. The trimmed card *is* the panel outline.
 3. **Windows:** shine a phone flashlight straight in through each front and side window. Where the light
    spot lands on the card, reach in through the opening and mark it with a pencil and a label
