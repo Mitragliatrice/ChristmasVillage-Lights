@@ -42,8 +42,8 @@ def test_provision_end_to_end_on_fake_device():
     assert fake.cfg["id"]["name"] == "victorian"
     assert fake.cfg["hw"]["led"]["ins"][0]["pin"] == [10]
     assert [(s["n"], s["start"], s["stop"]) for s in fake.state["seg"]] == [
-        ("parlor", 0, 2), ("entry", 2, 4), ("sunroom", 4, 7), ("bed_right", 7, 10), ("hall_up", 10, 12),
-        ("bed_left", 12, 14), ("turret_low", 14, 15), ("turret_high", 15, 16)]
+        ("family", 0, 4), ("dining", 4, 7), ("bed_right", 7, 10), ("bed_center", 10, 12),
+        ("bed_left", 12, 14), ("turret", 14, 16)]
     assert fake.presets["1"]["n"] == "village-default"
     assert ("POST", "/json/state", {"rb": True}) in fake.log
     # reboot happens after config and before segments
