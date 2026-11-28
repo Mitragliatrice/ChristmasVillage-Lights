@@ -131,16 +131,12 @@ Both baffles sit halfway between two pixels, so the baffle notch never lands on 
   and a root fillet on the rails, as in PLAN.
 - The shelf's back edge has a notch where it passes the upper strip row and the riser.
 
-**Soft edge lips** (PLAN, Colton 2026-11-28). The rigid shelf covers only about 116 x 55 mm of an inside that
-is roughly 165 x 105 (estimate from the rim widths). With ~25 mm open at the front wall, the downstairs row
-(z 34) can shine under the shelf edge straight onto the front wall up to about z 75, which is the bottom of
-the gable windows (z 72 to 89). So:
-
-- **Shelf:** 2 mm black foam lips on the front edge and both side edges, ~20 mm long to start. A 20 mm front
-  lip moves that line down to about z 64, clear of the upstairs windows.
-- **Both upstairs baffles:** a foam lip on the front edge (toward the gable windows) and the top edge
-  (toward the ceiling), ~20 mm to start.
-- All lengths are cut long and trimmed on the first fit. The edge beads and slots are part of the flat prints.
+**Gaps around the shelf and baffles.** The rigid shelf covers only about 116 x 55 mm of an inside that is
+roughly 165 x 105 (estimate from the rim widths). With ~25 mm open at the front wall, the downstairs row
+(z 34) can shine under the shelf edge onto the front wall up to about z 75, the bottom of the gable windows
+(z 72 to 89). The parts are printed plain, with no foam channels (Colton, 2026-11-28). If the bleed shows on
+the real house, glue 2 mm black craft foam to the shelf's front and side edges and the baffles' front and
+top edges (~20 mm, trimmed to fit), and note it here.
 
 ## Pixel map (from the fit card, 17 pixels)
 
@@ -226,7 +222,7 @@ lip, and about 110 to 115 mm at 50 mm forward of it. At the panel (10 mm forward
 **panel is 98 mm tall**. This replaces the earlier 113.5 from the upright card test (the card must have leaned
 forward into the taller part). Row 2 at z 80 only needs the panel to reach ~90. The card had a little play
 left and right, so ~116 mm wide fits. The upstairs baffles follow the ceiling slope (about 97 at the panel,
-rising to ~109 at 50 mm forward), with their foam top lips closing the rest.
+rising to ~109 at 50 mm forward).
 
 **Base: a full platform** (Colton, 2026-11-28), not an L-foot. A thin white plate runs forward from the
 panel's foot and fills most of the opening (~116 x 67). It keeps the panel from tipping, bounces light, and
@@ -250,7 +246,7 @@ If it sat hard against one side, everything shifts by that much.
    window only (photos 2026-11-28). Caliper pass still needs its exact heights and how far back it sits.
 4. **Right-side gable window:** is it part of the right front bedroom, or a separate room? Assumed part of
    the right bedroom (you said three upstairs bedrooms).
-5. ~~**Floor shelf?**~~ Decided: shelf at z 62 with soft edge lips (see Room plan).
+5. ~~**Floor shelf?**~~ Decided: shelf at z 62 (see Room plan).
 6. **Interior obstructions:** the bottom-depth photo shows a block near the top edge of the opening and
    raised shapes at the far end. Need to know what and how far they stick into the module's space.
 
@@ -260,7 +256,7 @@ From the plan review (2026-11-28). Not decided yet, just things to look at:
 
 1. **Hot spots:** the pixels face the windows directly. If they show as bright dots, aim them at a white
    surface or add a diffuser.
-2. **Foam lips:** do they fold as the house goes on and spring back? Trim lengths.
+2. **Gaps past the shelf and baffles:** does light bleed between floors or bedrooms? If so, glue on foam (see Room plan).
 3. **Locating the module:** the house is lowered on blind with ~3 mm of play each way. Small bumpers on the
    foot against the rim's inner edge would center it.
 4. **Strip hold-down:** the channels should grip the strip (adhesive fails in attic heat), with a clip at

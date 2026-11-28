@@ -140,19 +140,11 @@ Decided in the planning conversation on 2026-11-27. Each item says what we chose
     the panel's print orientation. The label on the black back face is painted white in the slicer.
   - Some bleed (mostly around baffle edges where they meet the ceramic) is accepted for the first rounds.
     Revisit only if it looks bad on a real house.
-  - **Soft edge lips (optional per house, Colton 2026-11-28).** Rooms are wider and deeper than the bottom
-    opening, so rigid baffles and shelves stop short of the ceramic walls. Where that gap matters, the free
-    edge gets a soft lip that bends while the house is lowered over the module and springs back out inside.
-    - Material: **2 mm black EVA craft foam**, cut with scissors. Opaque, springy, cheap, and trimmed to fit
-      each real house (so casting differences don't matter). Fallback: stiff black felt.
-    - Holding it: the baffle or shelf edge gets a printed **edge bead** (~5 mm thick, ~6 mm wide) with a
-      ~2.2 mm slot. The foam pushes into the slot and stays by friction, with two small pegs through
-      punched holes. No glue, replaceable. The bead prints flat with the part.
-    - Lip length is a per-edge house parameter (start ~20 mm, cut long and trim). The lip's top corner is cut
-      at ~45 degrees so the rim pushes it aside on the way down, not straight into it.
-    - Clearance to the opening is 3 mm on any edge that carries a lip (the folded foam passes with the part).
-    - Store with the foam pulled out or flat, so it doesn't take a set in attic heat.
-    - Check on a cardboard-and-foam mockup before modeling: does it fold and spring back as the house goes on?
+  - **Soft foam edges are an optional hand fix, not a printed feature** (Colton, 2026-11-28). Rooms are wider
+    and deeper than the bottom opening, so rigid baffles and shelves stop short of the ceramic walls. If that
+    gap shows on a real house, glue a strip of 2 mm black craft foam to the baffle or shelf edge and trim it
+    with scissors. No edge beads or slots are printed for it: they complicate the baffles and their
+    dovetails for something that may not be needed. Record any foam added in the house's BUILD.md.
 - **Material: PETG.** The village is stored in a hot attic and PLA parts deformed there last year.
 - **Printer: Bambu Lab H2C** (multi-color), so labels are painted a second color in the slicer, not done
   with a whole-layer color change.
