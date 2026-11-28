@@ -63,6 +63,8 @@ panel_t       = 3.0;
 rooms         = 5;              // [plan] family, dining | bed_left, bed_center, bed_right (+ turret pixels)
                                 // 2 baffles at baffle_x (one full height, one upstairs only)
 floor_rows_z  = [34, 80];       // [card] row 1 between bay and door centers, row 2 on the gable windows
+floor_shelf_z = 62;             // [plan] horizontal floor shelf (Colton, 2026-11-28); upstairs baffle sits on it
+floor_shelf_d = 65;             // [plan] reach forward from the panel; must fit the opening footprint
 side_wings    = [false, false]; // [plan] v1: side windows lit by room fill; add side-facing singles if dim
                                 // Both depend on the room being wider than the opening (MEASURE.md #4)
 extras        = [];             // turret pixels: positions wait for the turret caliper pass

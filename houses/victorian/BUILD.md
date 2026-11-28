@@ -119,8 +119,12 @@ Upstairs: one bedroom behind each gable.
 - **x 43.3, upstairs only** (z 62 up). It splits the left and center bedrooms. Downstairs it would cut the
   family room, so it stops at the floor line.
 
-Both sit halfway between two pixels, so the baffle notch never lands on a pixel. The floors still share
-light (no floor divider, accepted for round one).
+Both sit halfway between two pixels, so the baffle notch never lands on a pixel.
+
+**Floor shelf at z 62** (Colton, 2026-11-28): a horizontal shelf printed as part of the panel, reaching ~65 mm
+forward. The upstairs-only baffle sits on it, and the riser passes through a notch at its right end. It
+can't seal against the front wall (it has to fit through the opening), so it blocks most of the light
+between floors, not all.
 
 ## Pixel map (from the fit card, 14 pixels)
 

@@ -67,6 +67,11 @@ Decided in the planning conversation on 2026-11-27. Each item says what we chose
   fine** (decided 2026-11-28 on the Victorian, whose back is fully windowed); only bleed between rooms on the
   front matters.
 - **L-foot** keeps the panel standing (not a full base plate).
+- **Floor shelf (optional, per house):** a horizontal shelf sticking straight out of the panel front at the
+  floor line, printed as part of the panel (grows straight up from the bed, no supports). Upper-floor baffles
+  sit on it, the riser passes through a notch at one end. It must fit through the opening like everything
+  else, so it won't seal against the front wall; it blocks most floor-to-floor bleed, not all. Added
+  2026-11-28 for the Victorian (bedtime room by room needs a dark upstairs while downstairs is lit).
 - **Baffles are optional** per house (`rooms` parameter). One-room buildings get none and use 2 to 3 pixels
   spread wide as a single segment.
 - **One row of pixels per floor** by default. Tall windows (church, bank) may need 2 rows or a diffuser: test.
