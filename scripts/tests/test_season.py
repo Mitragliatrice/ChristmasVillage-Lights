@@ -177,7 +177,7 @@ def test_timer_cfg_replaces_timers_and_sets_timezone():
 
 def test_push_to_fake_board():
     house = _vic()
-    fake = wled.FakeWLED(pixel_count=16)
+    fake = wled.FakeWLED(pixel_count=17)
     st = storylib.load_story(house)
     s = _season()
     problems = season.push(house, wled.WLEDClient("x", fake), lambda fx: season.compile_house(house, st, s, fx),
