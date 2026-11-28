@@ -49,7 +49,8 @@ rooms         = 5;              // [plan] family, dining | bed_left, bed_center,
                                 // 3 baffles: 2 upstairs-only at the gables, 1 ground-only beside the door.
                                 // Fallback rooms = 4: one ground room, 2 baffles.
 floor_rows_z  = [36, 82];       // [plan] row 1 ground floor, row 2 upstairs (center gable gets a raised arm)
-side_wings    = [true, true];   // [plan] left: reach the far-left window + bay; right: dining room side windows.
+side_wings    = [true, true];   // [plan] left: reach the far-left window + bay; right: dining room side windows
+                                // (its front panels are solid, so the side is its only light).
                                 // Both depend on the room being wider than the opening (MEASURE.md #4)
 extras        = [];             // turret pixels: positions wait for the turret caliper pass
                                 // [[x, y, 48], [x, y, 85]]

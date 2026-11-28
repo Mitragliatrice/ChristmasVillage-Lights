@@ -49,7 +49,7 @@ Heights are from the table, window centers. x is from the main facade's left cor
 | Bay window (3 panes: front + 2 angled) | ground | 20 to 46 | 22 to 49 (36) | projects forward ~10 |
 | Plain arched window, right of bay | ground | 50 to 60 | 22 to 50 (36) | pierced grid |
 | Front door + fanlight | ground | 72 to 90 | 18 to 59 | fanlight pierced (48 to 59); door looks solid |
-| Dining room front, 3 arched white panels | ground | 96 to 160 | 16 to 53 (35) | look solid white: pierced or thin? See `photos/front-panels-circled.jpg` |
+| Dining room front, 3 arched white panels | ground | 96 to 160 | 16 to 53 | **solid decorative, no light** (Colton). See `photos/front-panels-circled.jpg` |
 | Left gable window (with balcony) | upper | 23 to 41 | 69 to 91 (80) | pierced |
 | Center gable window (small balcony) | upper | 72 to 89 | 80 to 102 (91) | ~11 higher than the side gables |
 | Right gable window (with balcony) | upper | 115 to 133 | 69 to 91 (80) | pierced |
@@ -67,13 +67,14 @@ Confirm.
 ## Room plan (Colton's layout, 2026-11-28)
 
 Five rooms plus the turret. Ground floor: **family room** on the left, **dining / sunroom** on the right (it
-wraps the right side of the house, and its front is the three white arched panels at the front right).
+wraps the right side of the house; its front is three solid decorative panels, so it shows only through
+its right side windows).
 Upstairs: one bedroom behind each gable.
 
 | Room | Floor | Windows it lights | WLED segment |
 |---|---|---|---|
 | Family room | ground, left | far-left window, bay, window right of bay, door fanlight | `family` |
-| Dining / sunroom | ground, right | 3 front panels + right side windows (right wing) | `dining` |
+| Dining / sunroom | ground, right | right side windows only, via the right wing | `dining` |
 | Left bedroom | upper | left gable window | `bed_left` |
 | Center bedroom | upper | center gable window (raised pixel arm, +11 mm) | `bed_center` |
 | Right bedroom | upper | right gable window | `bed_right` |
@@ -103,7 +104,7 @@ Row heights: row 1 z ~36, row 2 z ~82. Pixel pitch is 16.7 mm, so 7 pixels span 
 | Pixel # (0-based) | Location | WLED segment |
 |---|---|---|
 | 0 to 3 | row 1, left of the ground baffle | `family` |
-| 4 to 6 | row 1, right of the ground baffle | `dining` |
+| 4 to 6 | row 1, right of the ground baffle, wrapping onto the right wing toward the side windows | `dining` |
 | 7 to 9 | row 2, right | `bed_right` |
 | 10 to 11 | row 2, center (pixel 10 lifted to z ~91 for the higher center window) | `bed_center` |
 | 12 to 13 | row 2, left | `bed_left` |
@@ -129,8 +130,10 @@ the segments above go into it.
 2. **Antenna flag vs. width.** The flag is in-plane on the panel's side edge, so panel + flag must still pass
    through the 122 mm opening (or the panel is narrower). Board and data are on the left, so the flag goes
    right, which is also where the riser runs. Set its height once the panel width is known.
-3. **Dining room front panels** (circled in `photos/front-panels-circled.jpg`): pierced, thin enough to glow,
-   or solid? If solid, the dining room is lit only through its right side windows and pixels 4 to 6 move to the right wing.
+3. **Dining room side windows:** the front panels are solid (answered 2026-11-28), so the dining room is lit
+   only through the right side. Need a right-side photo with a tape: how many windows, heights, and how far
+   back they run. That sets the right wing's length and how many of pixels 4 to 6 sit on it (any left behind
+   the solid panels run dim or off).
 4. **Floor shelf?** Only if bleed between floors looks bad on the first test (see Room plan).
 5. **Interior obstructions:** the bottom-depth photo shows a block near the top edge of the opening and
    raised shapes at the far end. Need to know what and how far they stick into the module's space.
