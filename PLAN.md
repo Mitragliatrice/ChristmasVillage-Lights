@@ -84,10 +84,11 @@ Decided in the planning conversation on 2026-11-27. Each item says what we chose
   - Same treatment up the riser and to turret pixels.
   - Chamfered pass-through holes front to back, gentle bends only, strain-relief clamp at the USB-C exit.
   - Antenna cable gets its own channel, on the opposite side from the data wire.
-- **Antenna flag:** a tab in the plane of the panel, extending off one side edge about mid-height, patch
-  stuck to its back, facing outward, away from pixel wiring and the USB cable. (In-plane, not sticking out
-  the back, so the panel still prints back-face down.) Make its size/height/side parametric (measure the
-  actual patch).
+- **Antenna:** the patch sticks to the **back face** of the panel, in its own shallow recess, upper middle,
+  away from the data wire and the riser, facing the house's back wall (ceramic barely blocks WiFi). Changed
+  2026-11-28 from an in-plane tab off the side edge: on the Victorian a tab won't fit through the bottom
+  opening, and with the panel standing ~10 mm off the back wall there's room behind it. Make the recess
+  size parametric (measure the actual patch).
 - **Single-pixel holder** in lib: a clip that grips one cut pixel by its edges with a stub to mount on a
   post or turret tube.
 - **House name label** debossed ~0.6 mm on the back face, letters 5 to 6 mm tall, printed in a second color.

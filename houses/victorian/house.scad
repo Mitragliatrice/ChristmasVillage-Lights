@@ -74,8 +74,8 @@ extras        = [];             // turret pixels: positions wait for the turret 
 
 // ---- Electronics -----------------------------------------------------------
 shifter_slot  = true;
-antenna_side  = "right";  // [plan] board + data on the left, so the antenna goes right
-antenna_z     = 0;        // TBD: must clear the riser (also on the right) and fit inside opening_w
+antenna_side  = "back";   // [plan] patch on the back face, upper middle (PLAN changed 2026-11-28)
+antenna_z     = 92;       // [plan] bottom of the patch recess; patch size TBD (measure)
 
 // include <../../lib/village.scad>
 // village_module(...);   // lib not written yet

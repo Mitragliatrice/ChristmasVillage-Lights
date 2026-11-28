@@ -189,6 +189,23 @@ stands at the back-left corner, behind the left wing, and reaches the turret pas
 wall (pencil test, Colton 2026-11-28, `photos/turret-pencil-test.jpg`). One pixel per window level. Exact
 height and reach get settled on the first fit print.
 
+**Back face routing** (see the third drawing in `layout.svg`; all recesses, since the panel prints
+back-face down):
+
+- **XIAO pocket** at the lower left (seen from the front), USB-C pointing down. The right-angle USB-C plug
+  sits in the ~10 mm gap between the panel and the back wall, and a strain-relief slot at the bottom edge
+  holds the cable where it leaves.
+- **Shifter slot** (~13 x 10 mm) right next to it, toward the left wing.
+- **Three grooves** (`+`, `D`, `-`, STANDARDS.md order) from the XIAO through the shifter to a chamfered
+  pass-through behind pixel 0 on the left wing. The D groove widens after the shifter to hold the 330 ohm
+  resistor. The leads are only a few cm long, as PLAN wants.
+- **Riser:** three grooves up the back of the right wing, from row 1's end to row 2's start.
+- **Turret wires:** three grooves from row 2's end (left corner) over to the turret post.
+- **Antenna:** the patch sits in its own recess on the back face, upper middle, facing the back wall, with
+  its own U.FL cable channel up from the XIAO, away from the data grooves (left) and the riser (right).
+  (PLAN changed 2026-11-28: was a tab off the side edge, which won't fit through the opening.)
+- **Label** `VIC victorian` debossed in the middle.
+
 **Panel stands upright, no lean** (Colton, 2026-11-28). The back wall leans into the house going up, so
 the panel doesn't hug it. It stands vertical, ~10 mm forward of the back lip (wings angle back to the lip), as tall as it needs to be.
 Checked (Colton, 2026-11-28): standing straight up from the back lip of the opening,
@@ -206,9 +223,8 @@ If it sat hard against one side, everything shifts by that much.
    just run under the rim. On a hard surface it needs a fix, for example a thin printed riser frame or
    feet under the rim with a cable slot (loose, nothing attached to the ceramic). Undecided, revisit before
    setup on a hard surface.
-2. **Antenna flag vs. width.** The flag is in-plane on the panel's side edge, so panel + flag must still pass
-   through the 122 mm opening (or the panel is narrower). Board and data are on the left, so the flag goes
-   right, which is also where the riser runs. Set its height once the panel width is known.
+2. ~~**Antenna flag vs. width.**~~ Solved: the antenna moved to the back face (2026-11-28), in its own recess,
+   so nothing sticks out past the panel's edges.
 3. **Dining room:** answered. The front panels are solid, and the light goes out through the right-side bay
    window only (photos 2026-11-28). Caliper pass still needs its exact heights and how far back it sits.
 4. **Right-side gable window:** is it part of the right front bedroom, or a separate room? Assumed part of
