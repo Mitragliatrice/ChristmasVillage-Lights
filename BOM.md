@@ -25,9 +25,9 @@
 | SN74AHCT1G125 single-gate level shifters (on breakouts if possible) | https://www.amazon.com/s?k=SN74AHCT1G125 (only if the bench test fails) |
 | Inline USB power meter | https://www.amazon.com/s?k=USB+power+meter+inline (current, voltage drop, charger tests) |
 | 470 uF 10V capacitors | For larger houses (optional) |
-| 1.5A polyfuses | Optional, open question |
+| 1N4148 or 1N5817 diodes | Only if the bench test fails (diode trick) |
 | Kapton tape | U.FL strain relief, insulating the XIAO's underside pads |
-| White PLA or PETG, black filament (baffles), contrast color for labels | Material is an open question |
+| White PETG, black PETG (baffles), contrast color for labels | PETG because of attic storage |
 | 5th XIAO 3-pack | Spares for soldering mishaps |
 
 Note: USB cables must be 3A rated (20 to 22 AWG power conductors). Buy the 26 AWG wire from one brand.

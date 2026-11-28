@@ -46,5 +46,5 @@ and hostname `village-<slug>` (e.g. `village-victorian`).
 
 ## Colton
 
-Solo developer, comfortable with Python and Claude Code. Has a 3D printer (multi-color capable for
-label color changes). Prefers concrete answers and visuals when explaining physical layouts.
+Solo developer, comfortable with Python and Claude Code. Prints on a Bambu Lab H2C (multi-color) in PETG
+(the village is stored in a hot attic). Prefers concrete answers and visuals when explaining physical layouts.

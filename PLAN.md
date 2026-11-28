@@ -25,7 +25,10 @@ Decided in the planning conversation on 2026-11-27. Each item says what we chose
   Avoid D8/D9 (GPIO8/9 are boot strapping pins). Verify against Seeed's pinout diagram before soldering.
 - **3.3V data into 5V SK6812 is technically out of spec** (they want ~3.5V). It usually works on 1 to 2 inch
   leads. **Bench-test before designing the panel:** one XIAO, a 16-pixel strip, short fat USB cable, cold
-  room, full white. If it glitches, the default becomes a single-gate **SN74AHCT1G125** level shifter.
+  room, full white. If it glitches, first try the **diode trick**: feed pixel 0's 5V through a diode
+  (e.g. 1N4148/1N5817) so it runs at ~4.3V and accepts 3.3V data, then re-sends full-strength data to the
+  rest. Pixel 0 is usually an off pixel near the board anyway. If that's not enough, a single-gate
+  **SN74AHCT1G125** level shifter.
   Either way the panel gets an **optional shifter slot** beside the XIAO pocket. If a shifter is fitted,
   the resistor goes after it.
 - If WiFi is weak anywhere: aim the antenna out the open bottom / away from wiring first, then add a cheap
@@ -87,8 +90,9 @@ Decided in the planning conversation on 2026-11-27. Each item says what we chose
 - **Print orientation is decided first** in lib design, since the panel has features on both faces.
 - **Light bleed:** white PLA is translucent. Panel 2.5 to 3 mm thick or with a dark core/back; baffles
   printed black or thick, or rooms bleed into each other and out the back.
-- **Material:** PETG is safer than PLA if modules are ever stored in a hot garage or attic. LED heat itself
-  (1 to 2W typical) is fine for PLA. Open question.
+- **Material: PETG.** The village is stored in a hot attic and PLA parts deformed there last year.
+- **Printer: Bambu Lab H2C** (multi-color), so labels are painted a second color in the slicer, not done
+  with a whole-layer color change.
 - **Wire groove starting dims** (26 AWG silicone is ~1.5 mm OD, varies by brand): 1.7 to 1.8 mm wide, 2.0 mm
   deep, 0.2 to 0.3 mm snap lips, walls at least 1.2 mm, ~3 mm pitch. **Print a groove test coupon first**,
   and buy one wire brand for everything.
@@ -140,11 +144,13 @@ Decided in the planning conversation on 2026-11-27. Each item says what we chose
 3. Flash WLED, restore that house's cfg/presets, set their WiFi.
 4. Run the same scripts with their hostnames. Adjust fit clearance if their casting differs.
 
-## Open questions
+## Decided after review
 
-- PLA vs PETG for modules (depends on where the village is stored off-season).
-- Level shifter by default, or only if the bench test fails.
-- Polyfuse per house (optional 1.5A) or not.
+- PETG for all modules.
+- Level shifting only if the bench test fails (see STANDARDS.md bench test). First fix to try is the
+  diode trick on pixel 0; second is the SN74AHCT1G125.
+- No polyfuse per house. Risk is low at 5V from a port with its own short protection; the pre-install
+  test catches shorts. Revisit if the charger turns out to lack short-circuit protection.
 
 ## Next steps
 

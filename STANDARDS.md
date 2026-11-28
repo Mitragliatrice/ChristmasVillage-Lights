@@ -29,6 +29,16 @@ Conventions every house follows, so builds and family copies are interchangeable
 - Panel 2.5 to 3 mm (or dark core). Baffles black or thick.
 - Record slicer project (3MF), filament and color-change layer per house.
 
+## Bench test (once, before designing the panel)
+
+1. Flash WLED on one XIAO from install.wled.me (Chrome, USB-C cable).
+2. Solder 16 pixels of strip to it per the pin table, resistor inline, with leads as long as the longest planned.
+3. Power through the USB meter on the longest USB cable you plan to use.
+4. WLED LED settings: GPIO 10, 16 LEDs, SK6812 RGBW, color order GRB, ABL 1500 mA.
+5. Run full white, then fast effects (e.g. Rainbow at max speed, Twinkle) for 30 minutes.
+6. Pass: no random flashes, no wrong colors, last pixel behaves like the first.
+   Fail: add the diode trick on pixel 0, retest. Still failing: add the SN74AHCT1G125.
+
 ## Pre-install test (every house)
 
 1. Continuity check every joint; confirm 5V/GND are not shorted and polarity is right.
