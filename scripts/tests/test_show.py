@@ -20,11 +20,11 @@ def test_bedtime_order_ranks_and_stay_lit():
 def test_bedtime_room_by_room_in_configured_order():
     vic = [e for e in show.bedtime(_houses(), step=10, transition=2).sorted() if e.slug == "victorian"]
     labels = [e.label for e in vic]
-    assert labels == ["nursery off", "bedroom off", "kitchen off", "turret off", "parlor off",
-                      "house off (all rooms dark)"]
+    assert labels == ["bed_left off", "bed_right off", "hall_up off", "turret_high off", "turret_low off",
+                      "sunroom off", "entry off", "parlor off", "house off (all rooms dark)"]
     times = [e.t for e in vic]
     assert times == sorted(times) and times[1] - times[0] == 10
-    assert vic[0].payload == {"tt": 20, "seg": [{"id": 3, "on": False}]}
+    assert vic[0].payload == {"tt": 20, "seg": [{"id": 5, "on": False}]}
 
 
 def test_bedtime_default_is_reverse_room_order():

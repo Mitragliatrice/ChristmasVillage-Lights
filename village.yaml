@@ -35,20 +35,23 @@ houses:
     charger_port: null
     abl_ma: 1000
     floors: 2
-    segments:                # PLACEHOLDER ranges, room order
-      - {name: parlor, start: 0, stop: 4}
-      - {name: kitchen, start: 4, stop: 8}
-      - {name: bedroom, start: 8, stop: 12}
-      - {name: nursery, start: 12, stop: 15}
-      - {name: turret, start: 15, stop: 16}
+    segments:                # PROVISIONAL draft from houses/victorian (PR #1), until calipers; stop is exclusive
+      - {name: parlor, start: 0, stop: 2}
+      - {name: entry, start: 2, stop: 4}
+      - {name: sunroom, start: 4, stop: 7}
+      - {name: bed_right, start: 7, stop: 10}
+      - {name: hall_up, start: 10, stop: 12}
+      - {name: bed_left, start: 12, stop: 14}
+      - {name: turret_low, start: 14, stop: 15}
+      - {name: turret_high, start: 15, stop: 16}
     extras: [turret]         # names only; positions live in house.scad
     lib_version: null
     show:
       x: 0.30                # left-to-right position in the village, 0..1 (Santa sweep order)
       bedtime_rank: 3        # lower goes to bed earlier
       wake_rank: 3           # lower wakes earlier
-      # segment order for bedtime; default is the reverse of `segments` (downstairs last)
-      bedtime_segments: [nursery, bedroom, kitchen, turret, parlor]
+      # segment order for bedtime (upstairs first, parlor last); default is the reverse of `segments`
+      bedtime_segments: [bed_left, bed_right, hall_up, turret_high, turret_low, sunroom, entry, parlor]
 
   # PLACEHOLDER houses below: slugs, pixel counts, and positions are guesses so the show scripts have a
   # full village to dry-run against. Replace each one when the real house is measured.
