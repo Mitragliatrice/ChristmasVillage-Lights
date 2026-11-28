@@ -127,6 +127,8 @@ Both baffles sit halfway between two pixels, so the baffle notch never lands on 
   tongues ride in the panel's vertical rails (as in PLAN), and the shelf comes to rest on two small ledges on
   the panel front at z 62. The half-dovetails stay (PLAN): they stop the cross pulling away from the panel. The
   rails end at the shelf and the shelf sits on its ledges, which stop it sliding down. No glue, and it all lifts out for storage.
+- Every joint (both rails, both tongues, both shelf ledges) gets a reinforcing modifier (5 walls, 100% infill)
+  and a root fillet on the rails, as in PLAN.
 - The shelf's back edge has a notch where it passes the upper strip row and the riser.
 
 It can't seal against the front wall (it has to fit through the opening), so it blocks most of the light

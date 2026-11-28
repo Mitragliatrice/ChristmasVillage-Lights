@@ -112,6 +112,16 @@ Decided in the planning conversation on 2026-11-27. Each item says what we chose
   - Starting clearance ~0.25 mm per side (PETG); tune with a dovetail sample on the test coupon.
   - Why: no snap clips to fatigue over yearly storage, positive alignment, and the overlapping joint blocks
     light where a clip would leave a gap. Slot positions are fixed per house in its house file.
+  - **Reinforce every joint** (Colton, 2026-11-28): the dovetail rails, the baffle tongues and the shelf ledges.
+    - Slicer: lib exports a small **modifier STL** for each part that covers each joint plus ~3 mm around it,
+      through the full thickness. In Bambu Studio it is loaded as a modifier with 5 walls, 100% infill and
+      5 top/bottom layers; the rest of the part keeps normal settings. The saved `.3mf` project goes in
+      `houses/<slug>/stl/` so the modifiers are reproduced exactly.
+    - Geometry: the panel's rails grow straight up from the print bed, so pulling a baffle away from the panel
+      loads them across layer lines (PETG's weak direction). Give each rail a ~1 mm fillet at its root and
+      a root at least 3 mm wide, and keep the angled flank short. Baffle tongues and shelf ledges print in
+      plane, which is the strong direction.
+    - The test coupon's dovetail uses the same modifier, so the fit test is also a strength test.
 - **Light bleed:** white PETG is translucent, so color is set by layer height (cheap on the H2C: a few
   layer color changes per part, no painting or modifiers).
   - **Baffles:** printed flat, white / black / white sandwich, 0.8 mm each (2.4 mm total). The black core
