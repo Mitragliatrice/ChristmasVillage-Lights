@@ -14,8 +14,8 @@ error, could be off 5 to 10 mm. **TBD** = not visible in any photo yet.
 
 | What | Value | Source | Photo |
 |---|---|---|---|
-| Bottom opening, inside width (L-R) | ~122 | photo | `photos/bottom-width.jpg` (5.3 to 17.45 cm) |
-| Bottom opening, inside depth (F-B) | ~73 | photo | `photos/bottom-depth.jpg` (2.8 to 10.1 cm) |
+| Bottom opening, inside width (L-R) | ~122 | photo, good enough (panel has 2 mm margin each side) | `photos/bottom-width.jpg` (5.3 to 17.45 cm) |
+| Bottom opening, inside depth (F-B) | ~73 | photo, good enough | `photos/bottom-depth.jpg` (2.8 to 10.1 cm) |
 | Rim width front / back / left / right | ~23 / 28 / 33 / 23 | photo | both bottom photos |
 | Turret bump on the rim (left side) | ~20 more past the left rim | photo | `photos/bottom-width.jpg` |
 | Base footprint, outer | ~175 W x 124 D (~195 W with turret bump) | photo | both bottom photos |
@@ -33,8 +33,7 @@ rim edge is the front, "Jennie 2017" is the back, and the turret is the curved p
 
 **Inside, from the photos:** one open cavity, no inner walls. A block hangs down from the front wall at the
 center (the recessed center section behind the door and center gable), so the depth is shortest there.
-There's a **small hole (~8 x 5 mm, photo estimate) in the back wall at the center, right at the rim**,
-probably the original cord hole.
+The dark spot low on the back wall in the inside photo is **not a hole** (Colton, 2026-11-28).
 
 **The opening is much narrower than the facade** (122 vs ~164). The green rim is 23 to 33 mm wide, far more
 than a ceramic wall, so the base is probably a thick flange and the room above it is wider than the hole.
@@ -161,11 +160,10 @@ the segments above go into it.
 
 ## Open questions
 
-1. **USB exit.** No notch in the rim, but there's a small hole in the back wall at the center, right at the
-   rim (photo estimate ~8 x 5 mm). A USB cable fits through it, but no plug overmold does (USB-C ~11 x 6,
-   USB-A bigger). Once the hole is measured, the options are (a) run the cable under the rim on a thin printed
-   riser, or (b) pass a cable with a plug at one end only through the hole and wire its bare end inside.
-   (b) changes the USB-into-the-XIAO power path in PLAN, so it's Colton's call.
+1. **USB exit.** There's no notch, hole or gap in the rim (Colton, 2026-11-28). On carpet the cable can
+   just run under the rim. On a hard surface it needs a fix, for example a thin printed riser frame or
+   feet under the rim with a cable slot (loose, nothing attached to the ceramic). Undecided, revisit before
+   setup on a hard surface.
 2. **Antenna flag vs. width.** The flag is in-plane on the panel's side edge, so panel + flag must still pass
    through the 122 mm opening (or the panel is narrower). Board and data are on the left, so the flag goes
    right, which is also where the riser runs. Set its height once the panel width is known.

@@ -9,12 +9,13 @@ Most inside measurements are hard to reach, so a cardboard card does the measuri
 The inside photos (2026-11-28) confirm the orientation: the "Byron Molds 1988" edge of the rim is the
 **front**, the "Jennie 2017" edge is the **back**, and the turret is the curved pocket at the back-left.
 
-### 1. Two quick measurements (calipers, reachable from the opening)
+### 1. One quick measurement
 
-a. **Opening width and depth** across the rim (inside jaws). ______ x ______ (photo says ~122 x 73)
-b. **The small hole in the back wall**, center, right at the rim (photo `inside-up.jpg`): width ______
-   height ______, and how high its bottom edge is above the rim ______. It looks like the original cord
-   hole, so it may be how the USB cable gets out (see BUILD.md open question 1).
+The opening width and depth (~122 x 73) come from the tape photos and are good enough, because the panel
+keeps 2 mm clear on each side.
+
+a. **Lip height:** how tall the opening's edge is, from the table up to where the inside opens out
+   (how thick the base is). ______
 
 ### 2. Cardboard fit card
 
