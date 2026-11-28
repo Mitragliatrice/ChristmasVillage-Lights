@@ -39,12 +39,11 @@ replaces measurements #1 to #6, #10, #11 and #13 below.
 
 Card marked and photographed (`photos/fit-card-marked.jpg`). It fit with a little play left and right.
 
-### Still needed: back wall lean
+### Still needed: upright card test
 
-The back wall leans into the house going up. With the house standing upright, put a square (or a book) flat
-on the table against the outside of the back wall, and measure the gap between the wall and the square at
-about 100 mm up. ______ mm at ______ mm up. (The wall is an even thickness, so the outside lean matches the
-inside.)
+The panel stands upright instead of leaning with the back wall. Tape the fit card upright to a small block,
+stand it on the table at the back edge of the opening, and lower the house over it. Does the house sit flat?
+______ If not, how far forward did the card need to move? ______
 
 ### 3. Then a cheap first print
 

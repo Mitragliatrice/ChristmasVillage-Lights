@@ -106,11 +106,11 @@ Upstairs: one bedroom behind each gable.
 | Room | Floor | Windows it lights | WLED segment |
 |---|---|---|---|
 | Family room | ground, left | far-left window, bay, window right of bay, door fanlight, left-side six-pane (room fill) | `family` |
-| Dining / sunroom | ground, right | right-side bay window only (room fill from pixels 4 and 5) | `dining` |
+| Dining / sunroom | ground, right | right-side bay window (pixel 6 on the right wing) + room fill from pixels 4 and 5 | `dining` |
 | Left bedroom | upper | left gable window | `bed_left` |
 | Center bedroom | upper | center gable window | `bed_center` |
-| Right bedroom | upper | right front gable window + right-side gable window (room fill) | `bed_right` |
-| Turret | both levels | lower and upper turret windows (back-left corner) | `turret` |
+| Right bedroom | upper | right front gable window + right-side gable window (pixel 7 on the right wing) | `bed_right` |
+| Turret | both levels | lower and upper turret windows (pixels on the left wing) | `turret` |
 
 **Baffles: 2** (`rooms = 5`), placed from the fit card (x from the card's left edge, physical mm):
 
@@ -121,12 +121,20 @@ Upstairs: one bedroom behind each gable.
 
 Both sit halfway between two pixels, so the baffle notch never lands on a pixel.
 
-**Floor shelf at z 62** (Colton, 2026-11-28): a horizontal shelf printed as part of the panel, reaching ~65 mm
-forward. The upstairs-only baffle sits on it, and the riser passes through a notch at its right end. It
-can't seal against the front wall (it has to fit through the opening), so it blocks most of the light
+**Floor shelf at z 62** (Colton, 2026-11-28), ~65 mm deep. Assembly (chosen 2026-11-28):
+
+- The shelf and both baffles are **flat prints** (white / black / white, like PLAN's baffles).
+- They **interlock egg-crate style**: the full-height baffle and the shelf each have a half-depth slot so
+  they cross, and the upstairs baffle has a slot that drops onto the shelf.
+- The whole cross then **slides down the panel from the top** as one piece. The baffles' half-dovetail
+  tongues ride in the panel's vertical rails (as in PLAN), and the shelf comes to rest on two small ledges on
+  the panel front at z 62. Nothing new to dovetail, and it all comes apart for storage.
+- The shelf's back edge has a notch where it passes the upper strip row and the riser.
+
+It can't seal against the front wall (it has to fit through the opening), so it blocks most of the light
 between floors, not all.
 
-## Pixel map (from the fit card, 14 pixels)
+## Pixel map (from the fit card, 16 pixels)
 
 ![panel layout](layout.svg)
 
@@ -144,38 +152,44 @@ The three gable windows sit at the same height on the card (~80), so the earlier
 higher" guess from the front photo was perspective. No raised arm needed.
 
 **Strip:** two 6-pixel pieces (100 mm each, x 10 to 110), 16.7 mm pitch, first pixel at x 18.3. Row 1 at
-z 34 (between the bay and door centers), row 2 at z 80. Board pocket at the lower left of the back face,
-row 1 runs left to right, 3-wire riser on the right, row 2 runs right to left, then the two turret pixels
-chain off the left end.
+z 34 (between the bay and door centers), row 2 at z 80. Board pocket at the lower left of the back face.
+Row 1 runs left to right, then the chain goes up the **right wing** (side bay pixel, side gable pixel,
+the wing doubles as the riser), row 2 runs right to left, and the two turret pixels on the **left wing**
+end the chain.
 
 | Pixel # (0-based) | x | Location | WLED segment |
 |---|---|---|---|
 | 0 | 18.3 | row 1, on the bay | `family` |
 | 1 | 35.0 | row 1, between bay and door | `family` |
 | 2, 3 | 51.6, 68.3 | row 1, either side of the door center | `family` |
-| 4, 5 | 85.0, 101.6 | row 1, behind the solid front panels: room fill that glows out the right-side bay | `dining` |
-| 6 | 101.6 | row 2, on the R gable | `bed_right` |
-| 7 | 85.0 | row 2 | `bed_right` |
-| 8, 9 | 68.3, 51.6 | row 2, either side of the C gable center | `bed_center` |
-| 10 | 35.0 | row 2 | `bed_left` |
-| 11 | 18.3 | row 2, on the L gable | `bed_left` |
-| 12 | | turret, lower windows (single pixel, wired off pixel 11) | `turret` |
-| 13 | | turret, upper windows (single pixel) | `turret` |
+| 4, 5 | 85.0, 101.6 | row 1, behind the solid front panels (room fill) | `dining` |
+| 6 | right wing | single pixel, z ~30, aimed right at the side bay window | `dining` |
+| 7 | right wing | single pixel, z ~80, aimed right at the side gable window | `bed_right` |
+| 8 | 101.6 | row 2, on the R gable | `bed_right` |
+| 9 | 85.0 | row 2 | `bed_right` |
+| 10, 11 | 68.3, 51.6 | row 2, either side of the C gable center | `bed_center` |
+| 12 | 35.0 | row 2 | `bed_left` |
+| 13 | 18.3 | row 2, on the L gable | `bed_left` |
+| 14 | left wing | single pixel, z ~45, aimed left into the turret's lower windows | `turret` |
+| 15 | left wing | single pixel, z ~85, aimed left into the turret's upper windows | `turret` |
 
-**Side windows** (family's left six-pane, the dining bay and the right bedroom's side gable window) get no
-pixels of their own in v1. The row-end pixels (0, 5, 6, 11) sit ~8 mm from the panel edges and light those
-rooms, which glow out the side windows. That saves ~18 solder joints and drops the wings (`side_wings` off).
-If a side window looks dim on the first test, add a side-facing single pixel there.
+**Wings** (Colton, 2026-11-28): short side pieces at each panel end that hold single pixels aimed sideways.
+They stay inside the opening footprint. The **right wing** reaches ~30 to 35 mm forward toward the side bay
+and side gable (about halfway back along the right wall). The **left wing** stays near the back, at the
+turret pocket (back-left), aiming its two pixels into the turret. The left six-pane window (family room,
+toward the front) gets room fill for now; add a pixel there if it looks dim.
 
-**Back wall leans in** (Colton, 2026-11-28): the card lay flat on the back wall but tilted, leaning into the
-house from bottom to top (mold draft). A panel standing straight up would hit the wall at the top, so the
-panel tilts to match the wall (`back_lean_deg`, to measure) or stands far enough forward. The card had a
-little play left and right before its top corners touched the sloped ceiling, so ~116 mm wide fits.
+**Panel stands upright, no lean** (Colton, 2026-11-28). The back wall leans into the house going up, so
+the panel doesn't hug it. It stands vertical at the back edge of the opening, as tall as it needs to be.
+The only check is that its top clears the leaning wall. To check: tape the fit card upright to a small
+block, stand it on the table at the back edge of the opening, and lower the house over it. If the house sits
+flat, upright works. If the top catches, the panel moves forward a few mm or gets a chamfered top. The card
+had a little play left and right, so ~116 mm wide fits.
 
 **Card position:** the x values assume the card sat centered in the opening (about 2.75 mm clear each side).
 If it sat hard against one side, everything shifts by that much.
 
-14 pixels x 80 mA = ~1.1 A worst case, so ABL 1000 mA (matches `village.yaml`).
+16 pixels x 80 mA = ~1.3 A worst case, so ABL 1000 mA (matches `village.yaml`).
 
 ## Open questions
 
