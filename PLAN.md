@@ -204,6 +204,8 @@ Decided in the planning conversation on 2026-11-27. Each item says what we chose
 1. Order parts (see BOM.md).
 2. Measure the Victorian: inside width x depth of the bottom opening, height to upstairs windows, which walls
    have windows, rooms, turret window heights. Photos with a tape measure in frame.
+   Photo pass done 2026-11-28: draft spec and room plan in `houses/victorian/`; caliper list in
+   `houses/victorian/MEASURE.md` still to do before modeling.
 3. Measure the tree hole diameter. Measure smallest and largest house openings to size the shared lib.
 4. Build the shared OpenSCAD lib + the Victorian as house #1, print, test-fit.
 5. Quick test now: power a short piece of strip with an SP110E (Colton already owns four) under the Victorian in a dark room to check

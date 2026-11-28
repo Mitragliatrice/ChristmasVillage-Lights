@@ -1,0 +1,61 @@
+// Victorian: Byron Molds 1988 mold, painted 2017 ("Jennie 2017" on the rim).
+// House #1. All units mm. This file only sets parameters and calls lib/ modules.
+//
+// STATUS: DRAFT from tape-measure photos (2026-11-28). Every number tagged
+//   [photo]   = read off a tape in a photo, good to about +/-3 mm
+//   [persp]   = read off a photo with perspective error, could be off 5 to 10 mm
+//   [plan]    = a design choice, not a measurement
+// Nothing here is modeled until the caliper pass in MEASURE.md replaces the
+// [photo]/[persp] values. See BUILD.md for the room plan and pixel map.
+//
+// Coordinates (same as the photos): x = left to right looking at the FRONT
+// of the house, y = back to front, z = up from the table.
+
+// lib_version = "lib-v1";   // not tagged yet
+
+house_name    = "Victorian";  // debossed on the back face
+house_tag     = "VIC";        // short tag for loose parts (baffles, arms)
+fit_clear     = 1.0;          // [plan] clearance to the ceramic
+
+// ---- Ceramic measurements -------------------------------------------------
+opening_w     = 122;  // [photo] bottom opening, inside width (L-R)   tape: 5.3 to 17.45 cm
+opening_d     = 73;   // [photo] bottom opening, inside depth (F-B)   tape: 2.8 to 10.1 cm
+interior_w    = 0;    // UNKNOWN: inside width just above the rim and at z = 80. Caliper.
+interior_d    = 0;    // UNKNOWN: inside depth at the bay, door and sunroom. Caliper.
+cord_notch    = false;  // [photo] no notch visible in the rim; confirm
+usb_exit_side = "back"; // [plan] tentative, see BUILD.md open question 1
+
+// Rim (flat green underside of the base) width on each side, from the bottom photos.
+// Which edge is the front is a guess (turret bump assumed on the left). Confirm.
+rim_front     = 23;   // [photo]
+rim_back      = 28;   // [photo]
+rim_left      = 33;   // [photo] main body; the turret bump adds ~20 more
+rim_right     = 23;   // [photo]
+footprint_w   = 175;  // [photo] base outer width without the turret bump (~195 with it)
+footprint_d   = 124;  // [photo] base outer depth at mid-width
+
+// ---- Window targets (z from the table, x from the main facade's left corner) ----
+// Front facade is ~164 mm wide [persp]; the turret sticks out ~14 mm past its left corner.
+// x values are on the facade, NOT yet on the opening. Mapping needs rim_left + wall thickness.
+win_ground_z  = 36;   // [persp] center of ground-floor windows (span ~22 to 50)
+win_upper_z   = 80;   // [persp] center of left/right gable windows (span ~69 to 91)
+win_center_z  = 91;   // [persp] center gable window sits ~11 mm higher (span ~80 to 102)
+turret_low_z  = 48;   // [persp] turret lower windows, probably reads high
+turret_up_z   = 85;   // [persp] turret upper windows, probably reads high
+
+// ---- Panel ------------------------------------------------------------------
+panel_t       = 3.0;
+rooms         = 3;              // [plan] 2 baffles: left / center / right columns
+floor_rows_z  = [36, 82];       // [plan] row 1 ground floor, row 2 upstairs (center gable gets a raised arm)
+side_wings    = [true, true];   // [plan] left: reach the far-left window + bay; right: sunroom side window.
+                                // Both depend on the room being wider than the opening (MEASURE.md #4)
+extras        = [];             // turret pixels: positions wait for the turret caliper pass
+                                // [[x, y, 48], [x, y, 85]]
+
+// ---- Electronics -----------------------------------------------------------
+shifter_slot  = true;
+antenna_side  = "right";  // [plan] board + data on the left, so the antenna goes right
+antenna_z     = 0;        // TBD: must clear the riser (also on the right) and fit inside opening_w
+
+// include <../../lib/village.scad>
+// village_module(...);   // lib not written yet
