@@ -1,32 +1,106 @@
 # Every house in the village. Slug is used for folder, label, WLED name, hostname.
 # Pixel indexes are 0-based. Fill in as each house is built.
+#
+# Segment ranges follow WLED exactly: `start` is the first pixel, `stop` is one PAST the last pixel
+# (exclusive). A 3-pixel parlor on pixels 0, 1, 2 is {start: 0, stop: 3}.
+#
+# `placeholder: true` marks a house whose numbers are guesses (not measured / not wired yet).
+# provision.py refuses to push a placeholder house unless you pass --allow-placeholder.
+# show.py and the other scripts still use placeholders, so --dry-run works before anything is built.
 
-wled_version: null           # pin one version for the whole village
+wled:
+  version: "16.0.1"          # pinned for the whole village. Verify on the first-house bench test.
+  release: ESP32-C3          # WLED build name for the XIAO ESP32-C3 (info.release on the device)
+  firmware_file: WLED_16.0.1_ESP32-C3.bin   # expected OTA binary name; check the release page
 lib_version: null            # current lib tag
+
+# Applied to every house unless the house overrides the key.
+defaults:
+  led_type: sk6812-rgbw      # sk6812-rgbw | ws2812b-rgb (see scripts/wled.py LED_TYPES)
+  data_gpio: 10              # XIAO D10
+  color_order: GRB           # verify on the first strip of each batch
+  auto_white: none           # scripts drive the white channel explicitly
+  led_ma: 80                 # mA per pixel at full RGBW white
+  abl_ma: 1000               # current limit; lower for small houses
+  default_bri: 90            # boot brightness 0-255 (~35%); houses run at 20-50%
 
 houses:
   - slug: victorian
     hostname: village-victorian
     status: planned          # planned | printed | wired | done
+    placeholder: true        # PLACEHOLDER: not measured yet; pixel_count and segments are guesses
     led_type: sk6812-rgbw
     data_pin: D10
-    pixel_count: null
+    pixel_count: 16          # PLACEHOLDER
     charger_port: null
     abl_ma: 1000
     floors: 2
-    segments: []             # e.g. [{name: parlor, start: 0, stop: 2}, ...]
+    segments:                # PLACEHOLDER ranges, room order
+      - {name: parlor, start: 0, stop: 4}
+      - {name: kitchen, start: 4, stop: 8}
+      - {name: bedroom, start: 8, stop: 12}
+      - {name: nursery, start: 12, stop: 15}
+      - {name: turret, start: 15, stop: 16}
     extras: [turret]         # names only; positions live in house.scad
     lib_version: null
+    show:
+      x: 0.30                # left-to-right position in the village, 0..1 (Santa sweep order)
+      bedtime_rank: 3        # lower goes to bed earlier
+      wake_rank: 3           # lower wakes earlier
+      # segment order for bedtime; default is the reverse of `segments` (downstairs last)
+      bedtime_segments: [nursery, bedroom, kitchen, turret, parlor]
+
+  # PLACEHOLDER houses below: slugs, pixel counts, and positions are guesses so the show scripts have a
+  # full village to dry-run against. Replace each one when the real house is measured.
+  - slug: bakery
+    hostname: village-bakery
+    status: planned
+    placeholder: true
+    pixel_count: 6           # PLACEHOLDER
+    abl_ma: 500
+    floors: 1
+    segments:
+      - {name: shop, start: 0, stop: 3}
+      - {name: upstairs, start: 3, stop: 6}
+    show: {x: 0.10, bedtime_rank: 1, wake_rank: 0}   # bakery goes to bed first, wakes first
+
+  - slug: church
+    hostname: village-church
+    status: planned
+    placeholder: true
+    pixel_count: 4           # PLACEHOLDER
+    abl_ma: 500
+    floors: 1
+    segments:
+      - {name: nave, start: 0, stop: 3}
+      - {name: steeple, start: 3, stop: 4}
+    show: {x: 0.55, bedtime: stay_lit, wake_rank: 2}   # own schedule: stays lit through bedtime
+
+  - slug: bank
+    hostname: village-bank
+    status: planned
+    placeholder: true
+    pixel_count: 3           # PLACEHOLDER
+    abl_ma: 400
+    floors: 1
+    segments:
+      - {name: lobby, start: 0, stop: 3}
+    show: {x: 0.80, bedtime_rank: 0, wake_rank: 4}    # bank closes early, opens late
 
   - slug: tree
     hostname: village-tree
     status: planned
-    led_type: ws2812b-rgb-fairy-wire
+    placeholder: true
+    led_type: ws2812b-rgb    # RGB fairy wire on its own XIAO
+    color_order: GRB         # PLACEHOLDER: fairy wire is often RGB, verify
     data_pin: D10
-    pixel_count: null
+    pixel_count: 20          # PLACEHOLDER
     charger_port: null
-    abl_ma: 1000
-    segments: []
+    abl_ma: 600
+    led_ma: 55
+    segments:
+      - {name: tree, start: 0, stop: 20}
     lib_version: null
+    show: {x: 0.45, bedtime: stay_lit, wake_rank: 1}
 
-# Add the other 8 houses here as they get measured (bank, church, ...).
+# Add the other houses here as they get measured.
