@@ -144,7 +144,7 @@ Decided in the planning conversation on 2026-11-27. Each item says what we chose
 
 ## Level shifter (standard on every house)
 
-- Part: **SN74AHCT1G125** (single gate, SOT-23-5) soldered onto a **SOT-23 to DIP adapter board**, so it can
+- Part: **SN74AHCT1G125DBVR** (single gate, SOT-23-5) soldered onto a **SparkFun BOB-00717** SOT23 to DIP adapter (11.7 x 8.6 mm), both from DigiKey, so it can
   be hand-soldered and has proper pads. Fallback if unavailable: SN74AHCT125N (DIP-14), using one gate.
 - Wiring (SOT-23-5 pinout, verify against the datasheet):
   - pin 1 OE  -> GND (always enabled)
@@ -153,7 +153,7 @@ Decided in the planning conversation on 2026-11-27. Each item says what we chose
   - pin 4 Y   -> 330 ohm resistor -> strip DIN
   - pin 5 VCC <- 5V
 - It's powered from 5V, so its output swings to 5V and the strip reads it cleanly.
-- Fits in the reserved **shifter slot** beside the XIAO pocket: ~12 x 10 mm pocket for the adapter board,
+- Fits in the reserved **shifter slot** beside the XIAO pocket: ~13 x 10 mm pocket for the adapter board,
   in-line with the data groove, so the data wire runs XIAO -> shifter -> resistor -> strip.
 - Adds ~5 solder joints per house (plus soldering the chip to its adapter).
 - Why standard: out-of-spec 3.3V data can glitch later (new strip batch, different cable, temperature),

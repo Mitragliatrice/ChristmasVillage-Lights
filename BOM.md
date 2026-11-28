@@ -9,7 +9,7 @@
 | USB-A to USB-C cable | 1 | Length per layout, right-angle C end preferred |
 | 26 AWG silicone wire (red / white / black, see STANDARDS.md) | short lengths | Board to strip, riser, turret pixels |
 | 330 ohm resistor | 1 | Inline on data wire, after the shifter |
-| SN74AHCT1G125 (SOT-23-5, DBVR) on a SOT-23 to DIP adapter | 1 | Level shifter, standard on every house |
+| SN74AHCT1G125DBVR on a SparkFun BOB-00717 adapter | 1 | Level shifter, standard on every house. Adapter has 6 pads, chip 5 pins: record the pad mapping in STANDARDS.md after the first build |
 | Printed module | 1 set | Panel, L-foot, brackets, wings, baffles as needed |
 
 ## Buy once (shared)
@@ -23,8 +23,8 @@
 | 26 AWG silicone wire kit | https://www.amazon.com/s?k=26+AWG+silicone+wire+kit |
 | Heat shrink assortment | https://www.amazon.com/s?k=heat+shrink+tubing+assortment |
 | 330 ohm resistors | https://www.amazon.com/s?k=330+ohm+resistor+pack |
-| SN74AHCT1G125DBVR level shifters (x20, SOT-23 package, not the smaller SC-70) | https://www.digikey.com/en/products/result?keywords=SN74AHCT1G125DBVR |
-| SOT-23 to DIP adapter boards (x20) | https://www.amazon.com/s?k=SOT-23+to+DIP+adapter+board |
+| DigiKey: TI SN74AHCT1G125DBVR level shifter (x20, cut tape; DBVR = SOT-23, not DCKR) | https://www.digikey.com/en/products/result?keywords=SN74AHCT1G125DBVR |
+| DigiKey: SparkFun BOB-00717 SOT23 to DIP adapter (x15 to 20, 11.7 x 8.6 mm) | https://www.digikey.com/en/products/detail/sparkfun-electronics/BOB-00717/5318740 |
 | Inline USB power meter | https://www.amazon.com/s?k=USB+power+meter+inline (current, voltage drop, charger tests) |
 | 470 uF 10V capacitors | For larger houses (optional) |
 | Kapton tape | U.FL strain relief, insulating the XIAO's underside pads |
