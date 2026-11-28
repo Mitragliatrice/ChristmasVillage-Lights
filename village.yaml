@@ -1,0 +1,32 @@
+# Every house in the village. Slug is used for folder, label, WLED name, hostname.
+# Pixel indexes are 0-based. Fill in as each house is built.
+
+wled_version: null           # pin one version for the whole village
+lib_version: null            # current lib tag
+
+houses:
+  - slug: victorian
+    hostname: village-victorian
+    status: planned          # planned | printed | wired | done
+    led_type: sk6812-rgbw
+    data_pin: D10
+    pixel_count: null
+    charger_port: null
+    abl_ma: 1000
+    floors: 2
+    segments: []             # e.g. [{name: parlor, start: 0, stop: 2}, ...]
+    extras: [turret]         # names only; positions live in house.scad
+    lib_version: null
+
+  - slug: tree
+    hostname: village-tree
+    status: planned
+    led_type: ws2812b-rgb-fairy-wire
+    data_pin: D10
+    pixel_count: null
+    charger_port: null
+    abl_ma: 1000
+    segments: []
+    lib_version: null
+
+# Add the other 8 houses here as they get measured (bank, church, ...).

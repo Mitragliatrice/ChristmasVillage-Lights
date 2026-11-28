@@ -1,0 +1,38 @@
+# Standards
+
+Conventions every house follows, so builds and family copies are interchangeable.
+
+## Pins and wires
+
+| Signal | XIAO pad | Wire color | Groove label |
+|---|---|---|---|
+| 5V | 5V | Red | `+` |
+| Data | D10 (GPIO10) | White | `D` |
+| GND | GND | Black | `-` |
+
+- 26 AWG silicone wire, one brand for everything (groove dimensions depend on it).
+- 330 ohm resistor inline in the data wire, near the strip end. If a level shifter is fitted, resistor goes after it.
+- Grooves run in `+ D -` order to match the strip pads.
+
+## Pixels and WLED
+
+- Pixel indexes are **0-based**.
+- Pixel path runs in **room order**; each room is one contiguous WLED segment.
+- LED type SK6812 RGBW, color order GRB (verify per strip batch), auto-white None.
+- LED current per pixel: 80 mA. ABL: ~1000 mA big houses, lower for small ones.
+- Device name = house slug. Hostname = `village-<slug>`.
+- WLED version: pinned in `village.yaml`.
+
+## Printing
+
+- Units: mm. Lib version tag recorded per house.
+- Panel 2.5 to 3 mm (or dark core). Baffles black or thick.
+- Record slicer project (3MF), filament and color-change layer per house.
+
+## Pre-install test (every house)
+
+1. Continuity check every joint; confirm 5V/GND are not shorted and polarity is right.
+2. Power from the bench, all pixels full white, read current on the USB meter (should match the pixel count estimate).
+3. 30-minute soak at full white; nothing warm to the touch, no flicker.
+4. Install in the house, check WiFi signal (RSSI) in WLED from where the village sits.
+5. Back up cfg/presets, fill in BUILD.md, commit.

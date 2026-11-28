@@ -1,0 +1,159 @@
+# Plan and design decisions
+
+Decided in the planning conversation on 2026-11-27. Each item says what we chose and why.
+
+## The village
+
+- 9 ceramic houses today, one new house every year. Plus a tree in the main court with a small light hole.
+- Houses are hollow ceramic with an open bottom (e.g. the Victorian: Byron Molds 1988 mold, painted 2017).
+- Some houses have multiple rooms/floors (Victorian); some are one big room (bank, church).
+- Houses poured from the same mold can still differ slightly (firing shrinkage), so every house file has a
+  **fit clearance** parameter.
+- Nothing is glued or permanently attached to the ceramics. The module sits inside / under the house.
+
+## Controller: one board per house
+
+- **Seeed XIAO ESP32-C3** in every house (and one for the tree), running **WLED**.
+- Why: fully modular. Each house is self-contained, only a USB-C power cable comes out, no data wiring between
+  houses, and adding a house each year is just another board.
+- Chosen over the C3 Super Mini because the XIAO has an **external U.FL antenna** (Super Mini's onboard antenna
+  is hit or miss). Ceramic itself barely blocks WiFi; nearby wires and metal do.
+- Buy the **plain** version (no pre-soldered headers). Wires solder directly to pads; headers add height and
+  push-on connectors loosen during yearly storage.
+- U.FL connectors are only rated for a few mating cycles: connect once, strain-relief the cable, leave it.
+- Data pin: **D10 (GPIO10)**, on the same edge as 5V and GND so all three wires leave one side of the board.
+  Avoid D8/D9 (GPIO8/9 are boot strapping pins). Verify against Seeed's pinout diagram before soldering.
+- **3.3V data into 5V SK6812 is technically out of spec** (they want ~3.5V). It usually works on 1 to 2 inch
+  leads. **Bench-test before designing the panel:** one XIAO, a 16-pixel strip, short fat USB cable, cold
+  room, full white. If it glitches, the default becomes a single-gate **SN74AHCT1G125** level shifter.
+  Either way the panel gets an **optional shifter slot** beside the XIAO pocket. If a shifter is fitted,
+  the resistor goes after it.
+- If WiFi is weak anywhere: aim the antenna out the open bottom / away from wiring first, then add a cheap
+  access point near the village.
+
+## LEDs
+
+- **SK6812 RGBW, warm white (~3000K), 5V, 60 LEDs/m** (BTF-LIGHTING). Same type in every house.
+  - RGBW because RGB-mixed "warm white" looks pink/green. Warm white chip gives the cozy incandescent look;
+    brighter/crisper white is still possible by mixing RGB on top (e.g. the bank).
+  - 60/m, not 120/144/m: we cut into short runs, so density doesn't add brightness. 60/m has bigger pads,
+    room to cut, and a pixel is never more than ~8 mm from where we want it.
+- **Turrets, gables, steeples:** single pixels cut from the same strip, wired with silicone wire
+  (chained off the end of the house's run). Same LED, same white, same data line. Decided against the
+  PMD Way pre-wired RGBW string (cost) and RGB fairy wire (RGB can't share a data line with RGBW).
+- **Tree:** RGB fairy wire (3-wire, 5V, WS2812B-type) on its own XIAO. Colton also has WS2812B (RGB) on hand.
+  Never mix RGB and RGBW on one data line; if ever needed, use a second WLED output pin.
+- Brightness: plenty. Expect houses to run at 20 to 50%.
+
+## Wiring: fewest solder joints
+
+- **One continuous strip run per floor**, routed past every window group in room order. Unused pixels between
+  windows are turned off in WLED (or used as dim fill).
+- **Riser between floors is 3 wires, not folded strip.** Folds risk hairline cracks, and a wire riser lets each
+  floor's pixel row sit at exactly the right height (strip pixels are on a fixed ~16.7 mm grid).
+- The **330 ohm data resistor** is soldered inline as part of the data wire (no extra joints).
+- Typical joint count: ~6 for a one-floor building, ~12 for two floors, +6 per turret/gable pixel.
+- Plan the path in **room order** so each room is a contiguous pixel range (clean WLED segments).
+- Start of the strip sits right next to the board pocket so the lead wires are an inch or two long.
+
+## The printed module
+
+- **Back wall panel, not a center post.** The panel stands just inside the back wall of the house.
+  - **Front face (lit side):** printed white to bounce light forward. Strip channels, pixel arms/brackets,
+    side "wings" that wrap row ends forward toward side windows, clip-on baffles.
+  - **Back face (dark side):** XIAO pocket, antenna flag, wire routing, USB-C exit, house name label.
+- Backs of houses are the dark side. Back windows (if any) may stay dark or leak a little light.
+- **L-foot** keeps the panel standing (not a full base plate).
+- **Baffles are optional** per house (`rooms` parameter). One-room buildings get none and use 2 to 3 pixels
+  spread wide as a single segment.
+- **One row of pixels per floor** by default. Tall windows (church, bank) may need 2 rows or a diffuser: test.
+- **Diffusion:** keep pixels 10 to 20 mm back from windows, or add thin white PLA / vellum behind windows.
+- **Wire channels for each individual wire** (not a bundled 3-wire channel):
+  - 3 parallel grooves sized for one 26 AWG silicone wire each, with snap-in lips.
+  - Groove labels `+`, `D`, `-` debossed next to each groove.
+  - A small crossover where needed so wires reach the strip pads (`+`, `D`, `-`) in order without twisting.
+  - Data groove widens to hold the inline resistor body.
+  - Same treatment up the riser and to turret pixels.
+  - Chamfered pass-through holes front to back, gentle bends only, strain-relief clamp at the USB-C exit.
+  - Antenna cable gets its own channel, on the opposite side from the data wire.
+- **Antenna flag:** thin vertical tab near an outer edge, about mid-height, patch faces outward, away from
+  pixel wiring and the USB cable. Make its size/height/side parametric (measure the actual patch).
+- **Single-pixel holder** in lib: a clip that grips one cut pixel by its edges with a stub to mount on a
+  post or turret tube.
+- **House name label** debossed ~0.6 mm on the back face, letters 5 to 6 mm tall, printed in a second color.
+  Separate parts (arms, baffles) get a short tag like `VIC`. Note: a layer color change only works with the
+  label face flat on the bed, and recolors that whole layer, not just the letters. Multi-material painting
+  in the slicer avoids that if the printer supports it.
+- **Print orientation is decided first** in lib design, since the panel has features on both faces.
+- **Light bleed:** white PLA is translucent. Panel 2.5 to 3 mm thick or with a dark core/back; baffles
+  printed black or thick, or rooms bleed into each other and out the back.
+- **Material:** PETG is safer than PLA if modules are ever stored in a hot garage or attic. LED heat itself
+  (1 to 2W typical) is fine for PLA. Open question.
+- **Wire groove starting dims** (26 AWG silicone is ~1.5 mm OD, varies by brand): 1.7 to 1.8 mm wide, 2.0 mm
+  deep, 0.2 to 0.3 mm snap lips, walls at least 1.2 mm, ~3 mm pitch. **Print a groove test coupon first**,
+  and buy one wire brand for everything.
+- **Check each real house before modeling:** is there a cord notch in the rim, or does the USB cable need to
+  exit under the edge (a USB-C plug overmold is 25 to 30 mm long)? Measure the bottom opening vs the
+  interior: the panel and wings must fit through the opening.
+- Measure the actual strip width (10 vs 12 mm) before modeling strip channels.
+
+## Power
+
+- **20-port USB-A charging station, 180W, 5V 3A per port** (YiMoXiuYuan, ASIN B0G1C6YNV6). Room to grow.
+- **USB-A to USB-C cables**, lengths per layout; right-angle USB-C end preferred so it lies flat.
+- Worst case per pixel ~70 to 80 mA (full RGBW white). Biggest house (~16 pixels) peaks ~1.1 to 1.3 A.
+- Set **WLED current limit (ABL) to ~1000 mA** for big houses, lower for small ones, with LED current set to
+  ~80 mA per pixel. (A 2000 mA limit would never kick in, so it protects nothing.)
+- The charger is 180W across 20 ports = ~1.8A average per port at 5V, not 3A on every port at once. Fine at
+  real loads. It's an unknown brand left on unattended: **buy it first, check for a safety listing (UL/ETL),
+  and run the overnight low-current test before ordering everything else.**
+- Use **3A-rated USB cables** (20 to 22 AWG power conductors). Thin cables drop noticeable voltage at 1A+.
+- **Verify the XIAO power path:** believed to be USB VBUS straight to the 5V pad (fine at ~1A). Check Seeed's
+  schematic. If it isn't, tap 5V from a USB-C breakout ahead of the board.
+- Optional on big houses: 100 to 470 uF capacitor at the strip input (brownout on off-to-full-white jumps).
+
+## Software
+
+- WLED on every board. Name everything by the house slug.
+- Each house's rooms are WLED segments (contiguous pixel ranges).
+- Village "story" via a Python script over each house's WLED JSON API (and maybe an MCP later):
+  bedtime room by room, bakery wakes first, church/bank on their own schedules, Santa flyover sweep.
+- Back up each house's WLED config/presets into its folder so copies can be restored. WiFi passwords are
+  believed to live in `wsec.json` (never commit it); `cfg.json` still holds the SSID, static IP and mDNS name,
+  so strip those before committing. Verify on the pinned version.
+- **Pin one WLED version** for the whole village and record it in village.yaml.
+- WLED LED setup: type SK6812 RGBW, color order GRB (verify on the first strip), auto-white mode None so
+  scripts drive the white channel explicitly.
+- mDNS hostnames can be flaky: scripts support an optional per-site IP override file; DHCP reservations
+  recommended.
+- OTA script that loops over village.yaml and updates each board (confirm the update endpoint on the pinned
+  version).
+- Pixel indexes are **0-based** everywhere (WLED's convention).
+- **Lib versioning:** tag lib releases (`lib-v1`, ...). Each house records the lib tag, OpenSCAD version and
+  slicer project (3MF with filament and color-change settings). Committed STLs are the frozen artifact, so a
+  later lib change never breaks an old house.
+
+## Reproducing for family
+
+1. Print the house's STLs.
+2. Follow its BUILD.md (pixel map, wire lengths, pins).
+3. Flash WLED, restore that house's cfg/presets, set their WiFi.
+4. Run the same scripts with their hostnames. Adjust fit clearance if their casting differs.
+
+## Open questions
+
+- PLA vs PETG for modules (depends on where the village is stored off-season).
+- Level shifter by default, or only if the bench test fails.
+- Polyfuse per house (optional 1.5A) or not.
+
+## Next steps
+
+0. Buy the charger first: check for a safety listing, run the overnight low-current test.
+   Bench-test one XIAO + strip for the 3.3V data question.
+1. Order parts (see BOM.md).
+2. Measure the Victorian: inside width x depth of the bottom opening, height to upstairs windows, which walls
+   have windows, rooms, turret window heights. Photos with a tape measure in frame.
+3. Measure the tree hole diameter. Measure smallest and largest house openings to size the shared lib.
+4. Build the shared OpenSCAD lib + the Victorian as house #1, print, test-fit.
+5. Quick test now: power a short piece of strip with an SP110E (Colton already owns four) under the Victorian in a dark room to check
+   brightness, color and light leaks.
