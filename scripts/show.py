@@ -8,6 +8,9 @@ Shows:
   morning   houses wake in show.wake_rank order (bakery first), room by room in room order
   santa     a bright sweep across the village, left to right by show.x, each house flashing and then
             returning to exactly what it was showing before
+  story     each house's own storyline from houses/<slug>/story.yaml, all on one shared story clock.
+            Compressed by default (--hour = real seconds per story hour), or --clock wall to run at the
+            real times of day (scenes already past are applied at once so the house catches up)
 
 Each show is built as a timeline of (time, house, request) first, then played. --dry-run prints the
 timeline and sends nothing, so it works without any hardware.
@@ -17,6 +20,8 @@ Usage:
   python scripts/show.py bedtime --step 30          # 30 s between rooms
   python scripts/show.py santa --duration 6
   python scripts/show.py evening victorian bakery   # only some houses
+  python scripts/show.py story victorian --dry-run  # the Victorian's evening, compressed
+  python scripts/show.py story --clock wall         # every house with a story, at real times
 """
 
 from __future__ import annotations
@@ -27,6 +32,7 @@ import sys
 import time
 from dataclasses import dataclass, field
 
+import story as storylib
 import village as vlib
 import wled
 
@@ -138,7 +144,44 @@ def santa(houses, duration: float = 6.0, flash: float = 0.8) -> Timeline:
     return tl
 
 
-SHOWS = {"evening": evening, "bedtime": bedtime, "morning": morning, "santa": santa}
+def story_show(houses, hour: float = 60.0, clock: str = "compressed", now_minutes: float | None = None,
+               log=print) -> Timeline:
+    """Every house with a story.yaml, on one shared story clock.
+
+    compressed: story time starts at the earliest scene; `hour` real seconds per story hour.
+    wall: scene times are real times of day; `now_minutes` is the current time (minutes after midnight).
+    Scenes already in the past fire at t=0, in order, so the village catches up to "now".
+    """
+    tl = Timeline()
+    loaded = []
+    for house in houses:
+        st = storylib.load_story(house)
+        if st is None:
+            log(f"({house.slug}: no story.yaml yet, skipped)")
+            continue
+        loaded.append((house, st))
+    if not loaded:
+        return tl
+    if clock == "wall":
+        if now_minutes is None:
+            lt = time.localtime()
+            now_minutes = lt.tm_hour * 60 + lt.tm_min + lt.tm_sec / 60
+        first = min(sc.minutes for _, st in loaded for sc in st.scenes)
+        if now_minutes < first - 12 * 60:  # e.g. 00:30 when the story runs 16:00-25:00
+            now_minutes += 24 * 60
+        origin, scale = now_minutes, 60.0
+    else:
+        origin = min(sc.minutes for _, st in loaded for sc in st.scenes)
+        scale = hour / 60.0
+    for house, st in loaded:
+        for n, sc in enumerate(st.scenes):
+            t = max(0.0, (sc.minutes - origin) * scale)
+            tl.add(t, house, f"[{storylib.format_clock(sc.minutes)}] {storylib.describe(sc)}",
+                   storylib.scene_payload(house, sc, first=(n == 0)))
+    return tl
+
+
+SHOWS = {"evening": evening, "bedtime": bedtime, "morning": morning, "santa": santa, "story": story_show}
 
 # Fields copied when restoring a captured segment.
 SEG_RESTORE_KEYS = ("id", "on", "bri", "col", "fx", "sx", "ix", "pal", "c1", "c2", "c3", "rev", "mi")
@@ -163,6 +206,32 @@ class Player:
         self.log = log
         self.captured: dict[str, dict] = {}
         self.unreachable: set[str] = set()
+        self.effects: dict[str, dict[str, int]] = {}
+
+    def _resolve_fx(self, slug: str, payload: dict) -> dict:
+        """Story looks name their effect ("Candle"); WLED wants the id from this device's effect list."""
+        segs = payload.get("seg", [])
+        if not any(isinstance(s.get("fx"), str) for s in segs):
+            return payload
+        if slug not in self.effects:
+            ids = dict(storylib.FX_FALLBACK_IDS)
+            if not self.dry_run:
+                try:
+                    names = self.clients[slug].get_json("/json/eff")
+                    ids.update({n: i for i, n in enumerate(names) if isinstance(n, str)})
+                except wled.WLEDError:
+                    pass
+            self.effects[slug] = ids
+        out = dict(payload)
+        out["seg"] = []
+        for s in segs:
+            s = dict(s)
+            if isinstance(s.get("fx"), str):
+                if s["fx"] not in self.effects[slug]:
+                    raise wled.WLEDError(f"effect {s['fx']!r} not on this device")
+                s["fx"] = self.effects[slug][s["fx"]]
+            out["seg"].append(s)
+        return out
 
     def play(self, timeline: Timeline) -> int:
         start = self.clock()
@@ -178,6 +247,12 @@ class Player:
 
     def _do(self, ev: Event):
         prefix = f"t+{ev.t:7.2f}s  {ev.slug:<12} {ev.label}"
+        if isinstance(ev.payload, dict):
+            try:
+                ev = Event(ev.t, ev.seq, ev.slug, ev.label, self._resolve_fx(ev.slug, ev.payload))
+            except wled.WLEDError as e:
+                self.log(f"{prefix}  FAILED ({e})")
+                return
         if self.dry_run:
             body = ev.payload if isinstance(ev.payload, str) else json.dumps(ev.payload, separators=(",", ":"))
             if ev.payload == RESTORE:
@@ -204,6 +279,9 @@ class Player:
 
 
 def build(show: str, houses, args) -> Timeline:
+    if show == "story":
+        now = storylib.parse_clock(args.now) if args.now else None
+        return story_show(houses, hour=args.hour, clock=args.clock, now_minutes=now)
     if show == "santa":
         return santa(houses, duration=args.duration, flash=args.flash)
     if show == "evening":
@@ -221,11 +299,19 @@ def main(argv=None) -> int:
     p.add_argument("--transition", type=float, default=4.0, help="fade time in seconds")
     p.add_argument("--duration", type=float, default=6.0, help="santa: seconds for the full sweep")
     p.add_argument("--flash", type=float, default=0.8, help="santa: seconds each house stays flashed")
+    p.add_argument("--hour", type=float, default=60.0, help="story: real seconds per story hour (compressed)")
+    p.add_argument("--clock", choices=["compressed", "wall"], default="compressed",
+                   help="story: compressed time, or real times of day")
+    p.add_argument("--now", help="story --clock wall: pretend it is this time (HH:MM), for dry runs")
     p.add_argument("--realtime", action="store_true", help="with --dry-run, wait real time between steps")
     args = p.parse_args(argv)
 
     _, houses = vlib.houses_from_args(args)
-    timeline = build(args.show, houses, args)
+    try:
+        timeline = build(args.show, houses, args)
+    except (storylib.StoryError, vlib.VillageError) as e:
+        print(f"error: {e}")
+        return 2
     clients = {h.slug: wled.WLEDClient(h.address, timeout=args.timeout) for h in houses}
     mode = "DRY RUN, nothing sent" if args.dry_run else "live"
     print(f"{args.show}: {len(timeline.events)} steps over {timeline.duration:.1f}s across "

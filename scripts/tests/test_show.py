@@ -84,3 +84,105 @@ def test_dry_run_cli_sends_nothing_and_does_not_wait(capsys, monkeypatch):
         assert show.main([name, "--dry-run"]) == 0
     out = capsys.readouterr().out
     assert "DRY RUN" in out and "POST /json/state" in out
+
+
+# -- stories ---------------------------------------------------------------------------------------
+
+import pytest  # noqa: E402
+
+import story as storylib  # noqa: E402
+
+
+def _vic():
+    return vlib.load_village().get("victorian")
+
+
+def test_victorian_story_loads_and_matches_segments():
+    st = storylib.load_story(_vic())
+    assert st is not None and len(st.scenes) >= 5
+    seg_names = {s.name for s in _vic().segments}
+    for sc in st.scenes:
+        assert set(sc.rooms) <= seg_names
+    assert [sc.minutes for sc in st.scenes] == sorted(sc.minutes for sc in st.scenes)
+
+
+def test_template_story_is_valid_for_a_house(tmp_path):
+    text = (vlib.REPO_ROOT / "houses/_template/story.yaml").read_text().replace("<slug>", "victorian")
+    p = tmp_path / "story.yaml"
+    p.write_text(text)
+    st = storylib.load_story(_vic(), p)
+    assert set(st.scenes[0].rooms) == {s.name for s in _vic().segments}   # "all" expands
+
+
+def _story(tmp_path, body):
+    p = tmp_path / "story.yaml"
+    p.write_text("house: victorian\nscenes:\n" + body)
+    return storylib.load_story(_vic(), p)
+
+
+def test_bare_off_and_overrides(tmp_path):
+    st = _story(tmp_path, '  - at: "17:00"\n    rooms: {family: off, dining: {look: candle, bri: 50}}\n')
+    assert st.scenes[0].rooms["family"]["on"] is False
+    assert st.scenes[0].rooms["dining"]["bri"] == 50
+
+
+@pytest.mark.parametrize("body, msg", [
+    ('  - at: "17:00"\n    rooms: {attic: warm}\n', "no segment 'attic'"),
+    ('  - at: "17:00"\n    rooms: {family: disco}\n', "unknown look"),
+    ('  - at: "18:00"\n    rooms: {family: warm}\n  - at: "17:00"\n    rooms: {family: off}\n', "earlier"),
+    ('  - at: "5pm"\n    rooms: {family: warm}\n', "HH:MM"),
+])
+def test_story_errors(tmp_path, body, msg):
+    with pytest.raises(storylib.StoryError, match=msg):
+        _story(tmp_path, body)
+
+
+def test_first_scene_darkens_unmentioned_rooms():
+    vic = _vic()
+    st = storylib.load_story(vic)
+    first = storylib.scene_payload(vic, st.scenes[0], first=True)
+    ids_on = [s["id"] for s in first["seg"] if s.get("on")]
+    ids_off = [s["id"] for s in first["seg"] if s.get("on") is False]
+    assert ids_on == [vic.segment_index("turret")]
+    assert len(ids_on) + len(ids_off) == len(vic.segments)
+
+
+def test_story_show_compressed_timing():
+    houses = vlib.resolve_addresses([_vic()], {})
+    tl = show.story_show(houses, hour=60, log=lambda m: None)
+    st = storylib.load_story(_vic())
+    times = [e.t for e in tl.sorted()]
+    assert times[0] == 0
+    assert times[1] == (st.scenes[1].minutes - st.scenes[0].minutes)   # 60 s per hour = 1 s per minute
+
+
+def test_story_show_wall_clock_catches_up():
+    houses = vlib.resolve_addresses([_vic()], {})
+    tl = show.story_show(houses, clock="wall", now_minutes=21 * 60, log=lambda m: None)
+    past = [e for e in tl.sorted() if e.t == 0]
+    assert len(past) == 7                     # 4:30 PM .. 8:30 PM all applied at once, in order
+    assert [e.seq for e in past] == sorted(e.seq for e in past)
+    nxt = [e for e in tl.sorted() if e.t > 0][0]
+    assert nxt.t == 15 * 60 and "9:15 PM" in nxt.label
+
+
+def test_story_plays_on_fake_device_with_effect_names_resolved():
+    houses = vlib.resolve_addresses([_vic()], {})
+    fake = wled.FakeWLED(pixel_count=16)
+    effects = ["Solid"] + [f"fx{i}" for i in range(1, 200)]
+    effects[88] = "Candle"
+    effects[45] = "Fire Flicker"
+
+    def transport(method, url, body, headers, timeout):
+        if url.endswith("/json/eff"):
+            import json
+            return 200, json.dumps(effects).encode()
+        return fake(method, url, body, headers, timeout)
+
+    player = show.Player({"victorian": wled.WLEDClient("x", transport)}, sleep=lambda s: None,
+                         clock=lambda: 0.0, log=lambda m: None)
+    assert player.play(show.story_show(houses, log=lambda m: None)) == 0
+    fxs = {s.get("fx") for _, p, body in fake.log if p == "/json/state" and isinstance(body, dict)
+           for s in body.get("seg", [])}
+    assert not any(isinstance(f, str) for f in fxs)
+    assert 45 in fxs

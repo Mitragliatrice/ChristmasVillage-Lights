@@ -147,6 +147,11 @@ Decided in the planning conversation on 2026-11-27. Each item says what we chose
 - Each house's rooms are WLED segments (contiguous pixel ranges).
 - Village "story" via a Python script over each house's WLED JSON API (and maybe an MCP later):
   bedtime room by room, bakery wakes first, church/bank on their own schedules, Santa flyover sweep.
+- **Every house has a storyline (decided 2026-11-28).** Written with Colton as each house is built and saved
+  in the house folder: `STORY.md` (the story in words) and `story.yaml` (the same story as timed scenes on a
+  story clock, per room, using named looks like candle, fireplace, nightlight). `show.py story` plays every
+  house's story on one shared clock, compressed or at real times of day (`--clock wall`, catching up on
+  scenes already past). The house's WLED script is its story; change both files together.
 - Back up each house's WLED config/presets into its folder so copies can be restored. WiFi passwords are
   believed to live in `wsec.json` (never commit it); `cfg.json` still holds the SSID, static IP and mDNS name,
   so strip those before committing. Verify on the pinned version.

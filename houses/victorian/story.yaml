@@ -1,0 +1,81 @@
+# Timed scenes for STORY.md. Played by: python scripts/show.py story victorian
+# DRAFT for discussion (2026-11-28). Segment names match village.yaml / BUILD.md.
+# See houses/_template/story.yaml for the format.
+
+house: victorian
+scenes:
+  - at: "16:30"
+    name: dusk, the turret lamp is lit
+    fade: 8
+    rooms:
+      turret: {look: lamp, bri: 110}
+
+  - at: "17:00"
+    name: everyone home
+    rooms:
+      family: warm
+
+  - at: "17:45"
+    name: Christmas Eve supper
+    fade: 6
+    rooms:
+      dining: candle
+      family: dim
+
+  - at: "18:45"
+    name: supper's over, fire in the family room
+    fade: 8
+    rooms:
+      dining: off
+      family: fireplace
+
+  - at: "19:30"
+    name: children upstairs for a story
+    rooms:
+      bed_center: lamp
+
+  - at: "20:00"
+    name: children's lights out
+    fade: 10
+    rooms:
+      bed_center: nightlight
+      family: {look: fireplace, bri: 150}   # quieter downstairs; it glows upstairs (no floor divider)
+
+  - at: "20:30"
+    name: grandmother reads in bed
+    rooms:
+      bed_left: {look: candle, bri: 140}
+
+  - at: "21:15"
+    name: grandmother's candle out
+    fade: 6
+    rooms:
+      bed_left: off
+
+  - at: "22:00"
+    name: parents bank the fire and go up
+    fade: 15
+    rooms:
+      family: off
+      bed_right: lamp
+
+  - at: "22:30"
+    name: parents asleep
+    fade: 10
+    rooms:
+      bed_right: off
+
+  - at: "23:00"
+    name: only the turret watch is left
+    fade: 10
+    rooms:
+      bed_center: off
+      turret: {look: lamp, bri: 60}
+
+  # Santa's sweep (show.py santa) passes around midnight; the turret is the one window still lit.
+
+  - at: "25:00"
+    name: the watcher falls asleep
+    fade: 20
+    rooms:
+      turret: off

@@ -11,7 +11,8 @@ pip install -r scripts/requirements.txt
 | [`FLASHING.md`](FLASHING.md) | Flash a XIAO ESP32-C3 with the pinned WLED via install.wled.me |
 | `provision.py <slug>` | Push a house's WLED config from `village.yaml`: name, hostname, GPIO10, SK6812 RGBW GRB, pixel count, LED mA, ABL, segments (boot preset 1). Reads it back and reports anything the device didn't take. |
 | `backup.py [slugs]` | Save `cfg.json` + `presets.json` to `houses/<slug>/wled/`, with SSID, IPs, mDNS name and logins stripped. Never downloads `wsec.json`. |
-| `show.py <show>` | `evening`, `bedtime` (room by room), `morning` (bakery first), `santa` (sweep left to right). |
+| `show.py <show>` | `story` (each house's own storyline), `evening`, `bedtime` (room by room), `morning` (bakery first), `santa` (sweep left to right). |
+| `story.py` | Loads `houses/<slug>/story.yaml` and the named looks (candle, fireplace, nightlight, ...). |
 | `ota.py [slugs]` | Update every house to the pinned WLED version, one at a time, stopping on the first failure. |
 
 Every script takes house slugs (default: all houses), `--dry-run`, `--hosts FILE` and `--village FILE`.
@@ -36,6 +37,21 @@ victorian: 192.168.1.50
 ```
 
 Family copies keep their own hosts file and pass it with `--hosts`.
+
+## House stories
+
+Every house has `houses/<slug>/STORY.md` (the story in words) and `story.yaml` (timed scenes). Format and the
+list of looks: `houses/_template/story.yaml`.
+
+```bash
+python scripts/show.py story victorian --dry-run            # one story hour = 60 s
+python scripts/show.py story --hour 20                      # whole village, faster
+python scripts/show.py story --clock wall                   # real times of day; catches up if started late
+python scripts/show.py story --clock wall --now 21:00 --dry-run
+```
+
+Effects are named in story.yaml (`Candle`, `Fire Flicker`); the player looks up each device's effect ids
+from `/json/eff`, so they survive WLED renumbering.
 
 ## Show settings in village.yaml
 
