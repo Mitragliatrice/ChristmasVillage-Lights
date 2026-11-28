@@ -47,7 +47,7 @@ list of looks: `houses/_template/story.yaml`.
 The season (late Nov to early Jan) runs on the boards themselves: `season.py` turns each story into WLED
 presets, playlists and dated timers, so no computer stays on. Christmas Eve and Christmas Day can have their
 own stories (`dates:` in story.yaml), weekend nights can have a later one (`weekend:`, Fri + Sat by default),
-and Santa's sweep (`village.yaml` `season.santa`) is added to Christmas Eve. Each board has 8 timers;
+and Santa's sweep (`village.yaml` `season.santa`) is added to Christmas Eve. WLED 16 allows 64 timers per board;
 `season.py --dry-run` shows how many a house uses.
 
 ```bash

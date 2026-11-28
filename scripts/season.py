@@ -15,8 +15,8 @@ Usage:
   python scripts/season.py victorian --dry-run --out /tmp/vic   # also write the compiled files
   python scripts/season.py victorian                 # push to the board
 
-Limits (WLED, confirm on the pinned version): 8 time-based timers, presets 1-250, playlist entry
-durations up to 6553.5 s (longer gaps are split into repeated entries).
+Limits (WLED v16.0.1 source, ESP32-C3): 64 timers (wled00/const.h WLED_MAX_TIMERS), presets 1-250,
+100 playlist entries. Timer date ranges may wrap past New Year. Playlist durations are 32-bit.
 """
 
 from __future__ import annotations
@@ -33,14 +33,14 @@ import story as storylib
 import village as vlib
 import wled
 
-MAX_TIMERS = 8
+MAX_TIMERS = 64          # WLED_MAX_TIMERS on ESP32 in v16.0.1 (16 on ESP8266)
 MAX_PRESET_ID = 250
 MAX_PLAYLIST_ENTRIES = 100
-MAX_DUR_TENTHS = 60000  # 100 min per playlist entry (WLED stores tenths of a second in 16 bits)
+MAX_DUR_TENTHS = 42949670  # v16.0.1 caps each playlist entry at this many tenths (stored as ms in 32 bits)
 FIRST_SCENE_PRESET = 10
 DAY = 24 * 60
 
-# WLED time zone indexes (wled00/ntp.cpp). Verify on the pinned version.
+# WLED time zone indexes (wled00/ntp.cpp TZ_* in v16.0.1).
 WLED_TIMEZONES = {"UTC": 0, "UK": 1, "CET": 2, "EET": 3, "US-EST": 4, "US-CST": 5, "US-MST": 6,
                   "US-AZ": 7, "US-PST": 8}
 
@@ -189,13 +189,13 @@ def compile_house(house: vlib.House, story: storylib.Story, season: dict,
                               f"{storylib.format_clock(night.end)}, past the next night's start "
                               f"({storylib.format_clock(nxt.start)})")
 
-    # Timers: one per special date, and for each run of regular dates (split at New Year) one timer, or two
-    # weekday-masked timers (weeknights / weekend) when the story has a weekend version.
+    # Timers: one per special date, and for each run of regular dates one timer, or two weekday-masked
+    # timers (weeknights / weekend) when the story has a weekend version. WLED date ranges wrap past New Year.
     special = {k for k in nights if k not in regular}
     runs: list[list] = []
     for d in dates:
         key = mmdd(d) if mmdd(d) in special else "regular"
-        if runs and runs[-1][2] == key == "regular" and runs[-1][1].year == d.year:
+        if runs and runs[-1][2] == key == "regular":
             runs[-1][1] = d
         else:
             runs.append([d, d, key])
@@ -219,19 +219,15 @@ def compile_house(house: vlib.House, story: storylib.Story, season: dict,
         else:
             timer(start, end, "nightly", all_days, "every night")
     if len(out.timers) > MAX_TIMERS:
-        raise SeasonError(f"{house.slug}: needs {len(out.timers)} timers, WLED has {MAX_TIMERS}. "
-                          "Use fewer special dates, or a season that ends by Dec 31 (each run of regular "
-                          "nights takes 2 timers with a weekend story, and New Year splits a run).")
+        raise SeasonError(f"{house.slug}: needs {len(out.timers)} timers, WLED has {MAX_TIMERS}.")
     return out
 
 
 def timer_cfg(compiled: Compiled, timezone: str) -> dict:
     if timezone not in WLED_TIMEZONES:
         raise SeasonError(f"unknown timezone {timezone!r} (known: {', '.join(WLED_TIMEZONES)})")
-    ins = list(compiled.timers)
-    ins += [{"en": 0, "hour": 0, "min": 0, "macro": 0, "dow": 127,
-             "start": {"mon": 1, "day": 1}, "end": {"mon": 12, "day": 31}}] * (MAX_TIMERS - len(ins))
-    return {"timers": {"ins": ins}, "if": {"ntp": {"en": True, "tz": WLED_TIMEZONES[timezone]}}}
+    # WLED clears its timer list and rebuilds it from `ins`, so this replaces every timer on the board.
+    return {"timers": {"ins": list(compiled.timers)}, "if": {"ntp": {"en": True, "tz": WLED_TIMEZONES[timezone]}}}
 
 
 def _days(mask: int) -> str:

@@ -6,7 +6,8 @@ are all placeholders to react to. `story.yaml` is the same story as timed scenes
 `python scripts/show.py story victorian --dry-run --date 12-24`).
 
 The season runs from Nov 25 to Jan 6 (`village.yaml` `season:`). One story repeats on weeknights (Sunday to
-Thursday), a later one on weekend nights (Friday and Saturday), and Christmas Eve and Christmas Day have their own.
+Thursday), a later one on weekend nights (Friday and Saturday), and Christmas Eve, Christmas Day and New Year's
+Eve have their own.
 
 ## Who lives here
 
@@ -106,6 +107,28 @@ The one day the house lights up in the morning.
 | 10:30 PM | Parents go up | Family fades, parents' lamp |
 | 11:00 PM | Everyone asleep | House dark |
 
+## New Year's Eve (Dec 31)
+
+The family throws a party. The children are allowed up until midnight for once, and the turret watcher looks
+out for fireworks instead of Santa.
+
+| Story time | Scene | What the windows show |
+|---|---|---|
+| 4:30 PM | Turret lamp lit | Turret lamp |
+| 5:00 PM | Getting ready for the party | Family room warm, parents' room lamp |
+| 6:00 PM | Guests arrive, candlelit buffet | Family room bright, dining full candle |
+| 8:30 PM | Dancing in the family room | Family bright, dining candle a little lower |
+| 10:00 PM | Grandmother turns in early | Her candle, out at 10:30 |
+| 11:55 PM | Everyone gathers for the countdown | Big fire, turret full |
+| 12:00 AM | **Happy New Year!** | Every window blazes for two minutes |
+| 12:02 AM | Back to the party | Family bright, dining candle |
+| 12:30 AM | Guests head home | Dining dark, fire |
+| 1:00 AM | Parents go up | Family fades, parents' lamp until 1:15 |
+| 1:30 AM | The watcher sleeps after the fireworks | House dark |
+
+Every house's midnight scene fires at the same minute (boards keep time over WiFi), so if other houses get a
+New Year's scene too, the whole village lights up at once.
+
 ## Ties to the rest of the village
 
 - The turret lamp is the first light in the village at dusk and the last one out: the Victorian "opens" and
@@ -120,5 +143,5 @@ The one day the house lights up in the morning.
 3. ~~Real time or a compressed loop?~~ Decided 2026-11-28: real times of day all season, run by the board itself.
 4. ~~Same story every night?~~ Decided: a weeknight story and a weekend story, plus Christmas Eve and Christmas Day.
 5. Is the Christmas Eve / Christmas Day version above right? (Morning lights on Christmas Day, the children
-   peeking after Santa.)
+   peeking after Santa.) New Year's Eve is a new draft too.
 6. Season dates: Nov 25 to Jan 6 in `village.yaml`. Change to when the village actually goes up and comes down.

@@ -104,9 +104,9 @@ scripts or this guide if any are wrong:
 - [ ] OTA endpoint is still `POST /update` (multipart field `update`). If OTA is refused, check
       Config → Security & Updates: OTA lock off, and any "same network only" restriction.
 - [ ] Segments survive a power cycle (boot preset 1).
-- [ ] `season.py victorian` reports no read-back problems: confirms `POST /upload` writes presets.json, and the
-      `timers.ins` keys (`hour`, `min`, `macro`, `dow`, `start`/`end` `mon`/`day`), 8 timer slots, and NTP time
-      zone index 6 = US Mountain, and the `dow` weekday bits (bit 0 = Monday ... bit 6 = Sunday: a weekend
-      timer should show only Fri and Sat checked). Check Config → Time & Macros shows the timers with their date ranges.
+- [ ] `season.py victorian` reports no read-back problems, and Config → Time & Macros shows the timers with
+      their date ranges and weekdays (a weekend timer has only Fri and Sat checked). These were checked against
+      the v16.0.1 source (`POST /upload`, `timers.ins` keys, 64 timers, wrapping date ranges, `dow` bit 0 =
+      Monday, NTP zone 6 = US Mountain, Candle = effect 88, Fire Flicker = 45), so this confirms the real board.
 - [ ] Set the board's clock a minute before a scene (or edit a timer to fire in 2 minutes) and watch the playlist
       step through scenes.

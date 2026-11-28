@@ -158,14 +158,15 @@ Decided in the planning conversation on 2026-11-27. Each item says what we chose
   with date ranges that start the right playlist each evening; boards keep time over WiFi (NTP, time zone in
   `village.yaml` `season:`). Santa's sweep is compiled into every house's Christmas Eve playlist, offset by
   its `show.x`. Why on the boards: no computer has to stay on all month, and each house keeps its story through
-  power blips (modular, like the rest of the design). Limits: 8 timers per board. Weeknight/weekend uses
-  weekday-masked timers, two per run of regular nights, so a Nov 25 - Jan 6 season with Christmas Eve and Day
-  uses all 8 (ending the season by Dec 31 frees 2). If a board reboots mid-evening it shows its boot preset until the next evening's timer.
+  power blips (modular, like the rest of the design). Limits (checked in the WLED v16.0.1 source): 64 timers
+  on ESP32-C3, date ranges may wrap past New Year, presets 1-250, 100 playlist entries. Weeknight/weekend uses
+  weekday-masked timers (two per run of regular nights); the Victorian's whole season uses 9. If a board reboots mid-evening it shows its boot preset until the next evening's timer.
 - Back up each house's WLED config/presets into its folder so copies can be restored. WiFi passwords are
   believed to live in `wsec.json` (never commit it); `cfg.json` still holds the SSID, static IP and mDNS name,
   so strip those before committing. Verify on the pinned version.
 - **Pin one WLED version** for the whole village and record it in village.yaml. **Pinned: WLED 16.0.1**
-  (ESP32-C3 build), chosen 2026-11-28 as the current stable release. Confirm on the first-house bench test
+  (ESP32-C3 build), chosen 2026-11-28 as the current stable release (newest tag; 17.0 is still in development
+  on `main` with no beta yet). Confirm on the first-house bench test
   (checklist at the end of `scripts/FLASHING.md`).
 - WLED LED setup: type SK6812 RGBW, color order GRB (verify on the first strip), auto-white mode None so
   scripts drive the white channel explicitly.

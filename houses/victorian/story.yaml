@@ -287,3 +287,81 @@ dates:
           bed_right: off
           bed_center: off
           turret: off
+
+  "12-31":
+    name: New Year's Eve
+    scenes:
+      - at: "16:30"
+        name: dusk, the turret lamp is lit
+        fade: 8
+        rooms:
+          turret: lamp
+      - at: "17:00"
+        name: getting ready for the party
+        rooms:
+          family: warm
+          bed_right: lamp
+      - at: "18:00"
+        name: guests arrive, candlelit buffet
+        fade: 6
+        rooms:
+          family: bright
+          dining: {look: candle, bri: 255}
+          bed_right: off
+      - at: "20:30"
+        name: dancing in the family room
+        rooms:
+          family: bright
+          dining: {look: candle, bri: 180}
+      - at: "22:00"
+        name: grandmother turns in early, with a candle
+        rooms:
+          bed_left: {look: candle, bri: 140}
+      - at: "22:30"
+        name: grandmother's candle out
+        rooms:
+          bed_left: off
+      - at: "23:55"
+        name: everyone gathers for the countdown
+        fade: 20
+        rooms:
+          family: {look: fireplace, bri: 255}
+          dining: dim
+          turret: {look: lamp, bri: 255}
+      - at: "24:00"
+        name: Happy New Year! every window blazes
+        fade: 0
+        rooms:
+          all: bright
+      - at: "24:02"
+        name: back to the party
+        fade: 6
+        rooms:
+          family: bright
+          dining: {look: candle, bri: 180}
+          bed_right: off
+          bed_center: off
+          bed_left: off
+          turret: lamp
+      - at: "24:30"
+        name: guests head home
+        fade: 10
+        rooms:
+          dining: off
+          family: fireplace
+      - at: "25:00"
+        name: parents go up
+        fade: 15
+        rooms:
+          family: off
+          bed_right: lamp
+      - at: "25:15"
+        name: everyone asleep
+        fade: 10
+        rooms:
+          bed_right: off
+      - at: "25:30"
+        name: the watcher sleeps after the fireworks
+        fade: 20
+        rooms:
+          turret: off

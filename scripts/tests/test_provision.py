@@ -23,7 +23,7 @@ def test_cfg_patch_matches_standards():
     assert bus["type"] == 30          # SK6812 RGBW
     assert bus["order"] == 0          # GRB
     assert bus["rgbwm"] == 0 and led["rgbwm"] == 0   # auto-white None
-    assert led["ledma"] == 80 and led["maxpwr"] == 1000
+    assert bus["ledma"] == 80 and led["maxpwr"] == 1000 == bus["maxpwr"]
     assert led["total"] == bus["len"] == 16
     assert patch["def"]["ps"] == wled.BOOT_PRESET_ID
 
@@ -63,11 +63,11 @@ def test_readback_reports_keys_the_device_ignored():
     class Forgetful(wled.FakeWLED):
         def __call__(self, method, url, body, headers, timeout):
             status, data = super().__call__(method, url, body, headers, timeout)
-            self.cfg["hw"]["led"].pop("ledma", None)   # pretend a new version renamed the key
+            self.cfg["hw"]["led"]["ins"][0].pop("ledma", None)   # pretend a new version renamed the key
             return status, data
 
     problems = _run(house, Forgetful())
-    assert any("hw.led.ledma" in p for p in problems)
+    assert any("hw.led.ins[0].ledma" in p for p in problems)
 
 
 def test_mdns_rename_switches_address():

@@ -166,7 +166,7 @@ class WLEDClient:
 def build_cfg_patch(house) -> dict:
     """Partial cfg.json for a house. POST it to /json/cfg; WLED merges it with the rest.
 
-    Key names follow WLED's cfg.json (wled00/cfg.cpp). provision.py reads the config back afterwards
+    Key names follow WLED's cfg.json (wled00/cfg.cpp), checked against the v16.0.1 source. provision.py reads the config back afterwards
     and reports any key the device did not take, which is how a renamed key on a new version shows up.
     """
     if house.led_type not in LED_TYPES:
@@ -185,9 +185,7 @@ def build_cfg_patch(house) -> dict:
             "led": {
                 "total": house.pixel_count,
                 "maxpwr": house.abl_ma,  # ABL total current limit, mA (0 disables)
-                "ledma": house.led_ma,  # mA per pixel at full white
-                "ld": False,  # one global limiter (not per-output)
-                "rgbwm": rgbwm,
+                "rgbwm": rgbwm,  # global auto-white override (16.0.1: 255 = use per-output setting)
                 "ins": [
                     {
                         "start": 0,
@@ -199,7 +197,7 @@ def build_cfg_patch(house) -> dict:
                         "type": LED_TYPES[house.led_type],
                         "ref": False,
                         "rgbwm": rgbwm,
-                        "ledma": house.led_ma,
+                        "ledma": house.led_ma,  # mA per pixel at full white (per output since 0.15)
                         "maxpwr": house.abl_ma,
                     }
                 ],
