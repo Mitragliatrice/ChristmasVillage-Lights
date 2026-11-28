@@ -168,7 +168,7 @@ def test_story_show_wall_clock_catches_up():
 
 def test_story_plays_on_fake_device_with_effect_names_resolved():
     houses = vlib.resolve_addresses([_vic()], {})
-    fake = wled.FakeWLED(pixel_count=14)
+    fake = wled.FakeWLED(pixel_count=16)
     effects = ["Solid"] + [f"fx{i}" for i in range(1, 200)]
     effects[88] = "Candle"
     effects[45] = "Fire Flicker"

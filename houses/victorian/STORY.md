@@ -15,16 +15,16 @@ A big family on Christmas Eve, three generations under one roof:
 
 ## Rooms
 
-From the BUILD.md pixel map (14 pixels, fit card). Segment names are the WLED segments in `village.yaml`.
+From the BUILD.md pixel map (16 pixels, with side-aimed wing pixels). Segment names are the WLED segments in `village.yaml`.
 
 | Room (segment) | Pixels | Whose / what it is | Notes for lighting |
 |---|---|---|---|
 | `family` (ground left) | 0-3 | Family room with the fireplace | Front bay and door; glows out the left six-pane window (no pixel of its own in v1). No floor divider, so a bright family room glows a little upstairs: keep it dim once the children are "asleep". |
-| `dining` (ground right) | 4-5 | Dining room / sunroom | Only shows through the right-side bay; both pixels sit behind the solid front panels and light the room as fill. Seen from the side, so a strong candle look reads better than a dim one. |
-| `bed_right` (upstairs right gable) | 6-7 | Parents' room | Front right gable; glows out the right-side gable window. |
-| `bed_center` (center gable) | 8-9 | Children's room | Center front window, the most visible: the nightlight lives here. |
-| `bed_left` (upstairs left gable) | 10-11 | Grandmother's room | Candle look. |
-| `turret` (back-left) | 12-13 | The watcher's lookout | One pixel per level (12 lower, 13 upper). First lit at dusk, last out at night. |
+| `dining` (ground right) | 4-6 | Dining room / sunroom | Only shows through the right-side bay. Pixels 4-5 sit behind the solid front panels as room fill; pixel 6 aims out the side bay. Seen from the side, so a strong candle look reads better than a dim one. |
+| `bed_right` (upstairs right gable) | 7-9 | Parents' room | Front right gable; glows out the right-side gable window. |
+| `bed_center` (center gable) | 10-11 | Children's room | Center front window, the most visible: the nightlight lives here. |
+| `bed_left` (upstairs left gable) | 12-13 | Grandmother's room | Candle look. |
+| `turret` (back-left) | 14-15 | The watcher's lookout | One pixel per level (14 lower, 15 upper). First lit at dusk, last out at night. |
 
 ## The evening
 
