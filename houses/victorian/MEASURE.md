@@ -3,19 +3,44 @@
 What's still needed before modeling. The photos gave rough numbers (see BUILD.md); these replace them.
 Measure in mm. Write the answer next to each line and commit, or paste them back to Claude.
 
-## Shortest list (do these first, in this order)
+## Easy path (do this instead of the caliper list below)
 
-1. Bottom opening, inside width and depth (#1, #2). The module has to pass through it.
-2. How far the room reaches past the opening on the left and right, just above the rim (#4). Sets the
-   panel width and the wing lengths.
-3. Inside depth, back wall to front wall, behind the door and behind the bay (#6). Sets how far the pixel
-   arms reach.
-4. Back wall thickness at a back window (#7). Sets where the panel stands.
-5. Turret hole in the left inside wall: size, height off the table, and the turret's inside size (#9).
-6. The block near the edge of the opening: what it is and how far it sticks in (#8).
-7. Rim flat all round, any gap for a USB cable (#15).
+Most inside measurements are hard to reach, so a cardboard card does the measuring for us.
+The inside photos (2026-11-28) confirm the orientation: the "Byron Molds 1988" edge of the rim is the
+**front**, the "Jennie 2017" edge is the **back**, and the turret is the curved pocket at the back-left.
 
-Everything else below can be done with a ruler from the outside, or later.
+### 1. Two quick measurements (calipers, reachable from the opening)
+
+a. **Opening width and depth** across the rim (inside jaws). ______ x ______ (photo says ~122 x 73)
+b. **The small hole in the back wall**, center, right at the rim (photo `inside-up.jpg`): width ______
+   height ______, and how high its bottom edge is above the rim ______. It looks like the original cord
+   hole, so it may be how the USB cable gets out (see BUILD.md open question 1).
+
+### 2. Cardboard fit card
+
+Print `fit-card.pdf` at 100% (check the red line is 50 mm), glue it to cereal-box cardboard and cut it out.
+It's 118 x 115 mm: the opening minus 2 mm each side, with a 10 mm grid. That's the biggest panel that
+can go in.
+
+1. Lay the house on its back. Slide the card in through the opening, printed side facing the front of the house,
+   bottom edge at the rim, and let it lie against the inside of the back wall.
+2. **Fit:** does it go in and lie flat? If anything is in the way (the turret pocket, the center block),
+   trim the card until it fits and keep the scraps' shape. The trimmed card *is* the panel outline.
+3. **Windows:** shine a phone flashlight straight in through each front and side window. Where the light
+   spot lands on the card, reach in through the opening and mark it with a pencil and a label
+   (bay, door, L gable...). Do the two side windows too: mark which card edge they shine toward.
+4. Photograph the marked card flat with a ruler next to it, and send it.
+
+That photo gives the panel width, height, cut-outs and every pixel position in panel coordinates, which
+replaces measurements #1 to #6, #10, #11 and #13 below.
+
+### 3. Then a cheap first print
+
+The first PETG panel will be a quick, electronics-free fit print sized from the card, with the arms and
+wings printed long on purpose. Test-fit it, note how much to cut off each arm, and the house file gets those
+numbers. One or two rounds of that replaces the depth measurements.
+
+## Full caliper list (only if the easy path leaves a question open)
 
 Before you start: note which edge of the rim is the **front**. All left/right below is looking at the front.
 

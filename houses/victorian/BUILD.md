@@ -3,7 +3,7 @@
 Byron Molds 1988 mold, painted 2017. House #1. Slug `victorian`, hostname `village-victorian`, tag `VIC`.
 
 **Status: draft spec from 4 tape-measure photos (2026-11-28).** Numbers below are estimates until the
-caliper pass in [MEASURE.md](MEASURE.md) is done. Nothing gets modeled before that.
+fit-card test and two quick measurements in [MEASURE.md](MEASURE.md) is done. Nothing gets modeled before that.
 
 ![layout](layout.svg)
 
@@ -28,10 +28,13 @@ error, could be off 5 to 10 mm. **TBD** = not visible in any photo yet.
 | Wall thickness | **TBD** | | |
 | Cord notch in rim | none visible | photo | both bottom photos |
 
-**Orientation of the bottom photos is a guess.** I read them as the house tipped onto its back (front edge
-up, left stays left). The side photos confirm the turret is on the left, at the back-left corner, so the rim
-bump and the dark hole in the left inside wall are the turret side. Whether the photo's top edge is the
-front or the back is still unconfirmed (the bump sits near mid-depth either way).
+**Orientation confirmed** by the inside photos (`photos/inside-up.jpg`, 2026-11-28): the "Byron Molds 1988"
+rim edge is the front, "Jennie 2017" is the back, and the turret is the curved pocket at the back-left.
+
+**Inside, from the photos:** one open cavity, no inner walls. A block hangs down from the front wall at the
+center (the recessed center section behind the door and center gable), so the depth is shortest there.
+There's a **small hole (~8 x 5 mm, photo estimate) in the back wall at the center, right at the rim**,
+probably the original cord hole.
 
 **The opening is much narrower than the facade** (122 vs ~164). The green rim is 23 to 33 mm wide, far more
 than a ceramic wall, so the base is probably a thick flange and the room above it is wider than the hole.
@@ -158,10 +161,11 @@ the segments above go into it.
 
 ## Open questions
 
-1. **USB exit.** No cord notch is visible, and the rim sits flat on the table. A cable under the rim would
-   rock the house. Options: a thin printed riser frame under the rim with a cable slot (loose, nothing
-   attached to the ceramic), or a flat USB cable under the back edge. Needs Colton's call after checking
-   the rim for any low spot.
+1. **USB exit.** No notch in the rim, but there's a small hole in the back wall at the center, right at the
+   rim (photo estimate ~8 x 5 mm). A USB cable fits through it, but no plug overmold does (USB-C ~11 x 6,
+   USB-A bigger). Once the hole is measured, the options are (a) run the cable under the rim on a thin printed
+   riser, or (b) pass a cable with a plug at one end only through the hole and wire its bare end inside.
+   (b) changes the USB-into-the-XIAO power path in PLAN, so it's Colton's call.
 2. **Antenna flag vs. width.** The flag is in-plane on the panel's side edge, so panel + flag must still pass
    through the 122 mm opening (or the panel is narrower). Board and data are on the left, so the flag goes
    right, which is also where the riser runs. Set its height once the panel width is known.
@@ -194,4 +198,5 @@ the segments above go into it.
   (downscaled copies of the 2026-11-28 tape photos), plus `photos/front-panels-circled.jpg`.
 - `photos/left-side.jpg`, `photos/right-side.jpg` (2026-11-28).
 - `photos/back.jpg` (2026-11-28).
-- Still needed: one straight down into the opening with a ruler.
+- `photos/inside-up.jpg`, `photos/inside-up-tape.jpg` (2026-11-28).
+- Fit test: `fit-card.pdf` (see MEASURE.md, easy path).
