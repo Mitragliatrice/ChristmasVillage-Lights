@@ -39,11 +39,9 @@ replaces measurements #1 to #6, #10, #11 and #13 below.
 
 Card marked and photographed (`photos/fit-card-marked.jpg`). It fit with a little play left and right.
 
-### Still needed: upright card test
+### Upright card test
 
-The panel stands upright instead of leaning with the back wall. Tape the fit card upright to a small block,
-stand it on the table at the back edge of the opening, and lower the house over it. Does the house sit flat?
-______ If not, how far forward did the card need to move? ______
+Done 2026-11-28: upright from the back lip, the full card height fits.
 
 ### Turret pencil test
 

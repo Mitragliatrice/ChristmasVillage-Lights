@@ -55,7 +55,8 @@ right_gable   = [50, 80];  // [persp] [y, z] right-side gable window, right bedr
 // ---- Fit card (photos/fit-card-marked.jpg), physical mm, x from the card's left edge ----
 card_w        = 116.5;  // [card] fits with a little play L/R; top corners near the sloped ceiling
 back_lean_deg = 0;      // [plan] panel stands upright, not hugging the leaning back wall (Colton, 2026-11-28)
-panel_y_off   = 0;      // TBD: move forward only if the upright card test shows the top catching
+panel_y_off   = 0;      // [check] upright from the back lip of the opening clears the wall (Colton, 2026-11-28)
+panel_h_max   = 113.5;  // [card] full card height fits standing upright at the back lip
 pixel_x       = [18.3, 35.0, 51.6, 68.3, 85.0, 101.6];  // [card] 16.7 mm pitch, both rows
 baffle_x      = [43.3, 76.6];   // [card] 43.3 upstairs only (z >= 62), 76.6 full height
 

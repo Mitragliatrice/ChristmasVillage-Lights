@@ -186,9 +186,8 @@ toward the front) gets room fill for now; add a pixel there if it looks dim.
 
 **Panel stands upright, no lean** (Colton, 2026-11-28). The back wall leans into the house going up, so
 the panel doesn't hug it. It stands vertical at the back edge of the opening, as tall as it needs to be.
-The only check is that its top clears the leaning wall. To check: tape the fit card upright to a small
-block, stand it on the table at the back edge of the opening, and lower the house over it. If the house sits
-flat, upright works. If the top catches, the panel moves forward a few mm or gets a chamfered top. The card
+Checked (Colton, 2026-11-28): standing straight up from the back lip of the opening,
+a panel as tall as the fit card (113.5 mm) fits fine. The card
 had a little play left and right, so ~116 mm wide fits.
 
 **Card position:** the x values assume the card sat centered in the opening (about 2.75 mm clear each side).
