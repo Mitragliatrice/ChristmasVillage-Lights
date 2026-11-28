@@ -228,6 +228,12 @@ Decided in the planning conversation on 2026-11-27. Each item says what we chose
 3. Flash WLED, restore that house's cfg/presets, set their WiFi.
 4. Run the same scripts with their hostnames. Adjust fit clearance if their casting differs.
 
+- **Later, not designed yet (Colton, 2026-11-28):** a family who is gifted a village should be able to set it
+  up, manage all their buildings as one village, and add new buildings easily, without Python or YAML.
+  Until that is designed, keep things compatible with it: per-copy settings in one place
+  (`village.local.yaml`, `hosts.local.yaml`), each house self-contained in `houses/<slug>/`, boards that run
+  with no computer, and scripts a future app could call.
+
 ## Level shifter (standard on every house)
 
 - Part: **SN74AHCT1G125DBVR** (single gate, SOT-23-5) soldered onto a **SparkFun BOB-00717** SOT23 to DIP adapter (11.7 x 8.6 mm), both from DigiKey, so it can
