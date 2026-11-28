@@ -105,31 +105,28 @@ Upstairs: one bedroom behind each gable.
 
 | Room | Floor | Windows it lights | WLED segment |
 |---|---|---|---|
-| Family room | ground, left | far-left window, bay, window right of bay, door fanlight, left-side six-pane (room fill) | `family` |
+| Family room | ground, left (shares light with dining, no baffle) | far-left window, bay, window right of bay, door fanlight, left-side six-pane (room fill) | `family` |
 | Dining / sunroom | ground, right | right-side bay window (pixel 6 on the right wing) + room fill from pixels 4 and 5 | `dining` |
 | Left bedroom | upper | left gable window | `bed_left` |
 | Center bedroom | upper | center gable window | `bed_center` |
 | Right bedroom | upper | right front gable window + right-side gable window (pixel 7 on the right wing) | `bed_right` |
 | Turret | both levels | lower and upper turret windows (pixels on the left wing) | `turret` |
 
-**Baffles: 2** (`rooms = 5`), placed from the fit card (x from the card's left edge, physical mm):
+**Baffles: 2, both upstairs only** (Colton, 2026-11-28), at x 43.3 and x 76.6 (x from the card's left edge,
+physical mm), standing on the floor shelf. They split the three bedrooms. **Downstairs has no baffle:** the
+family and dining rooms share one lighting look. They stay two WLED segments (free), so a script can still
+drive them apart, but they'll blend. The turret needs no baffle: it's its own pocket behind the passage.
 
-- **x 76.6, full height.** It splits family | dining downstairs and center | right bedroom upstairs, which
-  happen to line up.
-- **x 43.3, upstairs only** (z 62 up). It splits the left and center bedrooms. Downstairs it would cut the
-  family room, so it stops at the floor line.
-
-Both sit halfway between two pixels, so the baffle notch never lands on a pixel.
+Both baffles sit halfway between two pixels, so the baffle notch never lands on a pixel.
 
 **Floor shelf at z 62** (Colton, 2026-11-28), ~65 mm deep. Assembly (chosen 2026-11-28):
 
 - The shelf and both baffles are **flat prints** (white / black / white, like PLAN's baffles).
-- They **interlock egg-crate style**: the full-height baffle and the shelf each have a half-depth slot so
-  they cross, and the upstairs baffle has a slot that drops onto the shelf.
-- The whole cross then **slides down the panel from the top** as one piece. The baffles' half-dovetail
+- The two baffles **stand on the shelf**: each has a short slot in its bottom edge that drops over the shelf.
+- The shelf-and-baffles unit then **slides down the panel from the top** as one piece. The baffles' half-dovetail
   tongues ride in the panel's vertical rails (as in PLAN), and the shelf comes to rest on two small ledges on
   the panel front at z 62. The half-dovetails stay (PLAN): they stop the cross pulling away from the panel. The
-  rail's closed bottom end and the shelf ledges stop it sliding down. No glue, and it all lifts out for storage.
+  rails end at the shelf and the shelf sits on its ledges, which stop it sliding down. No glue, and it all lifts out for storage.
 - The shelf's back edge has a notch where it passes the upper strip row and the riser.
 
 It can't seal against the front wall (it has to fit through the opening), so it blocks most of the light
