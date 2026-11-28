@@ -128,7 +128,8 @@ Both sit halfway between two pixels, so the baffle notch never lands on a pixel.
   they cross, and the upstairs baffle has a slot that drops onto the shelf.
 - The whole cross then **slides down the panel from the top** as one piece. The baffles' half-dovetail
   tongues ride in the panel's vertical rails (as in PLAN), and the shelf comes to rest on two small ledges on
-  the panel front at z 62. Nothing new to dovetail, and it all comes apart for storage.
+  the panel front at z 62. The half-dovetails stay (PLAN): they stop the cross pulling away from the panel. The
+  rail's closed bottom end and the shelf ledges stop it sliding down. No glue, and it all lifts out for storage.
 - The shelf's back edge has a notch where it passes the upper strip row and the riser.
 
 It can't seal against the front wall (it has to fit through the opening), so it blocks most of the light
