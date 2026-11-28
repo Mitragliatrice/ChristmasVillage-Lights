@@ -206,7 +206,7 @@ back-face down):
 - **Antenna:** the patch sits in its own recess on the back face, upper middle, facing the back wall, with
   its own U.FL cable channel up from the XIAO, away from the data grooves (left) and the riser (right).
   (PLAN changed 2026-11-28: was a tab off the side edge, which won't fit through the opening.)
-- **Label** `VIC victorian` debossed in the middle.
+- **Label** "Victorian" debossed in the middle (the PLAN standard: ~0.6 mm deep, 5 to 6 mm letters, painted white in the slicer). Loose parts (baffles, shelf) get the short tag `VIC`.
 
 **Panel stands upright, no lean** (Colton, 2026-11-28). The back wall leans into the house going up, so
 the panel doesn't hug it. It stands vertical, ~10 mm forward of the back lip (wings angle back to the lip), as tall as it needs to be.

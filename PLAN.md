@@ -62,7 +62,7 @@ Decided in the planning conversation on 2026-11-27. Each item says what we chose
 - **Back wall panel, not a center post.** The panel stands just inside the back wall of the house.
   - **Front face (lit side):** printed white to bounce light forward. Strip channels, pixel arms/brackets,
     side "wings" that wrap row ends forward toward side windows, slide-in baffles.
-  - **Back face (dark side):** XIAO pocket, antenna flag, wire routing, USB-C exit, house name label.
+  - **Back face (dark side):** XIAO pocket, antenna patch recess, wire routing, USB-C exit, house name label.
 - Backs of houses are the dark side. Back windows are not lit individually. **Light leaking out the back is
   fine** (decided 2026-11-28 on the Victorian, whose back is fully windowed); only bleed between rooms on the
   front matters.
