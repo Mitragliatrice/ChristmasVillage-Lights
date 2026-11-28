@@ -45,6 +45,12 @@ The panel stands upright instead of leaning with the back wall. Tape the fit car
 stand it on the table at the back edge of the opening, and lower the house over it. Does the house sit flat?
 ______ If not, how far forward did the card need to move? ______
 
+### Turret pencil test
+
+With the house on its back, push a pencil straight in from the opening's back-left corner (parallel to the
+walls). Does it go up into the turret cavity? ______ How far left of the opening's left edge is the middle of
+the turret? ______ mm. That sets how far into the turret the pixel post can reach.
+
 ### 3. Then a cheap first print
 
 The first PETG panel will be a quick, electronics-free fit print sized from the card, with the arms and

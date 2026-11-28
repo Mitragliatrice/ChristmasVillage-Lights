@@ -154,7 +154,7 @@ higher" guess from the front photo was perspective. No raised arm needed.
 **Strip:** two 6-pixel pieces (100 mm each, x 10 to 110), 16.7 mm pitch, first pixel at x 18.3. Row 1 at
 z 34 (between the bay and door centers), row 2 at z 80. Board pocket at the lower left of the back face.
 Row 1 runs left to right, then the chain goes up the **right wing** (side bay pixel, side gable pixel,
-the wing doubles as the riser), row 2 runs right to left, and the two turret pixels on the **left wing**
+the wing doubles as the riser), row 2 runs right to left, and the two turret pixels on the **turret post**
 end the chain.
 
 | Pixel # (0-based) | x | Location | WLED segment |
@@ -170,13 +170,17 @@ end the chain.
 | 10, 11 | 68.3, 51.6 | row 2, either side of the C gable center | `bed_center` |
 | 12 | 35.0 | row 2 | `bed_left` |
 | 13 | 18.3 | row 2, on the L gable | `bed_left` |
-| 14 | left wing | single pixel, z ~45, aimed left into the turret's lower windows | `turret` |
-| 15 | left wing | single pixel, z ~85, aimed left into the turret's upper windows | `turret` |
+| 14 | turret post | single pixel, z ~45, lower windows | `turret` |
+| 15 | turret post | single pixel, z ~85, upper windows | `turret` |
 
 **Wings** (Colton, 2026-11-28): short side pieces at each panel end that hold single pixels aimed sideways.
 They stay inside the opening footprint. The **right wing** reaches ~30 to 35 mm forward toward the side bay
-and side gable (about halfway back along the right wall). The **left wing** stays near the back, at the
-turret pocket (back-left), aiming its two pixels into the turret. The left six-pane window (family room,
+and side gable (about halfway back along the right wall). The left end carries the **turret post**
+(PLAN's approach: single cut pixels in the lib's single-pixel holder, on a post). The post stands at the
+back-left corner of the module and reaches up into the turret cavity as far as the opening allows, with one
+pixel at each window level. A pixel inside the turret lights all its window faces evenly; one aimed in from
+the side lights the near faces brighter. Open: how far the turret cavity overlaps the opening (pencil test
+in MEASURE.md). The left six-pane window (family room,
 toward the front) gets room fill for now; add a pixel there if it looks dim.
 
 **Panel stands upright, no lean** (Colton, 2026-11-28). The back wall leans into the house going up, so
