@@ -179,8 +179,9 @@ and side gable (about halfway back along the right wall). The left end carries t
 (PLAN's approach: single cut pixels in the lib's single-pixel holder, on a post). The post stands at the
 back-left corner of the module and reaches up into the turret cavity as far as the opening allows, with one
 pixel at each window level. A pixel inside the turret lights all its window faces evenly; one aimed in from
-the side lights the near faces brighter. Open: how far the turret cavity overlaps the opening (pencil test
-in MEASURE.md). The left six-pane window (family room,
+the side lights the near faces brighter. Pencil test (Colton, 2026-11-28, `photos/turret-pencil-test.jpg`): a marker
+standing at the opening's back-left corner reaches the turret passage in the left inside wall, so the post
+can reach it. Its exact height and reach get settled on the first fit print. The left six-pane window (family room,
 toward the front) gets room fill for now; add a pixel there if it looks dim.
 
 **Panel stands upright, no lean** (Colton, 2026-11-28). The back wall leans into the house going up, so
