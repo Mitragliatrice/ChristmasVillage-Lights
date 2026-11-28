@@ -26,7 +26,9 @@ Conventions every house follows, so builds and family copies are interchangeable
 ## Printing
 
 - Units: mm. Lib version tag recorded per house.
-- Panel 2.5 to 3 mm (or dark core). Baffles black or thick.
+- Panel: one piece, printed back face down. Bottom ~1.5 mm black, rest white. Nothing protrudes from the
+  back face (recesses only).
+- Baffles: printed flat, white / black / white (0.8 mm each), half-dovetail tongue sliding into panel rails.
 - Record slicer project (3MF), filament and color-change layer per house.
 
 ## Bench test (once, before designing the panel)

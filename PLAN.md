@@ -61,7 +61,7 @@ Decided in the planning conversation on 2026-11-27. Each item says what we chose
 
 - **Back wall panel, not a center post.** The panel stands just inside the back wall of the house.
   - **Front face (lit side):** printed white to bounce light forward. Strip channels, pixel arms/brackets,
-    side "wings" that wrap row ends forward toward side windows, clip-on baffles.
+    side "wings" that wrap row ends forward toward side windows, slide-in baffles.
   - **Back face (dark side):** XIAO pocket, antenna flag, wire routing, USB-C exit, house name label.
 - Backs of houses are the dark side. Back windows (if any) may stay dark or leak a little light.
 - **L-foot** keeps the panel standing (not a full base plate).
@@ -77,23 +77,50 @@ Decided in the planning conversation on 2026-11-27. Each item says what we chose
   - Same treatment up the riser and to turret pixels.
   - Chamfered pass-through holes front to back, gentle bends only, strain-relief clamp at the USB-C exit.
   - Antenna cable gets its own channel, on the opposite side from the data wire.
-- **Antenna flag:** thin vertical tab near an outer edge, about mid-height, patch faces outward, away from
-  pixel wiring and the USB cable. Make its size/height/side parametric (measure the actual patch).
+- **Antenna flag:** a tab in the plane of the panel, extending off one side edge about mid-height, patch
+  stuck to its back, facing outward, away from pixel wiring and the USB cable. (In-plane, not sticking out
+  the back, so the panel still prints back-face down.) Make its size/height/side parametric (measure the
+  actual patch).
 - **Single-pixel holder** in lib: a clip that grips one cut pixel by its edges with a stub to mount on a
   post or turret tube.
 - **House name label** debossed ~0.6 mm on the back face, letters 5 to 6 mm tall, printed in a second color.
   Separate parts (arms, baffles) get a short tag like `VIC`. Note: a layer color change only works with the
   label face flat on the bed, and recolors that whole layer, not just the letters. Multi-material painting
   in the slicer avoids that if the printer supports it.
-- **Print orientation is decided first** in lib design, since the panel has features on both faces.
-- **Light bleed:** white PLA is translucent. Panel 2.5 to 3 mm thick or with a dark core/back; baffles
-  printed black or thick, or rooms bleed into each other and out the back.
+- **Print orientation (decided): panel prints in one piece, back face down.**
+  - Everything that sticks out goes on the **front** (foot, pixel arms, wings, strip channels, baffle rails),
+    so it all grows straight up from the bed with no supports.
+  - The **back face stays flat**: every back feature is a recess (XIAO pocket, shifter slot, wire grooves,
+    USB strain-relief slot, name label). Pockets open at the bed and their roofs bridge (~20 mm is fine in
+    PETG). Wire-groove snap lips sit at the first layer, so the groove test coupon prints the same way.
+  - Each house = one panel print + 0 to 3 flat baffles. One-room houses (bank, church) are a single print.
+- **Baffles slide in on a half-dovetail.**
+  - Two rails on the panel front form a slot at each room boundary; the baffle's back edge has a matching
+    tongue. One flank straight, one angled (~18 degrees): the baffle prints flat with its straight flank on
+    the bed, and the panel's slot prints face-up, both support-free.
+  - Slides in from the top; the slot is closed at the foot end as a stop. Assemble on the table, then lower
+    the house over the module, so the assembled module never has to pass through the bottom opening.
+  - The rails stop above and below the strip row, and each baffle has a notch over the strip and its channel.
+  - Starting clearance ~0.25 mm per side (PETG); tune with a dovetail sample on the test coupon.
+  - Why: no snap clips to fatigue over yearly storage, positive alignment, and the overlapping joint blocks
+    light where a clip would leave a gap. Slot positions are fixed per house in its house file.
+- **Light bleed:** white PETG is translucent, so color is set by layer height (cheap on the H2C: a few
+  layer color changes per part, no painting or modifiers).
+  - **Baffles:** printed flat, white / black / white sandwich, 0.8 mm each (2.4 mm total). The black core
+    blocks room-to-room bleed; the white faces bounce light out each room's windows. Fallback: solid black
+    2 mm (slightly dimmer rooms).
+  - **Panel:** printed back-face down. Bottom ~1.5 mm black (blocks light out the back, hides electronics),
+    everything above white (front skin, channels, arms, wings grow upward without supports). This also sets
+    the panel's print orientation. The label on the black back face is painted white in the slicer.
+  - Some bleed (mostly around baffle edges where they meet the ceramic) is accepted for the first rounds.
+    Revisit only if it looks bad on a real house.
 - **Material: PETG.** The village is stored in a hot attic and PLA parts deformed there last year.
 - **Printer: Bambu Lab H2C** (multi-color), so labels are painted a second color in the slicer, not done
   with a whole-layer color change.
 - **Wire groove starting dims** (26 AWG silicone is ~1.5 mm OD, varies by brand): 1.7 to 1.8 mm wide, 2.0 mm
-  deep, 0.2 to 0.3 mm snap lips, walls at least 1.2 mm, ~3 mm pitch. **Print a groove test coupon first**,
-  and buy one wire brand for everything.
+  deep, 0.2 to 0.3 mm snap lips, walls at least 1.2 mm, ~3 mm pitch. **Print a test coupon first**
+  (wire grooves + a short baffle dovetail, printed in the real orientation), and buy one wire brand for
+  everything.
 - **Check each real house before modeling:** is there a cord notch in the rim, or does the USB cable need to
   exit under the edge (a USB-C plug overmold is 25 to 30 mm long)? Measure the bottom opening vs the
   interior: the panel and wings must fit through the opening.
@@ -171,7 +198,9 @@ Decided in the planning conversation on 2026-11-27. Each item says what we chose
 ## Next steps
 
 0. Buy the charger first: check for a safety listing, run the overnight low-current test.
-   Bench-test one XIAO + strip for the 3.3V data question.
+   Then the first-house bench test: one XIAO + level shifter + 330 ohm resistor + 16-pixel strip, on the
+   real charger and a real 3A cable, full white, in a cold room. This proves the standard build (shifter
+   wiring, power path, color order), not whether a shifter is needed.
 1. Order parts (see BOM.md).
 2. Measure the Victorian: inside width x depth of the bottom opening, height to upstairs windows, which walls
    have windows, rooms, turret window heights. Photos with a tape measure in frame.
