@@ -16,7 +16,7 @@ Before you start: note which edge of the rim is the **front**. All left/right be
    Is the room wider than the opening? By how much on each side? L ______ R ______
 5. **Inside width at upstairs window height** (~80 up): ______. Same for depth: ______.
 6. **Inside depth at three spots** (back wall to the inner face of the front wall): behind the bay window
-   ______, behind the door ______, behind the sunroom ______.
+   ______, behind the door ______, behind the white front panels ______.
 7. **Wall thickness** at any window opening: ______.
 8. **The block at the top edge of the opening** in the bottom-depth photo: what is it, how wide ______,
    how far it sticks in ______, and its height range ______.
@@ -29,20 +29,21 @@ Stand the house on the table. Heights are from the table top. Horizontal positio
 outer corner of the main front wall (not the turret).
 
 10. Ground floor windows, top and bottom: bay ______ to ______, plain windows ______ to ______,
-    fanlight ______ to ______, sunroom panels ______ to ______.
+    fanlight ______ to ______, dining room front panels ______ to ______.
 11. Upstairs windows, top and bottom: left gable ______ to ______, center gable ______ to ______,
     right gable ______ to ______.
 12. Turret windows, top and bottom: lower ______ to ______, upper ______ to ______.
 13. Left and right edge of each window group from the left corner: bay ______, door ______,
-    sunroom ______, left gable ______, center gable ______, right gable ______.
-14. How far the bay window sticks out from the front wall ______, and the sunroom ______.
+    white front panels ______, left gable ______, center gable ______, right gable ______.
+14. How far the bay window sticks out from the front wall ______, and the white front panels ______.
 
 ## Yes / no checks
 
 15. Rim flat all the way round? Any low spot or gap a USB cable could pass under? ______
-16. Sunroom panels: open, thin enough to glow with a flashlight behind them, or solid? ______
+16. The 3 white front panels (circled in `photos/front-panels-circled.jpg`): open, thin enough to glow with a
+    flashlight behind them, or solid? ______
 17. Front door: solid or open? ______ Gable peak triangles: open or painted? ______
-18. Windows on the right side wall: how many, which floor? ______
+18. Windows on the right side (dining / sunroom): how many, which floor, heights? ______
 19. Windows on the back wall: how many, which floor? ______
 20. Shine a flashlight into the opening: any spot where light leaks through a seam or a thin wall? ______
 

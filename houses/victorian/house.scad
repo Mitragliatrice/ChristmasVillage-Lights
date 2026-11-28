@@ -21,7 +21,7 @@ fit_clear     = 1.0;          // [plan] clearance to the ceramic
 opening_w     = 122;  // [photo] bottom opening, inside width (L-R)   tape: 5.3 to 17.45 cm
 opening_d     = 73;   // [photo] bottom opening, inside depth (F-B)   tape: 2.8 to 10.1 cm
 interior_w    = 0;    // UNKNOWN: inside width just above the rim and at z = 80. Caliper.
-interior_d    = 0;    // UNKNOWN: inside depth at the bay, door and sunroom. Caliper.
+interior_d    = 0;    // UNKNOWN: inside depth at the bay, door and white front panels. Caliper.
 cord_notch    = false;  // [photo] no notch visible in the rim; confirm
 usb_exit_side = "back"; // [plan] tentative, see BUILD.md open question 1
 
@@ -45,9 +45,11 @@ turret_up_z   = 85;   // [persp] turret upper windows, probably reads high
 
 // ---- Panel ------------------------------------------------------------------
 panel_t       = 3.0;
-rooms         = 3;              // [plan] 2 baffles: left / center / right columns
+rooms         = 5;              // [plan] family, dining | bed_left, bed_center, bed_right (+ turret pixels)
+                                // 3 baffles: 2 upstairs-only at the gables, 1 ground-only beside the door.
+                                // Fallback rooms = 4: one ground room, 2 baffles.
 floor_rows_z  = [36, 82];       // [plan] row 1 ground floor, row 2 upstairs (center gable gets a raised arm)
-side_wings    = [true, true];   // [plan] left: reach the far-left window + bay; right: sunroom side window.
+side_wings    = [true, true];   // [plan] left: reach the far-left window + bay; right: dining room side windows.
                                 // Both depend on the room being wider than the opening (MEASURE.md #4)
 extras        = [];             // turret pixels: positions wait for the turret caliper pass
                                 // [[x, y, 48], [x, y, 85]]

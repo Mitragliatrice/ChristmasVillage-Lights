@@ -9,11 +9,11 @@
 <polygon points="199.2,236.8 300.0,236.8 249.6,152.8" fill="#f3e4e6" stroke="#999"/>
 <polygon points="300.0,236.8 453.59999999999997,236.8 376.8,169.60000000000002" fill="#f3e4e6" stroke="#999"/>
 <rect x="12.0" y="496.0" width="480.0" height="24.0" fill="#eee" stroke="#bbb"/>
-<line x1="213.6" y1="496.0" x2="213.6" y2="236.8" stroke="#333" stroke-width="2" stroke-dasharray="6 4"/>
-<line x1="300.0" y1="496.0" x2="300.0" y2="236.8" stroke="#333" stroke-width="2" stroke-dasharray="6 4"/>
-<text x="136.8" y="251.2" font-size="11" text-anchor="middle" fill="#666" font-weight="normal">LEFT</text>
-<text x="256.79999999999995" y="251.2" font-size="11" text-anchor="middle" fill="#666" font-weight="normal">CENTER</text>
-<text x="376.8" y="251.2" font-size="11" text-anchor="middle" fill="#666" font-weight="normal">RIGHT</text>
+<line x1="213.6" y1="376.0" x2="213.6" y2="236.8" stroke="#333" stroke-width="2" stroke-dasharray="6 4"/>
+<line x1="300.0" y1="376.0" x2="300.0" y2="236.8" stroke="#333" stroke-width="2" stroke-dasharray="6 4"/>
+<line x1="292.79999999999995" y1="496.0" x2="292.79999999999995" y2="376.0" stroke="#333" stroke-width="2" stroke-dasharray="6 4"/>
+<line x1="60.0" y1="376.0" x2="453.59999999999997" y2="376.0" stroke="#999" stroke-width="1" stroke-dasharray="2 4"/>
+<text x="458.4" y="380.0" font-size="10" text-anchor="start" fill="#999" font-weight="normal">floor line ~60</text>
 <rect x="74.4" y="400.0" width="24.0" height="67.2" fill="#fff6c8" stroke="#b08a00"/>
 <rect x="108.0" y="402.4" width="62.4" height="64.8" fill="#fff6c8" stroke="#b08a00"/>
 <rect x="180.0" y="400.0" width="24.0" height="67.2" fill="#fff6c8" stroke="#b08a00"/>
@@ -25,11 +25,10 @@
 <rect x="31.200000000000003" y="373.6" width="21.599999999999998" height="55.199999999999996" fill="#fff6c8" stroke="#b08a00"/>
 <rect x="31.200000000000003" y="280.0" width="21.599999999999998" height="62.4" fill="#fff6c8" stroke="#b08a00"/>
 <rect x="242.4" y="404.8" width="24.0" height="72.0" fill="#ddd" stroke="#999"/>
-<text x="139.2" y="486.4" font-size="11" text-anchor="middle" fill="#222" font-weight="normal">parlor</text>
-<text x="254.4" y="486.4" font-size="11" text-anchor="middle" fill="#222" font-weight="normal">entry</text>
-<text x="367.2" y="486.4" font-size="11" text-anchor="middle" fill="#222" font-weight="normal">sunroom</text>
+<text x="175.2" y="486.4" font-size="11" text-anchor="middle" fill="#222" font-weight="normal">family</text>
+<text x="372.0" y="486.4" font-size="11" text-anchor="middle" fill="#222" font-weight="normal">dining (+ right side)</text>
 <text x="136.8" y="366.4" font-size="11" text-anchor="middle" fill="#222" font-weight="normal">bed_left</text>
-<text x="254.4" y="340.0" font-size="11" text-anchor="middle" fill="#222" font-weight="normal">hall_up</text>
+<text x="254.4" y="340.0" font-size="11" text-anchor="middle" fill="#222" font-weight="normal">bed_center</text>
 <text x="357.59999999999997" y="366.4" font-size="11" text-anchor="middle" fill="#222" font-weight="normal">bed_right</text>
 <text x="43.2" y="203.2" font-size="11" text-anchor="middle" fill="#222" font-weight="normal">turret</text>
 <line x1="127.2" y1="433.6" x2="420.0" y2="433.6" stroke="#0a7" stroke-width="3"/>
@@ -73,7 +72,7 @@
 <line x1="127.2" y1="550" x2="420.0" y2="550" stroke="#06c" stroke-width="2"/>
 <text x="273.6" y="568" font-size="12" text-anchor="middle" fill="#06c" font-weight="normal">bottom opening ~122 wide (panel must pass through)</text>
 <text x="60.0" y="586" font-size="11" text-anchor="start" fill="#666" font-weight="normal">x = 0 at main facade left corner</text>
-<text x="36.0" y="620" font-size="11" text-anchor="start" fill="#444" font-weight="normal">Green: strip pixels (x illustrative until calipers). Orange: turret pixels. Dashed: baffles.</text>
+<text x="36.0" y="620" font-size="11" text-anchor="start" fill="#444" font-weight="normal">Green: strip pixels (x illustrative until calipers). Orange: turret pixels. Dashed: baffles (3).</text>
 <text x="620" y="40" font-size="15" text-anchor="start" fill="#222" font-weight="bold">BOTTOM (rim), front edge up - from photos, mm</text>
 <path d="M620,120 h332.5 v235.6 h-332.5 v-57.0 h-38.0 v-114.0 h38.0 z" fill="#9c6" stroke="#585" stroke-width="2"/>
 <rect x="682.7" y="163.7" width="231.79999999999998" height="138.7" fill="#f6f0e6" stroke="#585" stroke-width="2"/>

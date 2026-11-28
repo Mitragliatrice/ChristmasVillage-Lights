@@ -49,7 +49,7 @@ Heights are from the table, window centers. x is from the main facade's left cor
 | Bay window (3 panes: front + 2 angled) | ground | 20 to 46 | 22 to 49 (36) | projects forward ~10 |
 | Plain arched window, right of bay | ground | 50 to 60 | 22 to 50 (36) | pierced grid |
 | Front door + fanlight | ground | 72 to 90 | 18 to 59 | fanlight pierced (48 to 59); door looks solid |
-| Sunroom, 3 arched panels | ground | 96 to 160 | 16 to 53 (35) | panels look solid white: pierced or thin? |
+| Dining room front, 3 arched white panels | ground | 96 to 160 | 16 to 53 (35) | look solid white: pierced or thin? See `photos/front-panels-circled.jpg` |
 | Left gable window (with balcony) | upper | 23 to 41 | 69 to 91 (80) | pierced |
 | Center gable window (small balcony) | upper | 72 to 89 | 80 to 102 (91) | ~11 higher than the side gables |
 | Right gable window (with balcony) | upper | 115 to 133 | 69 to 91 (80) | pierced |
@@ -57,27 +57,42 @@ Heights are from the table, window centers. x is from the main facade's left cor
 **Left side:** the turret. Two levels of tall arched windows, lower ~38 to 61 and upper ~74 to 100
 (both persp, probably read high because the turret sits further back).
 
-**Right side:** at least one window on the sunroom's side wall (ground floor), maybe one upstairs. **TBD**.
+**Right side:** the dining / sunroom (Colton, 2026-11-28). At least one window visible at the front corner. Needs a photo. **TBD**.
 
 **Back:** no photo yet. **TBD**. (Per PLAN, back windows may stay dark or leak a little.)
 
 **Gable peaks:** the dark triangles under each gable's top bracket look like painted brick, not openings.
 Confirm.
 
-## Room plan (draft)
+## Room plan (Colton's layout, 2026-11-28)
 
-Three columns, each a ground-floor room under an upstairs room, split by **2 baffles** (`rooms = 3`).
-The gables line up with the ground-floor rooms, so one vertical baffle per boundary works for both floors.
+Five rooms plus the turret. Ground floor: **family room** on the left, **dining / sunroom** on the right (it
+wraps the right side of the house, and its front is the three white arched panels at the front right).
+Upstairs: one bedroom behind each gable.
 
-| Column | Ground floor | Upstairs |
-|---|---|---|
-| Left | **Parlor**: bay window + the two plain windows beside it | **Left bedroom**: left gable window |
-| Center | **Entry**: door fanlight | **Upper hall**: center gable window (raised pixel arm, +11 mm) |
-| Right | **Sunroom**: 3 panels + right side window (right wing) | **Right bedroom**: right gable window |
-| Turret (left, toward back) | **Turret low**: single pixel | **Turret high**: single pixel |
+| Room | Floor | Windows it lights | WLED segment |
+|---|---|---|---|
+| Family room | ground, left | far-left window, bay, window right of bay, door fanlight | `family` |
+| Dining / sunroom | ground, right | 3 front panels + right side windows (right wing) | `dining` |
+| Left bedroom | upper | left gable window | `bed_left` |
+| Center bedroom | upper | center gable window (raised pixel arm, +11 mm) | `bed_center` |
+| Right bedroom | upper | right gable window | `bed_right` |
+| Turret | both levels | lower and upper turret windows | `turret` |
 
-Upstairs and downstairs in the same column will bleed into each other (no floor baffle in PLAN). Accepted for
-round one; separate WLED segments still let them run independently.
+**Baffles: 3** (`rooms = 5`), the most PLAN allows per house:
+
+- Two **upstairs-only** baffles at the gable boundaries, from the floor line (z ~60) up.
+- One **ground-only** baffle between the door and the dining panels, from the base up to z ~60.
+
+The floors still share light, because PLAN has no horizontal floor divider. The family room will glow a
+little in the bedroom windows above it, and the reverse. That's accepted for round one (PLAN: some bleed is OK).
+If it looks bad, the fix would be a printed floor shelf at z ~60 for the baffles to stand on. That would be a
+new lib part, so it's Colton's call.
+
+**Fallback: ground floor as one room** (family + dining together). It saves the ground baffle (2 baffles,
+`rooms = 4`) but the two ground rooms can no longer look different. Either way the WLED segments can stay
+split. A baffle only stops light bleeding between rooms, so `family` and `dining` can still be scripted
+separately without one. They just blur together.
 
 ## Pixel map (draft, 16 pixels)
 
@@ -87,19 +102,18 @@ Row heights: row 1 z ~36, row 2 z ~82. Pixel pitch is 16.7 mm, so 7 pixels span 
 
 | Pixel # (0-based) | Location | WLED segment |
 |---|---|---|
-| 0 to 1 | row 1, left | `parlor` |
-| 2 to 3 | row 1, center | `entry` |
-| 4 to 6 | row 1, right | `sunroom` |
+| 0 to 3 | row 1, left of the ground baffle | `family` |
+| 4 to 6 | row 1, right of the ground baffle | `dining` |
 | 7 to 9 | row 2, right | `bed_right` |
-| 10 to 11 | row 2, center (pixel 10 lifted to z ~91 for the higher center window) | `hall_up` |
+| 10 to 11 | row 2, center (pixel 10 lifted to z ~91 for the higher center window) | `bed_center` |
 | 12 to 13 | row 2, left | `bed_left` |
-| 14 | turret, lower window level | `turret_low` |
-| 15 | turret, upper window level | `turret_high` |
+| 14 to 15 | turret, lower then upper window level | `turret` |
 
 The drawing assumes the opening sits ~28 mm in from the facade's left corner and a ~118 mm panel. With that,
-the far-left plain window and most of the bay are left of the panel, so the parlor probably needs a **left
-wing** too (if the room is wider than the opening above the rim). Exact pixel-to-window assignment waits for the caliper pass: a pixel can't sit where a baffle slot is, and
-the window x positions above are on the facade, not yet mapped onto the opening.
+the far-left plain window and most of the bay are left of the panel, so the family room probably needs a
+**left wing** too (if the room is wider than the opening above the rim). Exact pixel-to-window assignment
+waits for the caliper pass: a pixel can't sit where a baffle slot is, and the window x positions above are on
+the facade, not yet mapped onto the opening.
 
 16 pixels x 80 mA = ~1.3 A worst case, so ABL 1000 mA (matches `village.yaml`).
 
@@ -115,8 +129,10 @@ the segments above go into it.
 2. **Antenna flag vs. width.** The flag is in-plane on the panel's side edge, so panel + flag must still pass
    through the 122 mm opening (or the panel is narrower). Board and data are on the left, so the flag goes
    right, which is also where the riser runs. Set its height once the panel width is known.
-3. **Sunroom panels:** pierced, thin enough to glow, or solid? Decides whether the sunroom gets 3 pixels or 1.
-4. **Interior obstructions:** the bottom-depth photo shows a block near the top edge of the opening and
+3. **Dining room front panels** (circled in `photos/front-panels-circled.jpg`): pierced, thin enough to glow,
+   or solid? If solid, the dining room is lit only through its right side windows and pixels 4 to 6 move to the right wing.
+4. **Floor shelf?** Only if bleed between floors looks bad on the first test (see Room plan).
+5. **Interior obstructions:** the bottom-depth photo shows a block near the top edge of the opening and
    raised shapes at the far end. Need to know what and how far they stick into the module's space.
 
 ## Wiring
@@ -137,5 +153,5 @@ the segments above go into it.
 ## Photos and notes
 
 - `photos/front-width.jpg`, `photos/front-height.jpg`, `photos/bottom-width.jpg`, `photos/bottom-depth.jpg`
-  (downscaled copies of the 2026-11-28 tape photos).
+  (downscaled copies of the 2026-11-28 tape photos), plus `photos/front-panels-circled.jpg`.
 - Still needed: right side, left side (turret), back, and one straight down into the opening with a ruler.
