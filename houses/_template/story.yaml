@@ -1,0 +1,40 @@
+# Timed scenes for this house's STORY.md.
+# Loaded onto the board for the season: python scripts/season.py <slug>
+# Preview without lights:            python scripts/show.py story <slug> --dry-run [--date 12-24]
+#
+# nightly: the scenes for every night of the season (village.yaml season.start..end)
+# weekend: optional, replaces nightly on weekend nights (village.yaml season.weekend_nights, default Fri + Sat)
+# dates:   MM-DD -> {name, scenes} replacing the nightly scenes that night (Christmas Eve, Christmas Day).
+#          A night belongs to the date it starts on. Santa's sweep (village.yaml season.santa) is added
+#          automatically on its night.
+#
+# at:    story clock, HH:MM. Past midnight keep counting ("24:30" = 12:30 AM). Scenes must be in order.
+# rooms: WLED segment name from village.yaml (or "all") -> a look, or {look: ..., bri: 0-255, color: [r,g,b,w]}
+#        Rooms a scene doesn't mention keep doing what they were doing.
+# fade:  seconds to fade into the scene (default 4)
+#
+# Looks (scripts/story.py): off, warm, dim, nightlight, lamp, candle, fireplace, moonlight, bright
+
+house: <slug>
+nightly:
+  - at: "17:00"
+    name: dusk
+    rooms:
+      all: warm
+  - at: "22:00"
+    name: lights out
+    rooms:
+      all: off
+
+dates:
+  "12-24":
+    name: Christmas Eve
+    scenes:
+      - at: "17:00"
+        name: dusk
+        rooms:
+          all: warm
+      - at: "24:30"
+        name: lights out after Santa
+        rooms:
+          all: off

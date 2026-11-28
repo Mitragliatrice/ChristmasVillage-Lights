@@ -1,0 +1,367 @@
+# Timed scenes for STORY.md. Loaded onto the board for the season by: python scripts/season.py victorian
+# Preview: python scripts/show.py story victorian --dry-run [--date 12-24]
+# DRAFT for discussion (2026-11-28). Segment names match village.yaml / BUILD.md.
+# See houses/_template/story.yaml for the format.
+
+house: victorian
+
+# Weeknights (Sun-Thu) of the season, except the dates below.
+nightly:
+  - at: "16:30"
+    name: dusk, the turret lamp is lit
+    fade: 8
+    rooms:
+      turret: {look: lamp, bri: 110}
+
+  - at: "17:00"
+    name: everyone home
+    rooms:
+      family: warm
+
+  - at: "17:45"
+    name: Christmas Eve supper
+    fade: 6
+    rooms:
+      dining: candle
+      family: dim
+
+  - at: "18:45"
+    name: supper's over, fire in the family room
+    fade: 8
+    rooms:
+      dining: off
+      family: fireplace
+
+  - at: "19:30"
+    name: children upstairs for a story
+    rooms:
+      bed_center: lamp
+
+  - at: "20:00"
+    name: children's lights out
+    fade: 10
+    rooms:
+      bed_center: nightlight
+      family: {look: fireplace, bri: 150}   # the fire burns lower once the children are in bed
+
+  - at: "20:30"
+    name: grandmother reads in bed
+    rooms:
+      bed_left: {look: candle, bri: 140}
+
+  - at: "21:15"
+    name: grandmother's candle out
+    fade: 6
+    rooms:
+      bed_left: off
+
+  - at: "22:00"
+    name: parents bank the fire and go up
+    fade: 15
+    rooms:
+      family: off
+      bed_right: lamp
+
+  - at: "22:30"
+    name: parents asleep
+    fade: 10
+    rooms:
+      bed_right: off
+
+  - at: "23:00"
+    name: only the turret watch is left
+    fade: 10
+    rooms:
+      bed_center: off
+      turret: {look: lamp, bri: 60}
+
+  - at: "25:00"
+    name: the watcher falls asleep
+    fade: 20
+    rooms:
+      turret: off
+
+# Friday and Saturday nights (village.yaml season.weekend_nights): neighbors visit, everyone stays up later.
+weekend:
+  - at: "16:30"
+    name: dusk, the turret lamp is lit
+    fade: 8
+    rooms:
+      turret: {look: lamp, bri: 110}
+  - at: "17:00"
+    name: everyone home
+    rooms:
+      family: warm
+  - at: "18:00"
+    name: a late, slow supper
+    fade: 6
+    rooms:
+      dining: candle
+      family: dim
+  - at: "19:00"
+    name: the neighbors come over
+    fade: 6
+    rooms:
+      dining: off
+      family: bright
+  - at: "21:00"
+    name: children upstairs, late for once
+    rooms:
+      bed_center: lamp
+  - at: "21:30"
+    name: children's lights out
+    fade: 10
+    rooms:
+      bed_center: nightlight
+      bed_left: {look: candle, bri: 140}
+  - at: "22:30"
+    name: grandmother's candle out
+    fade: 6
+    rooms:
+      bed_left: off
+  - at: "23:00"
+    name: the neighbors go home, fire for two
+    fade: 10
+    rooms:
+      family: fireplace
+  - at: "23:30"
+    name: parents go up
+    fade: 15
+    rooms:
+      family: off
+      bed_right: lamp
+  - at: "24:00"
+    name: parents asleep, only the turret watch left
+    fade: 10
+    rooms:
+      bed_right: off
+      bed_center: off
+      turret: {look: lamp, bri: 60}
+  - at: "25:30"
+    name: the watcher falls asleep
+    fade: 20
+    rooms:
+      turret: off
+
+dates:
+  "12-24":
+    name: Christmas Eve
+    scenes:
+      - at: "16:30"
+        name: dusk, the turret lamp is lit early
+        fade: 8
+        rooms:
+          turret: lamp
+      - at: "17:00"
+        name: everyone home, the tree is lit
+        rooms:
+          family: bright
+      - at: "17:30"
+        name: Christmas Eve feast
+        fade: 6
+        rooms:
+          dining: {look: candle, bri: 255}
+          family: dim
+      - at: "19:00"
+        name: carols by the fire
+        fade: 8
+        rooms:
+          dining: off
+          family: fireplace
+      - at: "20:30"
+        name: children sent to bed (they don't sleep)
+        rooms:
+          bed_center: lamp
+      - at: "21:00"
+        name: children's lights out, mostly
+        fade: 10
+        rooms:
+          bed_center: nightlight
+      - at: "21:30"
+        name: grandmother reads them one more story
+        rooms:
+          bed_left: {look: candle, bri: 140}
+      - at: "22:15"
+        name: grandmother to bed
+        rooms:
+          bed_left: off
+      - at: "23:00"
+        name: parents fill the stockings by lamplight
+        fade: 6
+        rooms:
+          family: lamp
+      - at: "23:45"
+        name: everyone pretends to be asleep
+        fade: 15
+        rooms:
+          family: {look: fireplace, bri: 60}
+          bed_center: off
+          turret: {look: lamp, bri: 80}
+      # Santa's sweep passes at midnight (village.yaml season.santa); every window flashes, then this resumes.
+      - at: "24:05"
+        name: the children peek
+        fade: 2
+        rooms:
+          bed_center: lamp
+      - at: "24:15"
+        name: back to bed before they're caught
+        fade: 3
+        rooms:
+          bed_center: off
+      - at: "25:00"
+        name: fire out, house asleep
+        fade: 20
+        rooms:
+          family: off
+      - at: "25:30"
+        name: the watcher finally sleeps
+        fade: 20
+        rooms:
+          turret: off
+
+  "12-25":
+    name: Christmas Day
+    scenes:
+      - at: "06:00"
+        name: the children wake first
+        fade: 3
+        rooms:
+          bed_center: bright
+      - at: "06:10"
+        name: everyone down to the tree
+        fade: 4
+        rooms:
+          bed_center: off
+          family: bright
+          turret: lamp
+      - at: "08:00"
+        name: Christmas breakfast
+        rooms:
+          dining: warm
+      - at: "09:30"
+        name: daylight
+        fade: 30
+        rooms:
+          all: off
+      - at: "16:00"
+        name: dusk, guests arrive
+        fade: 8
+        rooms:
+          family: bright
+          turret: lamp
+          bed_left: dim
+      - at: "17:00"
+        name: Christmas dinner
+        fade: 6
+        rooms:
+          dining: {look: candle, bri: 255}
+          bed_left: off
+      - at: "19:00"
+        name: games by the fire
+        fade: 8
+        rooms:
+          dining: off
+          family: fireplace
+      - at: "20:30"
+        name: tired children to bed
+        rooms:
+          bed_center: nightlight
+      - at: "21:30"
+        name: grandmother to bed
+        rooms:
+          bed_left: {look: candle, bri: 120}
+      - at: "22:00"
+        name: grandmother's candle out
+        rooms:
+          bed_left: off
+      - at: "22:30"
+        name: parents go up
+        fade: 15
+        rooms:
+          family: off
+          bed_right: lamp
+      - at: "23:00"
+        name: everyone asleep
+        fade: 10
+        rooms:
+          bed_right: off
+          bed_center: off
+          turret: off
+
+  "12-31":
+    name: New Year's Eve
+    scenes:
+      - at: "16:30"
+        name: dusk, the turret lamp is lit
+        fade: 8
+        rooms:
+          turret: lamp
+      - at: "17:00"
+        name: getting ready for the party
+        rooms:
+          family: warm
+          bed_right: lamp
+      - at: "18:00"
+        name: guests arrive, candlelit buffet
+        fade: 6
+        rooms:
+          family: bright
+          dining: {look: candle, bri: 255}
+          bed_right: off
+      - at: "20:30"
+        name: dancing in the family room
+        rooms:
+          family: bright
+          dining: {look: candle, bri: 180}
+      - at: "22:00"
+        name: grandmother turns in early, with a candle
+        rooms:
+          bed_left: {look: candle, bri: 140}
+      - at: "22:30"
+        name: grandmother's candle out
+        rooms:
+          bed_left: off
+      - at: "23:55"
+        name: everyone gathers for the countdown
+        fade: 20
+        rooms:
+          family: {look: fireplace, bri: 255}
+          dining: dim
+          turret: {look: lamp, bri: 255}
+      - at: "24:00"
+        name: Happy New Year! every window blazes
+        fade: 0
+        rooms:
+          all: bright
+      - at: "24:02"
+        name: back to the party
+        fade: 6
+        rooms:
+          family: bright
+          dining: {look: candle, bri: 180}
+          bed_right: off
+          bed_center: off
+          bed_left: off
+          turret: lamp
+      - at: "24:30"
+        name: guests head home
+        fade: 10
+        rooms:
+          dining: off
+          family: fireplace
+      - at: "25:00"
+        name: parents go up
+        fade: 15
+        rooms:
+          family: off
+          bed_right: lamp
+      - at: "25:15"
+        name: everyone asleep
+        fade: 10
+        rooms:
+          bed_right: off
+      - at: "25:30"
+        name: the watcher sleeps after the fireworks
+        fade: 20
+        rooms:
+          turret: off

@@ -18,10 +18,11 @@ Conventions every house follows, so builds and family copies are interchangeable
 
 - Pixel indexes are **0-based**.
 - Pixel path runs in **room order**; each room is one contiguous WLED segment.
+- Segment `stop` is exclusive, like WLED (`{start: 0, stop: 3}` = pixels 0, 1, 2). Segments are saved as boot preset 1.
 - LED type SK6812 RGBW, color order GRB (verify per strip batch), auto-white None.
 - LED current per pixel: 80 mA. ABL: ~1000 mA big houses, lower for small ones.
 - Device name = house slug. Hostname = `village-<slug>`.
-- WLED version: pinned in `village.yaml`.
+- WLED version: pinned in `village.yaml` (16.0.1). Flash per `scripts/FLASHING.md`, then `scripts/provision.py <slug>`.
 
 ## Printing
 
@@ -51,4 +52,4 @@ optional but shows real current draw.
 2. Power from the bench, all pixels full white, read current on the USB meter (should match the pixel count estimate).
 3. 30-minute soak at full white; nothing warm to the touch, no flicker.
 4. Install in the house, check WiFi signal (RSSI) in WLED from where the village sits.
-5. Back up cfg/presets, fill in BUILD.md, commit.
+5. Back up cfg/presets (`python scripts/backup.py <slug>`), fill in BUILD.md, commit.
