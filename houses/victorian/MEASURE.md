@@ -42,11 +42,12 @@ outer corner of the main front wall (not the turret).
 15. Rim flat all the way round? Any low spot or gap a USB cable could pass under? ______
 16. ~~The 3 white front panels~~: answered, solid decorative (2026-11-28).
 17. Front door: solid or open? ______ Gable peak triangles: open or painted? ______
-18. Windows on the right side (dining / sunroom): how many, which floor, heights? ______
+18. Right-side gable: bay window top/bottom ______ to ______, upstairs window ______ to ______, and its center
+    measured from the back corner ______. Left-side six-pane window: top/bottom ______ to ______, center from the back corner ______.
 19. Windows on the back wall: how many, which floor? ______
 20. Shine a flashlight into the opening: any spot where light leaks through a seam or a thin wall? ______
 
 ## Photos to add (tape in frame, straight on)
 
-- Right side, left side (turret), back.
+- Back. (Sides done 2026-11-28.)
 - Looking straight down into the opening with a ruler across it.

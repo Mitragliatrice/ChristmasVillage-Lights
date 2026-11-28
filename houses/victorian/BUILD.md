@@ -29,8 +29,9 @@ error, could be off 5 to 10 mm. **TBD** = not visible in any photo yet.
 | Cord notch in rim | none visible | photo | both bottom photos |
 
 **Orientation of the bottom photos is a guess.** I read them as the house tipped onto its back (front edge
-up, left stays left). That puts the rim bump and the dark hole in the left inside wall on the turret side,
-which fits. Confirm when measuring.
+up, left stays left). The side photos confirm the turret is on the left, at the back-left corner, so the rim
+bump and the dark hole in the left inside wall are the turret side. Whether the photo's top edge is the
+front or the back is still unconfirmed (the bump sits near mid-depth either way).
 
 **The opening is much narrower than the facade** (122 vs ~164). The green rim is 23 to 33 mm wide, far more
 than a ceramic wall, so the base is probably a thick flange and the room above it is wider than the hole.
@@ -54,10 +55,26 @@ Heights are from the table, window centers. x is from the main facade's left cor
 | Center gable window (small balcony) | upper | 72 to 89 | 80 to 102 (91) | ~11 higher than the side gables |
 | Right gable window (with balcony) | upper | 115 to 133 | 69 to 91 (80) | pierced |
 
-**Left side:** the turret. Two levels of tall arched windows, lower ~38 to 61 and upper ~74 to 100
-(both persp, probably read high because the turret sits further back).
+**Left side** (`photos/left-side.jpg`):
 
-**Right side:** the dining / sunroom (Colton, 2026-11-28). At least one window visible at the front corner. Needs a photo. **TBD**.
+- **Turret** at the **back-left corner**, octagonal, roughly 50 mm across (persp). It runs from ~10% to
+  ~60% of the house depth measured from the back, and sticks out ~15 to 20 mm past the left wall.
+  Arched, pierced windows on 4 to 5 faces at each of two levels: lower ~z 15 to 55, upper ~z 70 to 100
+  (persp; the front-view estimates were 38 to 61 and 74 to 100).
+- **Six-pane window** on the left wall, ground floor, toward the front (~25 to 38% of the depth from the front).
+  It lights the **family room**. z roughly 30 to 60 (persp).
+- No upstairs window on the left wall (the roof comes down over it).
+
+**Right side** (`photos/right-side.jpg`):
+
+- At the front corner, the side face of the solid decorative panels: no light.
+- **A side gable** centered about 55% of the way back from the front, with:
+  - **Ground floor: a 3-pane bay window** (front pane + 2 angled), ~z 15 to 45 (persp). This is the
+    **dining room's** only window set, and it's the one just visible past the front-right corner in the
+    front photos.
+  - **Upstairs: an arched window with a balcony**, the same style as the front gables, ~z 57 to 75 by this
+    photo (persp). The front gables read 69 to 91, so assume they match until measured. Assigned to the
+    **right bedroom** for now (see open question 4).
 
 **Back:** no photo yet. **TBD**. (Per PLAN, back windows may stay dark or leak a little.)
 
@@ -73,12 +90,12 @@ Upstairs: one bedroom behind each gable.
 
 | Room | Floor | Windows it lights | WLED segment |
 |---|---|---|---|
-| Family room | ground, left | far-left window, bay, window right of bay, door fanlight | `family` |
-| Dining / sunroom | ground, right | right side windows only, via the right wing | `dining` |
+| Family room | ground, left | far-left window, bay, window right of bay, door fanlight, left-side six-pane (left wing) | `family` |
+| Dining / sunroom | ground, right | right-side bay window only, via the right wing | `dining` |
 | Left bedroom | upper | left gable window | `bed_left` |
 | Center bedroom | upper | center gable window (raised pixel arm, +11 mm) | `bed_center` |
-| Right bedroom | upper | right gable window | `bed_right` |
-| Turret | both levels | lower and upper turret windows | `turret` |
+| Right bedroom | upper | right front gable window + right-side gable window (right wing) | `bed_right` |
+| Turret | both levels | lower and upper turret windows (back-left corner) | `turret` |
 
 **Baffles: 3** (`rooms = 5`), the most PLAN allows per house:
 
@@ -103,12 +120,21 @@ Row heights: row 1 z ~36, row 2 z ~82. Pixel pitch is 16.7 mm, so 7 pixels span 
 
 | Pixel # (0-based) | Location | WLED segment |
 |---|---|---|
-| 0 to 3 | row 1, left of the ground baffle | `family` |
-| 4 to 6 | row 1, right of the ground baffle, wrapping onto the right wing toward the side windows | `dining` |
-| 7 to 9 | row 2, right | `bed_right` |
+| 0 | row 1 left end, on the left wing, aimed at the left-side six-pane window | `family` |
+| 1 to 3 | row 1, left of the ground baffle (bay, plain windows, fanlight) | `family` |
+| 4 to 5 | row 1, behind the solid front panels: dim fill or off | `dining` |
+| 6 | row 1 right end, on the right wing, aimed at the right-side bay window | `dining` |
+| 7 | row 2 right end, on the right wing, aimed at the right-side gable window | `bed_right` |
+| 8 to 9 | row 2, right front gable | `bed_right` |
 | 10 to 11 | row 2, center (pixel 10 lifted to z ~91 for the higher center window) | `bed_center` |
 | 12 to 13 | row 2, left | `bed_left` |
 | 14 to 15 | turret, lower then upper window level | `turret` |
+
+**Wings.** Both side window sets sit forward of the back wall, so each wing reaches forward from a panel end:
+the left wing to the six-pane window near the front, and the right wing about halfway forward to the side
+bay and gable windows. The right wing serves both floors, so it carries the end of row 1 and the start of
+row 2, next to the riser. The left wing runs along the left wall past the **turret passage** (the hole in the
+left inside wall), so it has to stay low or leave that hole clear for the turret pixel wires.
 
 The drawing assumes the opening sits ~28 mm in from the facade's left corner and a ~118 mm panel. With that,
 the far-left plain window and most of the bay are left of the panel, so the family room probably needs a
@@ -130,12 +156,12 @@ the segments above go into it.
 2. **Antenna flag vs. width.** The flag is in-plane on the panel's side edge, so panel + flag must still pass
    through the 122 mm opening (or the panel is narrower). Board and data are on the left, so the flag goes
    right, which is also where the riser runs. Set its height once the panel width is known.
-3. **Dining room side windows:** the front panels are solid (answered 2026-11-28), so the dining room is lit
-   only through the right side. Need a right-side photo with a tape: how many windows, heights, and how far
-   back they run. That sets the right wing's length and how many of pixels 4 to 6 sit on it (any left behind
-   the solid panels run dim or off).
-4. **Floor shelf?** Only if bleed between floors looks bad on the first test (see Room plan).
-5. **Interior obstructions:** the bottom-depth photo shows a block near the top edge of the opening and
+3. **Dining room:** answered. The front panels are solid, and the light goes out through the right-side bay
+   window only (photos 2026-11-28). Caliper pass still needs its exact heights and how far back it sits.
+4. **Right-side gable window:** is it part of the right front bedroom, or a separate room? Assumed part of
+   the right bedroom (you said three upstairs bedrooms).
+5. **Floor shelf?** Only if bleed between floors looks bad on the first test (see Room plan).
+6. **Interior obstructions:** the bottom-depth photo shows a block near the top edge of the opening and
    raised shapes at the far end. Need to know what and how far they stick into the module's space.
 
 ## Wiring
@@ -157,4 +183,5 @@ the segments above go into it.
 
 - `photos/front-width.jpg`, `photos/front-height.jpg`, `photos/bottom-width.jpg`, `photos/bottom-depth.jpg`
   (downscaled copies of the 2026-11-28 tape photos), plus `photos/front-panels-circled.jpg`.
-- Still needed: right side, left side (turret), back, and one straight down into the opening with a ruler.
+- `photos/left-side.jpg`, `photos/right-side.jpg` (2026-11-28).
+- Still needed: the back, and one straight down into the opening with a ruler.

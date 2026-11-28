@@ -42,6 +42,13 @@ win_upper_z   = 80;   // [persp] center of left/right gable windows (span ~69 to
 win_center_z  = 91;   // [persp] center gable window sits ~11 mm higher (span ~80 to 102)
 turret_low_z  = 48;   // [persp] turret lower windows, probably reads high
 turret_up_z   = 85;   // [persp] turret upper windows, probably reads high
+turret_d      = 50;   // [persp] octagonal turret, back-left corner
+turret_y      = 35;   // [persp] turret center, forward of the back wall's outside face (~10..60% of depth)
+
+// Side windows (y = distance forward of the back wall's outside face, from the side photos)
+left_win      = [75, 45];  // [persp] [y, z] six-pane window, left wall, family room
+right_bay     = [50, 30];  // [persp] [y, z] 3-pane bay under the right-side gable, dining room
+right_gable   = [50, 80];  // [persp] [y, z] right-side gable window, right bedroom (z assumed = front gables)
 
 // ---- Panel ------------------------------------------------------------------
 panel_t       = 3.0;
@@ -49,8 +56,8 @@ rooms         = 5;              // [plan] family, dining | bed_left, bed_center,
                                 // 3 baffles: 2 upstairs-only at the gables, 1 ground-only beside the door.
                                 // Fallback rooms = 4: one ground room, 2 baffles.
 floor_rows_z  = [36, 82];       // [plan] row 1 ground floor, row 2 upstairs (center gable gets a raised arm)
-side_wings    = [true, true];   // [plan] left: reach the far-left window + bay; right: dining room side windows
-                                // (its front panels are solid, so the side is its only light).
+side_wings    = [true, true];   // [plan] left: family room's left-side six-pane window (clear the turret passage);
+                                // right: dining bay (row 1) + right-side gable window (row 2), both floors
                                 // Both depend on the room being wider than the opening (MEASURE.md #4)
 extras        = [];             // turret pixels: positions wait for the turret caliper pass
                                 // [[x, y, 48], [x, y, 85]]
