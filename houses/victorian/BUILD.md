@@ -112,7 +112,7 @@ Upstairs: one bedroom behind each gable.
 | Right bedroom | upper | right front gable window + right-side gable window (pixel 8 on the right wing) | `bed_right` |
 | Turret | both levels | lower and upper turret windows (pixels on the left wing) | `turret` |
 
-**Baffles: 2, both upstairs only** (Colton, 2026-11-28), at x 43.3 and x 76.6 (x from the card's left edge,
+**Baffles: 2, both upstairs only** (Colton, 2026-11-28), at x 41.3 and x 74.6 (x from the card's left edge,
 physical mm), standing on the floor shelf. They split the three bedrooms. **Downstairs has no baffle:** the
 family and dining rooms share one lighting look. They stay two WLED segments (free), so a script can still
 drive them apart, but they'll blend. The turret needs no baffle: it's its own pocket behind the passage.
@@ -122,7 +122,7 @@ Both baffles sit halfway between two pixels, so the baffle notch never lands on 
 **Floor shelf at z 62** (Colton, 2026-11-28), ~55 mm deep (the panel now stands 10 mm forward). Assembly (chosen 2026-11-28):
 
 - The shelf and both baffles are **flat prints** (white / black / white, like PLAN's baffles).
-- The two baffles **stand on the shelf**: each has a short slot in its bottom edge that drops over the shelf.
+- The two baffles **stand on the shelf**: tabs on each baffle's bottom edge drop into slots in the shelf.
 - The shelf-and-baffles unit then **slides down the panel from the top** as one piece. The baffles' half-dovetail
   tongues ride in the panel's vertical rails (as in PLAN), and the shelf comes to rest on two small ledges on
   the panel front at z 62. The half-dovetails stay (PLAN): they stop the cross pulling away from the panel. The
@@ -161,48 +161,57 @@ back toward the back wall, so its face looks sideways and a little forward. The 
 flat center and **wraps around each corner onto the wing**, one continuous piece per floor:
 
 - Wrapping a vertical corner bends the strip across its flat width, which is its easy direction (not a
-  fold, so no cracked traces). The corners get a ~4 mm radius and no pixel or solder pad sits on a bend.
-- Strip pitch is 16.7 mm, so the wing pixel lands ~8 mm past the corner. Each wing is ~14 mm long, angled
+  fold, so no cracked traces). The corners get a ~4 mm radius to start (a house parameter: test it on a strip scrap when the strip
+  arrives, and open it up to ~6 mm if the strip resists).
+- Strip pitch is 16.7 mm, so the wing pixel lands ~8 mm past the corner. Each wing is ~15 mm long, angled
   ~45 degrees back, and stays inside the opening.
 - No separate side walls, so nothing casts a shadow across the side windows, and the side pixels need no
   extra solder joints.
 
 **Strip:** row 1 is one 8-pixel piece (left wing + 6 on the flat + right wing), row 2 is one 7-pixel piece
 (right wing + 6 on the flat; it stops at the left corner because there's no upstairs window on the left
-side). Flat pixels at x 18.3 to 101.6 (16.7 mm pitch), row 1 at z 34, row 2 at z 80. Board pocket at the
+side). Flat pixels at x 16.3 to 99.6 (16.7 mm pitch), row 1 at z 34, row 2 at z 80. (The grid sits 2 mm left of
+the card marks, 2026-11-28, so both corner bends land about 6 mm from the nearest pixel and each wing pixel
+sits ~4 mm in from the wing's end. The gable windows are then ~2 mm off-center, inside the fit play.) The left
+wing is only as tall as row 1 (top at ~40.5), since row 2 doesn't use it. Board pocket at the
 lower left of the back face. Row 1 runs left to right, the 3-wire riser goes up behind the right wing,
 row 2 runs right to left, and the two **turret post** pixels end the chain.
 
 | Pixel # (0-based) | x | Location | WLED segment |
 |---|---|---|---|
 | 0 | left wing | row 1, faces the left-side six-pane window | `family` |
-| 1 | 18.3 | row 1, on the bay | `family` |
-| 2 | 35.0 | row 1, between bay and door | `family` |
-| 3, 4 | 51.6, 68.3 | row 1, either side of the door center | `family` |
-| 5, 6 | 85.0, 101.6 | row 1, behind the solid front panels (room fill) | `dining` |
+| 1 | 16.3 | row 1, on the bay | `family` |
+| 2 | 33.0 | row 1, between bay and door | `family` |
+| 3, 4 | 49.6, 66.3 | row 1, either side of the door center | `family` |
+| 5, 6 | 83.0, 99.6 | row 1, behind the solid front panels (room fill) | `dining` |
 | 7 | right wing | row 1, faces the right-side bay window | `dining` |
 | 8 | right wing | row 2, faces the right-side gable window | `bed_right` |
-| 9 | 101.6 | row 2, on the R gable | `bed_right` |
-| 10 | 85.0 | row 2 | `bed_right` |
-| 11, 12 | 68.3, 51.6 | row 2, either side of the C gable center | `bed_center` |
-| 13 | 35.0 | row 2 | `bed_left` |
-| 14 | 18.3 | row 2, on the L gable | `bed_left` |
-| 15 | turret post | single pixel, z ~45, lower windows | `turret` |
+| 9 | 99.6 | row 2, on the R gable | `bed_right` |
+| 10 | 83.0 | row 2 | `bed_right` |
+| 11, 12 | 66.3, 49.6 | row 2, either side of the C gable center | `bed_center` |
+| 13 | 33.0 | row 2 | `bed_left` |
+| 14 | 16.3 | row 2, on the L gable | `bed_left` |
+| 15 | turret post | single pixel, z ~47, lower windows | `turret` |
 | 16 | turret post | single pixel, z ~85, upper windows | `turret` |
 
 **Turret post:** PLAN's approach, single cut pixels in the lib's single-pixel holder on a post. The post
 stands at the back-left corner, behind the left wing, and reaches the turret passage in the left inside
 wall (pencil test, Colton 2026-11-28, `photos/turret-pencil-test.jpg`). One pixel per window level. Exact
 height and reach get settled on the first fit print.
-Each turret pixel sits in a **hood** (PLAN: ~12 mm inside, ~15 mm long to start) aimed into the turret
-passage, so "only the turret lamp is lit" doesn't also glow the family room and the left bedroom.
+Each turret pixel sits in a **hood** aimed into the turret passage, so "only the turret lamp is lit" doesn't
+also glow the family room and the left bedroom. **The hood must stay inside the opening footprint** (nothing
+past x -2.75): a rigid 15 mm tube pointing left would stick out ~12 mm and the house couldn't be lowered over
+it. So the pixel is set back in a pocket whose walls are the hood, as deep as fits (aim for 6 mm or more),
+not a tube that projects outward.
 
 **Back face routing** (see the third drawing in `layout.svg`; all recesses, since the panel prints
 back-face down):
 
-- **XIAO pocket** at the lower left (seen from the front), USB-C pointing down. The right-angle USB-C plug
-  sits in the ~10 mm gap between the panel and the back wall, and a strain-relief slot at the bottom edge
-  holds the cable where it leaves.
+- **XIAO pocket** at the lower left (seen from the front), with **USB-C pointing sideways toward the middle
+  of the panel**, not down (changed 2026-11-28: at this height a plug pointing down hits the platform). The
+  plug lies flat along the back face in the ~10 mm gap behind the panel (a plug is ~7 mm thick), so a
+  straight or a right-angle plug both work. The cable then drops to the platform's channel, with a
+  strain-relief clip on the back face where it turns.
 - **Shifter slot** (~13 x 10 mm) right next to it, toward the left wing.
 - **Three grooves** (`+`, `D`, `-`, STANDARDS.md order) from the XIAO through the shifter to a chamfered
   pass-through behind pixel 0 on the left wing. The D groove widens after the shifter to hold the 330 ohm

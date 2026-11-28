@@ -56,10 +56,7 @@ right_gable   = [50, 80];  // [persp] [y, z] right-side gable window, right bedr
 card_w        = 116.5;  // [card] fits with a little play L/R; top corners near the sloped ceiling
 back_lean_deg = 0;      // [plan] panel stands upright, not hugging the leaning back wall (Colton, 2026-11-28)
 panel_y_off   = 10;     // [plan] flat center ~10 mm forward of the back lip; wings angle back to the lip
-ceiling_z     = [[0, 100], [50, 112]];  // [ruler] [y forward of the back lip, ceiling height], Colton 2026-11-28
-                        // (~100 just above the lip, 110 to 115 at ~50 forward). At the panel (y 10): ~102.
-panel_h_max   = 98;     // [plan] ~4 mm under the ceiling at y 10. Was 113.5 from the card test, which the
-                        // ruler reading overrides (the card must have leaned forward). Row 2 only needs ~90.
+panel_h_max   = 113.5;  // [card] full card height fits standing upright at the back lip
 pixel_x       = [18.3, 35.0, 51.6, 68.3, 85.0, 101.6];  // [card] 16.7 mm pitch, both rows
 baffle_x      = [43.3, 76.6];   // [card] both upstairs only (z >= 62), standing on the floor shelf
 
@@ -72,17 +69,13 @@ floor_shelf_z = 62;             // [plan] horizontal floor shelf (Colton, 2026-1
 floor_shelf_d = 55;             // [plan] flat print, the 2 upstairs baffles stand on it, rests on ledges at z 62
 side_wings    = [true, true];   // [plan] angled end wings (~14 mm, ~45 deg back); strip wraps the corner onto them
                                 // Both depend on the room being wider than the opening (MEASURE.md #4)
-turret_hood   = [12, 15];       // [plan] [inside diameter, length] hood on each turret pixel
-base          = "platform";     // [plan] full platform filling most of the opening, not an L-foot (Colton, 2026-11-28)
-base_size     = [116, 67];      // [plan] [w, d] platform, 3 mm clear of the opening; thickness is the lib default
 extras        = [];             // turret pixels: positions wait for the turret caliper pass
                                 // [[x, y, 48], [x, y, 85]]
 
 // ---- Electronics -----------------------------------------------------------
 shifter_slot  = true;
-antenna_side  = "back";   // [plan] patch on the back face, middle, between the rows (PLAN changed 2026-11-28)
-antenna_z     = 45;       // [plan] bottom of the patch recess, between the two rows (the panel is now 98 tall,
-                          // so "upper middle" no longer fits); patch size TBD (measure)
+antenna_side  = "back";   // [plan] patch on the back face, upper middle (PLAN changed 2026-11-28)
+antenna_z     = 92;       // [plan] bottom of the patch recess; patch size TBD (measure)
 
 // include <../../lib/village.scad>
 // village_module(...);   // lib not written yet

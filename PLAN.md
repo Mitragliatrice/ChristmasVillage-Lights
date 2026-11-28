@@ -96,7 +96,7 @@ Decided in the planning conversation on 2026-11-27. Each item says what we chose
 - **Single-pixel holder** in lib: a clip that grips one cut pixel by its edges with a stub to mount on a
   post or turret tube.
   - **Optional hood** (Colton, 2026-11-28): a short tube around the pixel (~12 mm inside, ~15 mm long, length
-    per house), so a turret or steeple pixel lights only its own pocket and doesn't spill into the room it
+    per house; it must stay inside the bottom opening's footprint, so on a tight house it is a recessed pocket), so a turret or steeple pixel lights only its own pocket and doesn't spill into the room it
     stands in. Printed as part of the holder, open end first on the bed.
 - **House name label** debossed ~0.6 mm on the back face, letters 5 to 6 mm tall, printed in a second color.
   Separate parts (arms, baffles) get a short tag like `VIC`. Note: a layer color change only works with the
