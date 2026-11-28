@@ -69,6 +69,10 @@ floor_shelf_z = 62;             // [plan] horizontal floor shelf (Colton, 2026-1
 floor_shelf_d = 55;             // [plan] flat print, the 2 upstairs baffles stand on it, rests on ledges at z 62
 side_wings    = [true, true];   // [plan] angled end wings (~14 mm, ~45 deg back); strip wraps the corner onto them
                                 // Both depend on the room being wider than the opening (MEASURE.md #4)
+soft_lip_len  = 20;             // [plan] 2 mm black foam lips, cut long and trimmed on the first fit
+shelf_lips    = ["front", "left", "right"];   // [plan] shelf edges with an edge bead + foam slot
+baffle_lips   = ["front", "top"];             // [plan] same, on both upstairs baffles
+turret_hood   = [12, 15];       // [plan] [inside diameter, length] hood on each turret pixel
 extras        = [];             // turret pixels: positions wait for the turret caliper pass
                                 // [[x, y, 48], [x, y, 85]]
 

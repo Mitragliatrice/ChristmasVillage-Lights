@@ -131,8 +131,16 @@ Both baffles sit halfway between two pixels, so the baffle notch never lands on 
   and a root fillet on the rails, as in PLAN.
 - The shelf's back edge has a notch where it passes the upper strip row and the riser.
 
-It can't seal against the front wall (it has to fit through the opening), so it blocks most of the light
-between floors, not all.
+**Soft edge lips** (PLAN, Colton 2026-11-28). The rigid shelf covers only about 116 x 55 mm of an inside that
+is roughly 165 x 105 (estimate from the rim widths). With ~25 mm open at the front wall, the downstairs row
+(z 34) can shine under the shelf edge straight onto the front wall up to about z 75, which is the bottom of
+the gable windows (z 72 to 89). So:
+
+- **Shelf:** 2 mm black foam lips on the front edge and both side edges, ~20 mm long to start. A 20 mm front
+  lip moves that line down to about z 64, clear of the upstairs windows.
+- **Both upstairs baffles:** a foam lip on the front edge (toward the gable windows) and the top edge
+  (toward the ceiling), ~20 mm to start.
+- All lengths are cut long and trimmed on the first fit. The edge beads and slots are part of the flat prints.
 
 ## Pixel map (from the fit card, 17 pixels)
 
@@ -190,6 +198,8 @@ row 2 runs right to left, and the two **turret post** pixels end the chain.
 stands at the back-left corner, behind the left wing, and reaches the turret passage in the left inside
 wall (pencil test, Colton 2026-11-28, `photos/turret-pencil-test.jpg`). One pixel per window level. Exact
 height and reach get settled on the first fit print.
+Each turret pixel sits in a **hood** (PLAN: ~12 mm inside, ~15 mm long to start) aimed into the turret
+passage, so "only the turret lamp is lit" doesn't also glow the family room and the left bedroom.
 
 **Back face routing** (see the third drawing in `layout.svg`; all recesses, since the panel prints
 back-face down):
@@ -231,9 +241,24 @@ If it sat hard against one side, everything shifts by that much.
    window only (photos 2026-11-28). Caliper pass still needs its exact heights and how far back it sits.
 4. **Right-side gable window:** is it part of the right front bedroom, or a separate room? Assumed part of
    the right bedroom (you said three upstairs bedrooms).
-5. **Floor shelf?** Only if bleed between floors looks bad on the first test (see Room plan).
+5. ~~**Floor shelf?**~~ Decided: shelf at z 62 with soft edge lips (see Room plan).
 6. **Interior obstructions:** the bottom-depth photo shows a block near the top edge of the opening and
    raised shapes at the far end. Need to know what and how far they stick into the module's space.
+
+## To check on a lit cardboard mockup or the first fit print
+
+From the plan review (2026-11-28). Not decided yet, just things to look at:
+
+1. **Hot spots:** the pixels face the windows directly. If they show as bright dots, aim them at a white
+   surface or add a diffuser.
+2. **Foam lips:** do they fold as the house goes on and spring back? Trim lengths.
+3. **Locating the module:** the house is lowered on blind with ~3 mm of play each way. Small bumpers on the
+   foot against the rim's inner edge would center it.
+4. **Strip hold-down:** the channels should grip the strip (adhesive fails in attic heat), with a clip at
+   each wing end. Check with a real scrap that both corner bends land between LEDs.
+5. **Antenna lead length:** measure it before fixing the recess position (XIAO lower left, patch upper middle).
+6. **Dim scenes:** nightlight levels have few brightness steps. One pixel at a moderate level looks smoother
+   than a whole room at minimum.
 
 ## Wiring
 
