@@ -42,7 +42,7 @@ nightly:
     fade: 10
     rooms:
       bed_center: nightlight
-      family: {look: fireplace, bri: 150}   # quieter downstairs; it glows upstairs (no floor divider)
+      family: {look: fireplace, bri: 150}   # the fire burns lower once the children are in bed
 
   - at: "20:30"
     name: grandmother reads in bed

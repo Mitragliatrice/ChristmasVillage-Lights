@@ -19,12 +19,13 @@ A big family on Christmas Eve, three generations under one roof:
 
 ## Rooms
 
-From the BUILD.md pixel map (16 pixels, with side-aimed wing pixels). Segment names are the WLED segments in `village.yaml`.
+From the BUILD.md pixel map (16 pixels, with side-aimed wing pixels). Downstairs is one open space; the
+upstairs bedrooms are baffled from each other, with a floor shelf between the floors. Segment names are the WLED segments in `village.yaml`.
 
 | Room (segment) | Pixels | Whose / what it is | Notes for lighting |
 |---|---|---|---|
-| `family` (ground left) | 0-3 | Family room with the fireplace | Front bay and door; glows out the left six-pane window (no pixel of its own in v1). No floor divider, so a bright family room glows a little upstairs: keep it dim once the children are "asleep". |
-| `dining` (ground right) | 4-6 | Dining room / sunroom | Only shows through the right-side bay. Pixels 4-5 sit behind the solid front panels as room fill; pixel 6 aims out the side bay. Seen from the side, so a strong candle look reads better than a dim one. |
+| `family` (ground left) | 0-3 | Family room with the fireplace | Front bay and door; glows out the left six-pane window. Open plan with the dining room (no baffle downstairs): when one is lit the other glows a little, which reads as real open-plan light. |
+| `dining` (ground right) | 4-6 | Dining room / sunroom | Same open space as the family room. Only shows through the right-side bay. Pixels 4-5 sit behind the solid front panels as room fill; pixel 6 aims out the side bay. Seen from the side, so a strong candle look reads better than a dim one. |
 | `bed_right` (upstairs right gable) | 7-9 | Parents' room | Front right gable; glows out the right-side gable window. |
 | `bed_center` (center gable) | 10-11 | Children's room | Center front window, the most visible: the nightlight lives here. |
 | `bed_left` (upstairs left gable) | 12-13 | Grandmother's room | Candle look. |
