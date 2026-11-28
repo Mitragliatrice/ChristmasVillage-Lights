@@ -25,10 +25,8 @@ Decided in the planning conversation on 2026-11-27. Each item says what we chose
   Avoid D8/D9 (GPIO8/9 are boot strapping pins). Verify against Seeed's pinout diagram before soldering.
 - **3.3V data into 5V SK6812 is technically out of spec** (they want ~3.5V). It usually works on 1 to 2 inch
   leads. **Bench-test before designing the panel:** one XIAO, a 16-pixel strip, short fat USB cable, cold
-  room, full white. If it glitches, first try the **diode trick**: feed pixel 0's 5V through a diode
-  (e.g. 1N4148/1N5817) so it runs at ~4.3V and accepts 3.3V data, then re-sends full-strength data to the
-  rest. Pixel 0 is usually an off pixel near the board anyway. If that's not enough, a single-gate
-  **SN74AHCT1G125** level shifter.
+  room, full white. If it glitches, the fix is a single-gate **SN74AHCT1G125** level shifter
+  (see "Level shifter plan" below).
   Either way the panel gets an **optional shifter slot** beside the XIAO pocket. If a shifter is fitted,
   the resistor goes after it.
 - If WiFi is weak anywhere: aim the antenna out the open bottom / away from wiring first, then add a cheap
@@ -144,11 +142,26 @@ Decided in the planning conversation on 2026-11-27. Each item says what we chose
 3. Flash WLED, restore that house's cfg/presets, set their WiFi.
 4. Run the same scripts with their hostnames. Adjust fit clearance if their casting differs.
 
+## Level shifter plan (only if the bench test fails)
+
+- Part: **SN74AHCT1G125** (single gate, SOT-23-5) soldered onto a **SOT-23 to DIP adapter board**, so it can
+  be hand-soldered and has proper pads. Fallback if unavailable: SN74AHCT125N (DIP-14), using one gate.
+- Wiring (SOT-23-5 pinout, verify against the datasheet):
+  - pin 1 OE  -> GND (always enabled)
+  - pin 2 A   <- XIAO D10
+  - pin 3 GND -> GND
+  - pin 4 Y   -> 330 ohm resistor -> strip DIN
+  - pin 5 VCC <- 5V
+- It's powered from 5V, so its output swings to 5V and the strip reads it cleanly.
+- Fits in the reserved **shifter slot** beside the XIAO pocket: ~12 x 10 mm pocket for the adapter board,
+  in-line with the data groove, so the data wire runs XIAO -> shifter -> resistor -> strip.
+- Adds ~5 solder joints per house. If one house fails the bench test, add it to every house for consistency.
+
 ## Decided after review
 
 - PETG for all modules.
-- Level shifting only if the bench test fails (see STANDARDS.md bench test). First fix to try is the
-  diode trick on pixel 0; second is the SN74AHCT1G125.
+- Level shifting only if the bench test fails (see STANDARDS.md bench test). The fix is the
+  SN74AHCT1G125 level shifter (plan below). Every panel reserves the slot regardless.
 - No polyfuse per house. Risk is low at 5V from a port with its own short protection; the pre-install
   test catches shorts. Revisit if the charger turns out to lack short-circuit protection.
 

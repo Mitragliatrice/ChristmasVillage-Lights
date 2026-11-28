@@ -37,7 +37,11 @@ Conventions every house follows, so builds and family copies are interchangeable
 4. WLED LED settings: GPIO 10, 16 LEDs, SK6812 RGBW, color order GRB, ABL 1500 mA.
 5. Run full white, then fast effects (e.g. Rainbow at max speed, Twinkle) for 30 minutes.
 6. Pass: no random flashes, no wrong colors, last pixel behaves like the first.
-   Fail: add the diode trick on pixel 0, retest. Still failing: add the SN74AHCT1G125.
+   Fail: add the SN74AHCT1G125 level shifter (PLAN.md "Level shifter plan"), retest.
+
+The bench test is just the first real house strip built early: no separate rig needed. Parts: the XIAO,
+strip, wire, resistor, USB cable and charger from BOM.md, plus a multimeter. The inline USB power meter is
+optional but shows real current draw.
 
 ## Pre-install test (every house)
 
