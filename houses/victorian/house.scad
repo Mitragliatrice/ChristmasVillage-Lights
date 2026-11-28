@@ -55,7 +55,7 @@ right_gable   = [50, 80];  // [persp] [y, z] right-side gable window, right bedr
 // ---- Fit card (photos/fit-card-marked.jpg), physical mm, x from the card's left edge ----
 card_w        = 116.5;  // [card] fits with a little play L/R; top corners near the sloped ceiling
 back_lean_deg = 0;      // [plan] panel stands upright, not hugging the leaning back wall (Colton, 2026-11-28)
-panel_y_off   = 0;      // [check] upright from the back lip of the opening clears the wall (Colton, 2026-11-28)
+panel_y_off   = 10;     // [plan] flat center ~10 mm forward of the back lip; wings angle back to the lip
 panel_h_max   = 113.5;  // [card] full card height fits standing upright at the back lip
 pixel_x       = [18.3, 35.0, 51.6, 68.3, 85.0, 101.6];  // [card] 16.7 mm pitch, both rows
 baffle_x      = [43.3, 76.6];   // [card] both upstairs only (z >= 62), standing on the floor shelf
@@ -66,8 +66,8 @@ rooms         = 5;              // [plan] family, dining | bed_left, bed_center,
                                 // 2 upstairs baffles at baffle_x; downstairs is one open space
 floor_rows_z  = [34, 80];       // [card] row 1 between bay and door centers, row 2 on the gable windows
 floor_shelf_z = 62;             // [plan] horizontal floor shelf (Colton, 2026-11-28); upstairs baffle sits on it
-floor_shelf_d = 65;             // [plan] flat print, the 2 upstairs baffles stand on it, rests on ledges at z 62
-side_wings    = [true, true];   // [plan] L: turret post (2 single pixels inside the turret); R: side bay (z30) + side gable (z80) pixels, ~30-35 fwd
+floor_shelf_d = 55;             // [plan] flat print, the 2 upstairs baffles stand on it, rests on ledges at z 62
+side_wings    = [true, true];   // [plan] angled end wings (~14 mm, ~45 deg back); strip wraps the corner onto them
                                 // Both depend on the room being wider than the opening (MEASURE.md #4)
 extras        = [];             // turret pixels: positions wait for the turret caliper pass
                                 // [[x, y, 48], [x, y, 85]]

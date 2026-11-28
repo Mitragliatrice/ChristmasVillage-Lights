@@ -105,11 +105,11 @@ Upstairs: one bedroom behind each gable.
 
 | Room | Floor | Windows it lights | WLED segment |
 |---|---|---|---|
-| Family room | ground, left (shares light with dining, no baffle) | far-left window, bay, window right of bay, door fanlight, left-side six-pane (room fill) | `family` |
-| Dining / sunroom | ground, right | right-side bay window (pixel 6 on the right wing) + room fill from pixels 4 and 5 | `dining` |
+| Family room | ground, left (shares light with dining, no baffle) | far-left window, bay, window right of bay, door fanlight, left-side six-pane (pixel 0 on the left wing) | `family` |
+| Dining / sunroom | ground, right | right-side bay window (pixel 7 on the right wing) + room fill from pixels 5 and 6 | `dining` |
 | Left bedroom | upper | left gable window | `bed_left` |
 | Center bedroom | upper | center gable window | `bed_center` |
-| Right bedroom | upper | right front gable window + right-side gable window (pixel 7 on the right wing) | `bed_right` |
+| Right bedroom | upper | right front gable window + right-side gable window (pixel 8 on the right wing) | `bed_right` |
 | Turret | both levels | lower and upper turret windows (pixels on the left wing) | `turret` |
 
 **Baffles: 2, both upstairs only** (Colton, 2026-11-28), at x 43.3 and x 76.6 (x from the card's left edge,
@@ -119,7 +119,7 @@ drive them apart, but they'll blend. The turret needs no baffle: it's its own po
 
 Both baffles sit halfway between two pixels, so the baffle notch never lands on a pixel.
 
-**Floor shelf at z 62** (Colton, 2026-11-28), ~65 mm deep. Assembly (chosen 2026-11-28):
+**Floor shelf at z 62** (Colton, 2026-11-28), ~55 mm deep (the panel now stands 10 mm forward). Assembly (chosen 2026-11-28):
 
 - The shelf and both baffles are **flat prints** (white / black / white, like PLAN's baffles).
 - The two baffles **stand on the shelf**: each has a short slot in its bottom edge that drops over the shelf.
@@ -132,7 +132,7 @@ Both baffles sit halfway between two pixels, so the baffle notch never lands on 
 It can't seal against the front wall (it has to fit through the opening), so it blocks most of the light
 between floors, not all.
 
-## Pixel map (from the fit card, 16 pixels)
+## Pixel map (from the fit card, 17 pixels)
 
 ![panel layout](layout.svg)
 
@@ -149,41 +149,48 @@ Window centers marked on the card (physical mm, x from the card's left edge, z f
 The three gable windows sit at the same height on the card (~80), so the earlier "center gable is 11 mm
 higher" guess from the front photo was perspective. No raised arm needed.
 
-**Strip:** two 6-pixel pieces (100 mm each, x 10 to 110), 16.7 mm pitch, first pixel at x 18.3. Row 1 at
-z 34 (between the bay and door centers), row 2 at z 80. Board pocket at the lower left of the back face.
-Row 1 runs left to right, then the chain goes up the **right wing** (side bay pixel, side gable pixel,
-the wing doubles as the riser), row 2 runs right to left, and the two turret pixels on the **turret post**
-end the chain.
+**Panel shape: flat center + angled end wings** (Colton's idea, 2026-11-28). Seen from above, the panel is a
+shallow tray: the flat center stands ~10 mm forward of the back lip, and at each end a short wing angles
+back toward the back wall, so its face looks sideways and a little forward. The LED strip runs across the
+flat center and **wraps around each corner onto the wing**, one continuous piece per floor:
+
+- Wrapping a vertical corner bends the strip across its flat width, which is its easy direction (not a
+  fold, so no cracked traces). The corners get a ~4 mm radius and no pixel or solder pad sits on a bend.
+- Strip pitch is 16.7 mm, so the wing pixel lands ~8 mm past the corner. Each wing is ~14 mm long, angled
+  ~45 degrees back, and stays inside the opening.
+- No separate side walls, so nothing casts a shadow across the side windows, and the side pixels need no
+  extra solder joints.
+
+**Strip:** row 1 is one 8-pixel piece (left wing + 6 on the flat + right wing), row 2 is one 7-pixel piece
+(right wing + 6 on the flat; it stops at the left corner because there's no upstairs window on the left
+side). Flat pixels at x 18.3 to 101.6 (16.7 mm pitch), row 1 at z 34, row 2 at z 80. Board pocket at the
+lower left of the back face. Row 1 runs left to right, the 3-wire riser goes up behind the right wing,
+row 2 runs right to left, and the two **turret post** pixels end the chain.
 
 | Pixel # (0-based) | x | Location | WLED segment |
 |---|---|---|---|
-| 0 | 18.3 | row 1, on the bay | `family` |
-| 1 | 35.0 | row 1, between bay and door | `family` |
-| 2, 3 | 51.6, 68.3 | row 1, either side of the door center | `family` |
-| 4, 5 | 85.0, 101.6 | row 1, behind the solid front panels (room fill) | `dining` |
-| 6 | right wing | single pixel, z ~30, aimed right at the side bay window | `dining` |
-| 7 | right wing | single pixel, z ~80, aimed right at the side gable window | `bed_right` |
-| 8 | 101.6 | row 2, on the R gable | `bed_right` |
-| 9 | 85.0 | row 2 | `bed_right` |
-| 10, 11 | 68.3, 51.6 | row 2, either side of the C gable center | `bed_center` |
-| 12 | 35.0 | row 2 | `bed_left` |
-| 13 | 18.3 | row 2, on the L gable | `bed_left` |
-| 14 | turret post | single pixel, z ~45, lower windows | `turret` |
-| 15 | turret post | single pixel, z ~85, upper windows | `turret` |
+| 0 | left wing | row 1, faces the left-side six-pane window | `family` |
+| 1 | 18.3 | row 1, on the bay | `family` |
+| 2 | 35.0 | row 1, between bay and door | `family` |
+| 3, 4 | 51.6, 68.3 | row 1, either side of the door center | `family` |
+| 5, 6 | 85.0, 101.6 | row 1, behind the solid front panels (room fill) | `dining` |
+| 7 | right wing | row 1, faces the right-side bay window | `dining` |
+| 8 | right wing | row 2, faces the right-side gable window | `bed_right` |
+| 9 | 101.6 | row 2, on the R gable | `bed_right` |
+| 10 | 85.0 | row 2 | `bed_right` |
+| 11, 12 | 68.3, 51.6 | row 2, either side of the C gable center | `bed_center` |
+| 13 | 35.0 | row 2 | `bed_left` |
+| 14 | 18.3 | row 2, on the L gable | `bed_left` |
+| 15 | turret post | single pixel, z ~45, lower windows | `turret` |
+| 16 | turret post | single pixel, z ~85, upper windows | `turret` |
 
-**Wings** (Colton, 2026-11-28): short side pieces at each panel end that hold single pixels aimed sideways.
-They stay inside the opening footprint. The **right wing** reaches ~30 to 35 mm forward toward the side bay
-and side gable (about halfway back along the right wall). The left end carries the **turret post**
-(PLAN's approach: single cut pixels in the lib's single-pixel holder, on a post). The post stands at the
-back-left corner of the module and reaches up into the turret cavity as far as the opening allows, with one
-pixel at each window level. A pixel inside the turret lights all its window faces evenly; one aimed in from
-the side lights the near faces brighter. Pencil test (Colton, 2026-11-28, `photos/turret-pencil-test.jpg`): a marker
-standing at the opening's back-left corner reaches the turret passage in the left inside wall, so the post
-can reach it. Its exact height and reach get settled on the first fit print. The left six-pane window (family room,
-toward the front) gets room fill for now; add a pixel there if it looks dim.
+**Turret post:** PLAN's approach, single cut pixels in the lib's single-pixel holder on a post. The post
+stands at the back-left corner, behind the left wing, and reaches the turret passage in the left inside
+wall (pencil test, Colton 2026-11-28, `photos/turret-pencil-test.jpg`). One pixel per window level. Exact
+height and reach get settled on the first fit print.
 
 **Panel stands upright, no lean** (Colton, 2026-11-28). The back wall leans into the house going up, so
-the panel doesn't hug it. It stands vertical at the back edge of the opening, as tall as it needs to be.
+the panel doesn't hug it. It stands vertical, ~10 mm forward of the back lip (wings angle back to the lip), as tall as it needs to be.
 Checked (Colton, 2026-11-28): standing straight up from the back lip of the opening,
 a panel as tall as the fit card (113.5 mm) fits fine. The card
 had a little play left and right, so ~116 mm wide fits.
@@ -191,7 +198,7 @@ had a little play left and right, so ~116 mm wide fits.
 **Card position:** the x values assume the card sat centered in the opening (about 2.75 mm clear each side).
 If it sat hard against one side, everything shifts by that much.
 
-16 pixels x 80 mA = ~1.3 A worst case, so ABL 1000 mA (matches `village.yaml`).
+17 pixels x 80 mA = ~1.4 A worst case, so ABL 1000 mA (matches `village.yaml`).
 
 ## Open questions
 
