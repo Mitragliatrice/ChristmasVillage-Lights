@@ -237,7 +237,7 @@ def _compile(house, story, season, fx_ids, year, every: int) -> Compiled:
                     f"{storylib.format_clock(late)}, not before the next scene at "
                     f"{storylib.format_clock(night.scenes[1].minutes)}. Move that scene later.")
         sets = [sunset_on(d) for d in dates]
-        out.notes.append(f"sunset at {loc[0]:.1f}, {loc[1]:.1f}: {storylib.format_clock(min(sets))} to "
+        out.notes.append(f"sunset in {season.get('city') or 'the village'} ({loc[0]:.1f}, {loc[1]:.1f}): {storylib.format_clock(min(sets))} to "
                          f"{storylib.format_clock(max(sets))} over the season")
 
     # One preset per scene, plus Santa's flash. `events` = (story minutes, preset id, transition).

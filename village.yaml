@@ -9,7 +9,7 @@
 # The other scripts still use placeholders, so --dry-run works before anything is built.
 #
 # village.local.yaml (gitignored, next to this file) can override anything under `season:` for one
-# copy of the village: its time zone and where it is. Example:  season: {timezone: US-CST, latitude: 41.9, longitude: -87.6}
+# copy of the village: its time zone and where it is. Example:  season: {timezone: US-CST, city: Chicago, latitude: 41.9, longitude: -87.6}
 
 wled:
   version: "16.0.1"          # pinned for the whole village. Verify on the first-house bench test.
@@ -22,8 +22,11 @@ season:
   start: "11-25"             # first night stories run (the village goes up around Dec 1)
   end: "01-06"               # last night
   timezone: US-MST           # WLED time zone (Mountain, with daylight saving); boards get time over WiFi (NTP)
-  latitude: 39.7             # PLACEHOLDER (Denver area): where the village is, for `at: sunset` scenes.
-  longitude: -105.0          #   One decimal is plenty. A copy somewhere else sets these in village.local.yaml.
+  # Where this copy of the village is, for `at: sunset` scenes. A copy in another city sets its own
+  # timezone, city, latitude and longitude in village.local.yaml (one decimal is plenty).
+  city: Eagle Mountain, Utah # a label only; the board uses the two numbers below
+  latitude: 40.3
+  longitude: -112.0
   catch_up_minutes: auto     # how often a board that rebooted rejoins its story: auto = as often as its
                              #   64 timers allow (60, 90, 120...), a number of minutes, or 0 for never
   weekend_nights: [fri, sat] # nights that play a house's `weekend` story (a night belongs to the day it starts)

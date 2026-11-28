@@ -13,7 +13,7 @@ nightly:
     rooms:
       turret: {look: lamp, bri: 110}
 
-  - at: "17:00"
+  - at: "17:30"
     name: everyone home
     rooms:
       family: warm
@@ -88,7 +88,7 @@ weekend:
     fade: 8
     rooms:
       turret: {look: lamp, bri: 110}
-  - at: "17:00"
+  - at: "17:30"
     name: everyone home
     rooms:
       family: warm
@@ -152,11 +152,11 @@ dates:
         fade: 8
         rooms:
           turret: lamp
-      - at: "17:00"
+      - at: "17:30"
         name: everyone home, the tree is lit
         rooms:
           family: bright
-      - at: "17:30"
+      - at: "18:00"
         name: Christmas Eve feast
         fade: 6
         rooms:
@@ -296,7 +296,7 @@ dates:
         fade: 8
         rooms:
           turret: lamp
-      - at: "17:00"
+      - at: "17:30"
         name: getting ready for the party
         rooms:
           family: warm

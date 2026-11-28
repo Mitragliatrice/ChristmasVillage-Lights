@@ -19,7 +19,7 @@ DEFAULT_HOSTS = REPO_ROOT / "hosts.local.yaml"
 
 SEGMENT_LIMIT = 32  # WLED max segments on ESP32
 DEFAULT_SEASON = {"start": "11-25", "end": "01-06", "timezone": "US-MST", "weekend_nights": ["fri", "sat"],
-                  "latitude": None, "longitude": None, "catch_up_minutes": "auto",
+                  "city": None, "latitude": None, "longitude": None, "catch_up_minutes": "auto",
                   "santa": {"date": "12-24", "at": "24:00", "duration": 20, "flash": 1.5}}
 
 

@@ -111,12 +111,12 @@ def test_sunset_start_uses_a_wled_sunset_timer_and_needs_a_location():
     assert (first["hour"], first["min"]) == (season.TH_SUNSET, 0)
     dusk = c.presets[str(first["macro"])]
     assert "playlist" not in dusk and dusk["on"] is True and dusk["bri"] == house.default_bri
-    assert season.timer_cfg(c, _season())["if"]["ntp"] == {"en": True, "tz": 6, "lt": 39.7, "ln": -105.0}
+    assert season.timer_cfg(c, _season())["if"]["ntp"] == {"en": True, "tz": 6, "lt": 40.3, "ln": -112.0}
     with pytest.raises(season.SeasonError, match="latitude"):
         season.compile_house(house, st, _season(latitude=None))
-    # far enough west in the time zone and sunset lands after the 5 PM scene
+    # far enough west in the time zone and sunset lands after the 5:30 PM scene
     with pytest.raises(season.SeasonError, match="Move that scene later"):
-        season.compile_house(house, st, _season(latitude=31.8, longitude=-112.0))
+        season.compile_house(house, st, _season(latitude=32.2, longitude=-114.5))
 
 
 def test_sunset_times_match_almanac_values():
@@ -187,7 +187,7 @@ def test_playlist_timing_matches_story():
     c = _compiled()
     st = storylib.load_story(_vic())
     pl = c.presets[str(c.playlists["nightly"])]["playlist"]
-    assert sum(pl["dur"]) == (st.nightly.end - 17 * 60) * 600   # from the 5 PM scene, in tenths of a second
+    assert sum(pl["dur"]) == (st.nightly.end - 17 * 60 - 30) * 600   # from the 5:30 PM scene, in tenths of a second
     assert max(pl["dur"]) <= season.MAX_DUR_TENTHS                        # 2 h gap was split
     assert pl["repeat"] == 1
     end = c.presets[str(pl["end"])]
@@ -201,10 +201,10 @@ def test_santa_flash_only_on_christmas_eve_and_offset_by_position():
     assert any("santa flash" in n for n in names)
     nightly = c.presets[str(c.playlists["nightly"])]["playlist"]
     assert not any("santa" in c.presets[str(p)].get("n", "") for p in nightly["ps"])
-    # flash starts at midnight + x*duration seconds; the playlist starts at the 5 PM scene
+    # flash starts at midnight + x*duration seconds; the playlist starts at the 5:30 PM scene
     i = names.index("12-24 santa flash")
     start = sum(eve["dur"][:i])
-    assert start == (24 * 60 - 17 * 60) * 600 + round(0.30 * 20 * 10)
+    assert start == (24 * 60 - 17 * 60 - 30) * 600 + round(0.30 * 20 * 10)
     assert eve["dur"][i] == 15  # 1.5 s flash
 
 

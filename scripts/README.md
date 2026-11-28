@@ -59,7 +59,7 @@ and Santa's sweep (`village.yaml` `season.santa`) is added to Christmas Eve.
 - **Idle look.** When no story is playing (just powered up, daytime, outside the season) a house shows its
   idle look: `idle:` in story.yaml, else how a weeknight ends, else one dim nightlight. It is boot preset 1.
 - **A copy somewhere else.** `village.local.yaml` (gitignored, next to village.yaml) overrides anything under
-  `season:` for that copy: `season: {timezone: US-CST, latitude: 41.9, longitude: -87.6}`.
+  `season:` for that copy: `season: {timezone: US-CST, city: Chicago, latitude: 41.9, longitude: -87.6}`.
 
 `season.py` checks two things before and after loading a board: its segments must match `village.yaml` (run
 `provision.py <slug>` first, and re-run `season.py` after any re-provision), and its clock must be right
