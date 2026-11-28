@@ -142,20 +142,23 @@ class WLEDClient:
                 raise WLEDError(f"{self.address} did not come back within {timeout:.0f}s: {last}")
             sleep(poll)
 
-    def upload_firmware(self, firmware: bytes, filename: str, timeout: float = 120.0) -> bytes:
+    def _multipart(self, path: str, field: str, filename: str, data: bytes, timeout: float) -> bytes:
         boundary = uuid.uuid4().hex
         body = (
             f"--{boundary}\r\n"
-            f'Content-Disposition: form-data; name="update"; filename="{filename}"\r\n'
+            f'Content-Disposition: form-data; name="{field}"; filename="{filename}"\r\n'
             "Content-Type: application/octet-stream\r\n\r\n"
-        ).encode() + firmware + f"\r\n--{boundary}--\r\n".encode()
+        ).encode() + data + f"\r\n--{boundary}--\r\n".encode()
         return self._request(
-            "POST",
-            "/update",
-            body,
-            {"Content-Type": f"multipart/form-data; boundary={boundary}"},
-            timeout=timeout,
+            "POST", path, body, {"Content-Type": f"multipart/form-data; boundary={boundary}"}, timeout=timeout
         )
+
+    def upload_firmware(self, firmware: bytes, filename: str, timeout: float = 120.0) -> bytes:
+        return self._multipart("/update", "update", filename, firmware, timeout)
+
+    def upload_file(self, filename: str, data: bytes, timeout: float = 30.0) -> bytes:
+        """Write a file to the board's filesystem (WLED's /upload, as used by its file editor)."""
+        return self._multipart("/upload", "data", filename, data, timeout)
 
 
 # -- config building --------------------------------------------------------------------------------
@@ -303,6 +306,7 @@ class FakeWLED:
                       "seg": [{"id": 0, "start": 0, "stop": pixel_count, "n": "", "on": True, "bri": 255,
                                "fx": 0, "col": [[255, 160, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0]]}]}
         self.presets = {"0": {}}
+        self.files: dict[str, str] = {}
 
     # transport interface
     def __call__(self, method, url, body, headers, timeout):
@@ -323,6 +327,10 @@ class FakeWLED:
                 return 200, json.dumps(self.cfg).encode()
             if path == "/presets.json":
                 return 200, json.dumps(self.presets).encode()
+            if path == "/json/eff":
+                names = [f"FX {i}" for i in range(120)]
+                names[0], names[45], names[88] = "Solid", "Fire Flicker", "Candle"
+                return 200, json.dumps(names).encode()
             if path == "/wsec.json":
                 return 401, b'{"error":1}'
         elif method == "POST":
@@ -332,6 +340,14 @@ class FakeWLED:
             if path == "/json/state":
                 self._apply_state(payload)
                 return 200, b'{"success":true}'
+            if path == "/upload":
+                text = body.decode("latin-1")
+                fname = text.split('filename="', 1)[1].split('"', 1)[0]
+                content = text.split("\r\n\r\n", 1)[1].rsplit("\r\n--", 1)[0]
+                self.files[fname] = content
+                if fname == "/presets.json":
+                    self.presets = json.loads(content)
+                return 200, b"File Uploaded!"
             if path == "/update":
                 if self.reject_ota:
                     return 500, b"Update failed!"

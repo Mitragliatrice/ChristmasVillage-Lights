@@ -6,15 +6,19 @@ timed scenes). show.py plays story.yaml, so the lights follow the story.
 story.yaml shape (see houses/_template/story.yaml):
 
     house: victorian
-    scenes:
+    nightly:                 # every night of the season, unless `dates` replaces that night
       - at: "17:45"          # story clock, HH:MM. After midnight keep counting: "24:30" = 12:30 AM
         name: supper
         fade: 6              # seconds, optional (default 4)
         rooms:               # segment name (or "all") -> look name, or {look: ..., bri: ..., color: ...}
           dining: candle
           family: {look: warm, bri: 120}
+    dates:
+      "12-24":               # MM-DD: this night's scenes replace the nightly ones
+        name: Christmas Eve
+        scenes: [...]
 
-Rooms a scene doesn't mention keep whatever they were doing.
+Rooms a scene doesn't mention keep whatever they were doing. A night belongs to the date it starts on.
 """
 
 from __future__ import annotations
@@ -59,10 +63,47 @@ class Scene:
 
 
 @dataclass
+class Night:
+    key: str  # "nightly" or "MM-DD"
+    name: str
+    scenes: list[Scene]
+
+    @property
+    def start(self) -> int:
+        return self.scenes[0].minutes
+
+    @property
+    def end(self) -> int:
+        return self.scenes[-1].minutes
+
+
+@dataclass
 class Story:
     slug: str
-    scenes: list[Scene]
+    nightly: Night
+    dates: dict[str, Night] = field(default_factory=dict)
     path: Path | None = None
+
+    @property
+    def scenes(self) -> list[Scene]:
+        return self.nightly.scenes
+
+    def night_for(self, mmdd: str | None) -> Night:
+        return self.dates.get(mmdd, self.nightly) if mmdd else self.nightly
+
+    def nights(self) -> list[Night]:
+        return [self.nightly] + [self.dates[k] for k in sorted(self.dates)]
+
+
+def parse_mmdd(text) -> str:
+    try:
+        mm, dd = str(text).split("-")
+        m, d = int(mm), int(dd)
+    except ValueError:
+        raise StoryError(f"bad date {text!r}, expected MM-DD (e.g. 12-24)") from None
+    if not (1 <= m <= 12 and 1 <= d <= 31):
+        raise StoryError(f"bad date {text!r}")
+    return f"{m:02d}-{d:02d}"
 
 
 def parse_clock(text) -> int:
@@ -105,19 +146,12 @@ def resolve_look(spec, where: str) -> dict:
     return look
 
 
-def load_story(house: vlib.House, path: Path | None = None) -> Story | None:
-    """None if the house has no story.yaml yet."""
-    path = Path(path) if path else house.folder / "story.yaml"
-    if not path.exists():
-        return None
-    data = yaml.safe_load(path.read_text()) or {}
-    if data.get("house", house.slug) != house.slug:
-        raise StoryError(f"{path}: says house {data.get('house')!r}, expected {house.slug!r}")
+def _parse_scenes(house: vlib.House, raw_scenes, label: str) -> list[Scene]:
     seg_names = [s.name for s in house.segments] or [house.slug]
     scenes, last = [], -1
-    for n, raw in enumerate(data.get("scenes") or []):
+    for n, raw in enumerate(raw_scenes or []):
         name = raw.get("name") or f"scene {n + 1}"
-        where = f"{house.slug} story, scene {name!r}"
+        where = f"{house.slug} story, {label}, scene {name!r}"
         minutes = parse_clock(raw.get("at"))
         if minutes < last:
             raise StoryError(f"{where}: at {raw.get('at')} is earlier than the scene before it")
@@ -132,8 +166,46 @@ def load_story(house: vlib.House, path: Path | None = None) -> Story | None:
                 rooms[t] = look
         scenes.append(Scene(str(raw.get("at")), minutes, name, float(raw.get("fade", DEFAULT_FADE)), rooms))
     if not scenes:
-        raise StoryError(f"{path}: no scenes")
-    return Story(house.slug, scenes, path)
+        raise StoryError(f"{house.slug} story, {label}: no scenes")
+    if scenes[0].minutes >= 24 * 60:
+        raise StoryError(f"{house.slug} story, {label}: the first scene must start before 24:00")
+    return scenes
+
+
+def load_story(house: vlib.House, path: Path | None = None) -> Story | None:
+    """None if the house has no story.yaml yet."""
+    path = Path(path) if path else house.folder / "story.yaml"
+    if not path.exists():
+        return None
+    data = yaml.safe_load(path.read_text()) or {}
+    if data.get("house", house.slug) != house.slug:
+        raise StoryError(f"{path}: says house {data.get('house')!r}, expected {house.slug!r}")
+    nightly_raw = data.get("nightly", data.get("scenes"))
+    nightly = Night("nightly", "every night", _parse_scenes(house, nightly_raw, "nightly"))
+    dates = {}
+    for key, raw in (data.get("dates") or {}).items():
+        mmdd = parse_mmdd(key)
+        if isinstance(raw, list):
+            raw = {"scenes": raw}
+        dates[mmdd] = Night(mmdd, str(raw.get("name") or mmdd), _parse_scenes(house, raw.get("scenes"), mmdd))
+    return Story(house.slug, nightly, dates, path)
+
+
+def room_states(house: vlib.House, scenes: list[Scene], minutes: float) -> dict[str, dict]:
+    """Every room's look after all scenes up to `minutes` (rooms start off)."""
+    seg_names = [s.name for s in house.segments] or [house.slug]
+    state = {n: dict(LOOKS["off"], _look="off") for n in seg_names}
+    for sc in scenes:
+        if sc.minutes > minutes:
+            break
+        state.update(sc.rooms)
+    return state
+
+
+def full_payload(house: vlib.House, rooms: dict[str, dict], fade: float = 1.0) -> dict:
+    """Payload that sets every room explicitly (used to restore after Santa)."""
+    sc = Scene("", 0, "", fade, rooms)
+    return scene_payload(house, sc)
 
 
 def scene_payload(house: vlib.House, scene: Scene, first: bool = False) -> dict:
@@ -154,6 +226,14 @@ def scene_payload(house: vlib.House, scene: Scene, first: bool = False) -> dict:
     if any(look.get("on") for look in scene.rooms.values()):
         payload["on"] = True  # master on if any room lights up
     return payload
+
+
+SANTA_LOOK = {"on": True, "bri": 255, "col": [255, 255, 255, 255], "fx": "Solid", "_look": "santa"}
+
+
+def santa_payload(house: vlib.House) -> dict:
+    seg_names = [s.name for s in house.segments] or [house.slug]
+    return dict(scene_payload(house, Scene("", 0, "santa", 0, {n: SANTA_LOOK for n in seg_names})), bri=255)
 
 
 def describe(scene: Scene) -> str:

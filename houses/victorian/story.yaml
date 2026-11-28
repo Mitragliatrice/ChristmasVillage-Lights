@@ -1,9 +1,12 @@
-# Timed scenes for STORY.md. Played by: python scripts/show.py story victorian
+# Timed scenes for STORY.md. Loaded onto the board for the season by: python scripts/season.py victorian
+# Preview: python scripts/show.py story victorian --dry-run [--date 12-24]
 # DRAFT for discussion (2026-11-28). Segment names match village.yaml / BUILD.md.
 # See houses/_template/story.yaml for the format.
 
 house: victorian
-scenes:
+
+# Every night of the season (Nov 25 - Jan 6) except the dates below.
+nightly:
   - at: "16:30"
     name: dusk, the turret lamp is lit
     fade: 8
@@ -72,10 +75,153 @@ scenes:
       bed_center: off
       turret: {look: lamp, bri: 60}
 
-  # Santa's sweep (show.py santa) passes around midnight; the turret is the one window still lit.
-
   - at: "25:00"
     name: the watcher falls asleep
     fade: 20
     rooms:
       turret: off
+
+dates:
+  "12-24":
+    name: Christmas Eve
+    scenes:
+      - at: "16:30"
+        name: dusk, the turret lamp is lit early
+        fade: 8
+        rooms:
+          turret: lamp
+      - at: "17:00"
+        name: everyone home, the tree is lit
+        rooms:
+          family: bright
+      - at: "17:30"
+        name: Christmas Eve feast
+        fade: 6
+        rooms:
+          dining: {look: candle, bri: 255}
+          family: dim
+      - at: "19:00"
+        name: carols by the fire
+        fade: 8
+        rooms:
+          dining: off
+          family: fireplace
+      - at: "20:30"
+        name: children sent to bed (they don't sleep)
+        rooms:
+          bed_center: lamp
+      - at: "21:00"
+        name: children's lights out, mostly
+        fade: 10
+        rooms:
+          bed_center: nightlight
+      - at: "21:30"
+        name: grandmother reads them one more story
+        rooms:
+          bed_left: {look: candle, bri: 140}
+      - at: "22:15"
+        name: grandmother to bed
+        rooms:
+          bed_left: off
+      - at: "23:00"
+        name: parents fill the stockings by lamplight
+        fade: 6
+        rooms:
+          family: lamp
+      - at: "23:45"
+        name: everyone pretends to be asleep
+        fade: 15
+        rooms:
+          family: {look: fireplace, bri: 60}
+          bed_center: off
+          turret: {look: lamp, bri: 80}
+      # Santa's sweep passes at midnight (village.yaml season.santa); every window flashes, then this resumes.
+      - at: "24:05"
+        name: the children peek
+        fade: 2
+        rooms:
+          bed_center: lamp
+      - at: "24:15"
+        name: back to bed before they're caught
+        fade: 3
+        rooms:
+          bed_center: off
+      - at: "25:00"
+        name: fire out, house asleep
+        fade: 20
+        rooms:
+          family: off
+      - at: "25:30"
+        name: the watcher finally sleeps
+        fade: 20
+        rooms:
+          turret: off
+
+  "12-25":
+    name: Christmas Day
+    scenes:
+      - at: "06:00"
+        name: the children wake first
+        fade: 3
+        rooms:
+          bed_center: bright
+      - at: "06:10"
+        name: everyone down to the tree
+        fade: 4
+        rooms:
+          bed_center: off
+          family: bright
+          turret: lamp
+      - at: "08:00"
+        name: Christmas breakfast
+        rooms:
+          dining: warm
+      - at: "09:30"
+        name: daylight
+        fade: 30
+        rooms:
+          all: off
+      - at: "16:00"
+        name: dusk, guests arrive
+        fade: 8
+        rooms:
+          family: bright
+          turret: lamp
+          bed_left: dim
+      - at: "17:00"
+        name: Christmas dinner
+        fade: 6
+        rooms:
+          dining: {look: candle, bri: 255}
+          bed_left: off
+      - at: "19:00"
+        name: games by the fire
+        fade: 8
+        rooms:
+          dining: off
+          family: fireplace
+      - at: "20:30"
+        name: tired children to bed
+        rooms:
+          bed_center: nightlight
+      - at: "21:30"
+        name: grandmother to bed
+        rooms:
+          bed_left: {look: candle, bri: 120}
+      - at: "22:00"
+        name: grandmother's candle out
+        rooms:
+          bed_left: off
+      - at: "22:30"
+        name: parents go up
+        fade: 15
+        rooms:
+          family: off
+          bed_right: lamp
+      - at: "23:00"
+        name: everyone asleep
+        fade: 10
+        rooms:
+          bed_right: off
+          bed_center: off
+          turret: off

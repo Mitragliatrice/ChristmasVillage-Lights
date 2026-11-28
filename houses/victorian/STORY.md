@@ -2,7 +2,11 @@
 
 **Draft for discussion (2026-11-28).** Nothing here is decided yet: names, who sleeps where, and the timing
 are all placeholders to react to. `story.yaml` is the same story as timed scenes, and
-`python scripts/show.py story victorian` plays it (`--dry-run` to read it without lights).
+`python scripts/season.py victorian` loads the whole December season onto the board (preview any night with
+`python scripts/show.py story victorian --dry-run --date 12-24`).
+
+The season runs from Nov 25 to Jan 6 (`village.yaml` `season:`). The nightly story repeats every night;
+Christmas Eve and Christmas Day have their own.
 
 ## Who lives here
 
@@ -26,7 +30,7 @@ From the BUILD.md pixel map (16 pixels, with side-aimed wing pixels). Segment na
 | `bed_left` (upstairs left gable) | 12-13 | Grandmother's room | Candle look. |
 | `turret` (back-left) | 14-15 | The watcher's lookout | One pixel per level (14 lower, 15 upper). First lit at dusk, last out at night. |
 
-## The evening
+## Every night
 
 | Story time | Scene | What the windows show |
 |---|---|---|
@@ -41,8 +45,47 @@ From the BUILD.md pixel map (16 pixels, with side-aimed wing pixels). Segment na
 | 10:00 PM | Parents bank the fire and go up | Family room fades out slowly, parents' room lamp |
 | 10:30 PM | Parents asleep | Parents' room dark |
 | 11:00 PM | Only the turret watch is left | Nightlight off, turret lamp low |
-| ~midnight | Santa's sweep passes | (village-wide `show.py santa`) |
 | 1:00 AM | The watcher falls asleep | Turret fades out |
+
+## Christmas Eve
+
+Everyone stays up later, and the children don't really sleep.
+
+| Story time | Scene | What the windows show |
+|---|---|---|
+| 4:30 PM | Turret lamp lit early | Turret lamp, full |
+| 5:00 PM | Everyone home, the tree is lit | Family room bright |
+| 5:30 PM | Christmas Eve feast | Dining room full candle, family dims |
+| 7:00 PM | Carols by the fire | Dining dark, family fireplace |
+| 8:30 PM | Children sent to bed | Children's room lamp |
+| 9:00 PM | Lights out, mostly | Children's nightlight |
+| 9:30 PM | Grandmother reads one more story | Grandmother's candle |
+| 10:15 PM | Grandmother to bed | Her room dark |
+| 11:00 PM | Parents fill the stockings | Family room lamp |
+| 11:45 PM | Everyone pretends to be asleep | Fire very low, nightlight off, turret low |
+| 12:00 AM | **Santa passes** | Every window flashes as the sweep crosses the village, then back |
+| 12:05 AM | The children peek | Children's room lamp, quickly |
+| 12:15 AM | Back to bed before they're caught | Children's room dark |
+| 1:00 AM | Fire out | Family room fades |
+| 1:30 AM | The watcher finally sleeps | Turret fades, house dark |
+
+## Christmas Day
+
+The one day the house lights up in the morning.
+
+| Story time | Scene | What the windows show |
+|---|---|---|
+| 6:00 AM | The children wake first | Children's room bright |
+| 6:10 AM | Everyone down to the tree | Family room bright, turret lamp |
+| 8:00 AM | Christmas breakfast | Dining warm |
+| 9:30 AM | Daylight | Everything fades out |
+| 4:00 PM | Dusk, guests arrive | Family bright, turret lamp, guest room (grandmother's) dim |
+| 5:00 PM | Christmas dinner | Dining full candle |
+| 7:00 PM | Games by the fire | Family fireplace |
+| 8:30 PM | Tired children to bed | Children's nightlight |
+| 9:30 PM | Grandmother to bed | Her candle, out at 10 |
+| 10:30 PM | Parents go up | Family fades, parents' lamp |
+| 11:00 PM | Everyone asleep | House dark |
 
 ## Ties to the rest of the village
 
@@ -55,7 +98,8 @@ From the BUILD.md pixel map (16 pixels, with side-aimed wing pixels). Segment na
 1. Is this a family on Christmas Eve, or something else (an inn, a boarding house, a doctor's home)?
    Do they have a name?
 2. Who sleeps in which bedroom? Is the turret a person's lookout, a study, a sewing room?
-3. Should the story run at the real times of day (lights follow the actual evening, `--clock wall`), or as a
-   compressed loop you start when guests are over (default: one story hour = 60 seconds)?
-4. Same story every night of the season, or does it build toward Christmas Eve?
-5. Anything the house should do when Santa passes (a window flashes, the children's room lights up)?
+3. ~~Real time or a compressed loop?~~ Decided 2026-11-28: real times of day all season, run by the board itself.
+4. ~~Same story every night?~~ Decided: the same every night, except Christmas Eve and Christmas Day.
+5. Is the Christmas Eve / Christmas Day version above right? (Morning lights on Christmas Day, the children
+   peeking after Santa.)
+6. Season dates: Nov 25 to Jan 6 in `village.yaml`. Change to when the village actually goes up and comes down.

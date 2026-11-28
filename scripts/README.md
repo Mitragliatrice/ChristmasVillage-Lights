@@ -13,6 +13,7 @@ pip install -r scripts/requirements.txt
 | `backup.py [slugs]` | Save `cfg.json` + `presets.json` to `houses/<slug>/wled/`, with SSID, IPs, mDNS name and logins stripped. Never downloads `wsec.json`. |
 | `show.py <show>` | `story` (each house's own storyline), `evening`, `bedtime` (room by room), `morning` (bakery first), `santa` (sweep left to right). |
 | `story.py` | Loads `houses/<slug>/story.yaml` and the named looks (candle, fireplace, nightlight, ...). |
+| `season.py [slugs]` | Load each house's December stories onto its board: presets per scene, a playlist per night, WLED timers by date, NTP time zone. `--dry-run` prints the season calendar. |
 | `ota.py [slugs]` | Update every house to the pinned WLED version, one at a time, stopping on the first failure. |
 
 Every script takes house slugs (default: all houses), `--dry-run`, `--hosts FILE` and `--village FILE`.
@@ -43,7 +44,14 @@ Family copies keep their own hosts file and pass it with `--hosts`.
 Every house has `houses/<slug>/STORY.md` (the story in words) and `story.yaml` (timed scenes). Format and the
 list of looks: `houses/_template/story.yaml`.
 
+The season (late Nov to early Jan) runs on the boards themselves: `season.py` turns each story into WLED
+presets, playlists and dated timers, so no computer stays on. Christmas Eve and Christmas Day can have their
+own stories (`dates:` in story.yaml), and Santa's sweep (`village.yaml` `season.santa`) is added to Christmas Eve.
+
 ```bash
+python scripts/season.py --dry-run                          # the season calendar for every house
+python scripts/season.py victorian                          # load it onto the board
+python scripts/show.py story victorian --dry-run --date 12-24   # preview one night
 python scripts/show.py story victorian --dry-run            # one story hour = 60 s
 python scripts/show.py story --hour 20                      # whole village, faster
 python scripts/show.py story --clock wall                   # real times of day; catches up if started late

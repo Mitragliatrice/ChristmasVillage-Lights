@@ -152,6 +152,14 @@ Decided in the planning conversation on 2026-11-27. Each item says what we chose
   story clock, per room, using named looks like candle, fireplace, nightlight). `show.py story` plays every
   house's story on one shared clock, compressed or at real times of day (`--clock wall`, catching up on
   scenes already past). The house's WLED script is its story; change both files together.
+- **The December season runs on each board (decided 2026-11-28, Colton).** The village goes up around Dec 1 and
+  runs ~30+ days unattended. Each story.yaml has a `nightly` story plus date variants (Christmas Eve, Christmas
+  Day). `scripts/season.py` compiles them into WLED presets (one per scene), a playlist per night, and WLED timers
+  with date ranges that start the right playlist each evening; boards keep time over WiFi (NTP, time zone in
+  `village.yaml` `season:`). Santa's sweep is compiled into every house's Christmas Eve playlist, offset by
+  its `show.x`. Why on the boards: no computer has to stay on all month, and each house keeps its story through
+  power blips (modular, like the rest of the design). Limits: 8 timers per board, so a house can have only a
+  few special dates. If a board reboots mid-evening it shows its boot preset until the next evening's timer.
 - Back up each house's WLED config/presets into its folder so copies can be restored. WiFi passwords are
   believed to live in `wsec.json` (never commit it); `cfg.json` still holds the SSID, static IP and mDNS name,
   so strip those before committing. Verify on the pinned version.

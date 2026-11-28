@@ -11,9 +11,14 @@ scenes, and `python scripts/show.py story <slug>` plays it. When the story chang
 |---|---|---|
 | | | |
 
-## The evening
+## Every night
 
-Scene by scene, with a story-clock time for each. Keep it to what the windows can show.
+The nightly story, scene by scene, with a story-clock time for each. Keep it to what the windows can show.
+It repeats every night of the season (late November to early January).
+
+## Christmas Eve and Christmas Day
+
+What changes on the special nights. Santa's sweep passes at midnight on Christmas Eve.
 
 ## Ties to the rest of the village
 

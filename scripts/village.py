@@ -18,6 +18,8 @@ DEFAULT_VILLAGE = REPO_ROOT / "village.yaml"
 DEFAULT_HOSTS = REPO_ROOT / "hosts.local.yaml"
 
 SEGMENT_LIMIT = 32  # WLED max segments on ESP32
+DEFAULT_SEASON = {"start": "11-25", "end": "01-06", "timezone": "US-MST",
+                  "santa": {"date": "12-24", "at": "24:00", "duration": 20, "flash": 1.5}}
 
 
 class VillageError(ValueError):
@@ -70,6 +72,7 @@ class Village:
     wled_release: str | None
     firmware_file: str | None
     houses: list[House]
+    season: dict = field(default_factory=dict)
 
     def get(self, slug: str) -> House:
         for h in self.houses:
@@ -155,6 +158,8 @@ def load_village(path: Path | str = DEFAULT_VILLAGE) -> Village:
         wled_release=wled.get("release"),
         firmware_file=wled.get("firmware_file"),
         houses=houses,
+        season={**DEFAULT_SEASON, **(data.get("season") or {}),
+                "santa": {**DEFAULT_SEASON["santa"], **((data.get("season") or {}).get("santa") or {})}},
     )
 
 

@@ -17,8 +17,8 @@ in the same commit.
   If a house needs something new and it could help other houses, add it to `lib/`, not the house file.
 - Units are **millimeters** everywhere in OpenSCAD.
 - **Each house has a storyline**, discussed with Colton while the house is built: `STORY.md` in words,
-  `story.yaml` as timed scenes. The house's WLED show plays `story.yaml`, so the lights follow the story.
-  Change both together.
+  `story.yaml` as timed scenes (a nightly story plus Christmas Eve / Christmas Day). `scripts/season.py` loads
+  it onto the house's board for the whole December season, so the lights follow the story. Change both together.
 - After a house is built and working: export STLs to `houses/<slug>/stl/`, back up WLED `cfg.json` and
   `presets.json` to `houses/<slug>/wled/` (strip WiFi credentials), fill in `BUILD.md`, add the house to
   `village.yaml`.

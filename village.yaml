@@ -14,6 +14,17 @@ wled:
   firmware_file: WLED_16.0.1_ESP32-C3.bin   # expected OTA binary name; check the release page
 lib_version: null            # current lib tag
 
+# The December season: every board runs its own story each night from WLED timers (scripts/season.py).
+season:
+  start: "11-25"             # first night stories run (the village goes up around Dec 1)
+  end: "01-06"               # last night
+  timezone: US-MST           # WLED time zone (Mountain, with daylight saving); boards get time over WiFi (NTP)
+  santa:                     # the village-wide sweep, compiled into every house's story for that night
+    date: "12-24"            # night it happens (a night belongs to the date it starts on)
+    at: "24:00"              # story clock: midnight
+    duration: 20             # seconds for the sweep to cross the village (houses offset by show.x)
+    flash: 1.5               # seconds each house stays lit up
+
 # Applied to every house unless the house overrides the key.
 defaults:
   led_type: sk6812-rgbw      # sk6812-rgbw | ws2812b-rgb (see scripts/wled.py LED_TYPES)

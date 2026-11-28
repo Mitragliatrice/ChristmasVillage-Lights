@@ -145,13 +145,17 @@ def santa(houses, duration: float = 6.0, flash: float = 0.8) -> Timeline:
 
 
 def story_show(houses, hour: float = 60.0, clock: str = "compressed", now_minutes: float | None = None,
-               log=print) -> Timeline:
+               date: str | None = None, season: dict | None = None, log=print) -> Timeline:
     """Every house with a story.yaml, on one shared story clock.
 
+    date: MM-DD picks each house's night (its `dates` entry, else nightly). Santa's sweep is added when
+    it is season.santa.date. In wall mode the default date is today (yesterday after midnight).
     compressed: story time starts at the earliest scene; `hour` real seconds per story hour.
     wall: scene times are real times of day; `now_minutes` is the current time (minutes after midnight).
     Scenes already in the past fire at t=0, in order, so the village catches up to "now".
     """
+    import datetime as _dt
+
     tl = Timeline()
     loaded = []
     for house in houses:
@@ -163,21 +167,36 @@ def story_show(houses, hour: float = 60.0, clock: str = "compressed", now_minute
     if not loaded:
         return tl
     if clock == "wall":
+        today = _dt.date.today()
         if now_minutes is None:
             lt = time.localtime()
             now_minutes = lt.tm_hour * 60 + lt.tm_min + lt.tm_sec / 60
-        first = min(sc.minutes for _, st in loaded for sc in st.scenes)
-        if now_minutes < first - 12 * 60:  # e.g. 00:30 when the story runs 16:00-25:00
+        if now_minutes < 12 * 60 - 6 * 60:  # before 6 AM: still last night's story
             now_minutes += 24 * 60
+            today -= _dt.timedelta(days=1)
+        if date is None:
+            date = f"{today.month:02d}-{today.day:02d}"
+    nights = [(house, st.night_for(date)) for house, st in loaded]
+    if clock == "wall":
         origin, scale = now_minutes, 60.0
     else:
-        origin = min(sc.minutes for _, st in loaded for sc in st.scenes)
+        origin = min(n.start for _, n in nights)
         scale = hour / 60.0
-    for house, st in loaded:
-        for n, sc in enumerate(st.scenes):
+    santa = (season or {}).get("santa") or {}
+    for house, night in nights:
+        for n, sc in enumerate(night.scenes):
             t = max(0.0, (sc.minutes - origin) * scale)
             tl.add(t, house, f"[{storylib.format_clock(sc.minutes)}] {storylib.describe(sc)}",
                    storylib.scene_payload(house, sc, first=(n == 0)))
+        if date and date == santa.get("date"):
+            at = storylib.parse_clock(santa["at"])
+            offset = float(house.show.get("x", 0.5)) * float(santa["duration"])
+            t = (at - origin) * scale + offset
+            if t >= 0:
+                tl.add(t, house, f"[{storylib.format_clock(at)}] Santa passes", storylib.santa_payload(house))
+                rooms = storylib.room_states(house, night.scenes, at)
+                tl.add(t + float(santa["flash"]), house, "back to the story",
+                       storylib.full_payload(house, rooms))
     return tl
 
 
@@ -281,7 +300,9 @@ class Player:
 def build(show: str, houses, args) -> Timeline:
     if show == "story":
         now = storylib.parse_clock(args.now) if args.now else None
-        return story_show(houses, hour=args.hour, clock=args.clock, now_minutes=now)
+        date = storylib.parse_mmdd(args.date) if args.date else None
+        return story_show(houses, hour=args.hour, clock=args.clock, now_minutes=now, date=date,
+                          season=args.season)
     if show == "santa":
         return santa(houses, duration=args.duration, flash=args.flash)
     if show == "evening":
@@ -302,11 +323,13 @@ def main(argv=None) -> int:
     p.add_argument("--hour", type=float, default=60.0, help="story: real seconds per story hour (compressed)")
     p.add_argument("--clock", choices=["compressed", "wall"], default="compressed",
                    help="story: compressed time, or real times of day")
+    p.add_argument("--date", help="story: which night (MM-DD, e.g. 12-24); default nightly, or today with --clock wall")
     p.add_argument("--now", help="story --clock wall: pretend it is this time (HH:MM), for dry runs")
     p.add_argument("--realtime", action="store_true", help="with --dry-run, wait real time between steps")
     args = p.parse_args(argv)
 
-    _, houses = vlib.houses_from_args(args)
+    village, houses = vlib.houses_from_args(args)
+    args.season = village.season
     try:
         timeline = build(args.show, houses, args)
     except (storylib.StoryError, vlib.VillageError) as e:
