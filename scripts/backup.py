@@ -2,7 +2,7 @@
 """Back up each house's WLED cfg.json and presets.json into houses/<slug>/wled/, credentials stripped.
 
 WiFi passwords live in wsec.json on the device, which this script never downloads. cfg.json still holds
-the network name, static IP, gateway and mDNS name, plus logins for MQTT/Hue and the like, so those are
+the network name, static IP, gateway, mDNS name and location (for sunset), plus logins for MQTT/Hue and the like, so those are
 blanked before writing. Restoring a backup on a family copy means setting their WiFi in the WLED UI and
 running provision.py, which puts the mDNS name back.
 
@@ -35,6 +35,8 @@ STRIP_PATHS = {
     "nw.ins[].bssid": "",
     "eth.ip": [0, 0, 0, 0],
     "id.mdns": "",
+    "if.ntp.lt": 0,   # latitude / longitude: where the village is
+    "if.ntp.ln": 0,
     "if.mqtt.broker": "",
     "if.mqtt.user": "",
     "if.mqtt.cid": "",
@@ -79,8 +81,8 @@ def strip_cfg(cfg: dict) -> dict:
     for path, value in STRIP_PATHS.items():
         _strip_path(out, path.split("."), value)
     _strip_keys(out)
-    out[STRIPPED_MARKER] = ("WiFi SSID, IPs, mDNS name and logins removed by scripts/backup.py; "
-                            "set WiFi in WLED and run provision.py after restoring")
+    out[STRIPPED_MARKER] = ("WiFi SSID, IPs, mDNS name, location and logins removed by scripts/backup.py; "
+                            "set WiFi in WLED, then run provision.py and season.py after restoring")
     return out
 
 

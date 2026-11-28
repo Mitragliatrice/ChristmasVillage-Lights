@@ -5,8 +5,11 @@ For every house with a story.yaml this compiles:
   - one WLED preset per scene (the rooms' looks), plus Santa's flash and the "back to normal" after it
   - one playlist per night (nightly, and each date in story.yaml like 12-24 / 12-25) that steps through
     the scene presets with the right gaps
-  - WLED timers that start the right playlist at the night's first scene, on the right dates of the
-    season (village.yaml `season:`), using the board's WiFi clock (NTP, season.timezone)
+  - WLED timers that start the right night on the right dates of the season (village.yaml `season:`),
+    using the board's WiFi clock (NTP, season.timezone). A first scene `at: sunset` gets a WLED sunset
+    timer (season.latitude / longitude). Every hour until the night ends there is a catch-up timer that
+    sets every room to where the story is and plays on, so a board that rebooted rejoins the story.
+  - boot preset 1: the house's idle look (a dim nightlight), shown whenever no story is playing
 
 Then it uploads presets.json, sets the timers and time zone, reboots, and reads it all back.
 
@@ -24,6 +27,7 @@ from __future__ import annotations
 import argparse
 import datetime as dt
 import json
+import math
 import sys
 import time
 from dataclasses import dataclass, field
@@ -39,10 +43,15 @@ MAX_PLAYLIST_ENTRIES = 100
 MAX_DUR_TENTHS = 42949670  # v16.0.1 caps each playlist entry at this many tenths (stored as ms in 32 bits)
 FIRST_SCENE_PRESET = 10
 DAY = 24 * 60
+TH_SUNSET = 254          # timer "hour" that means sunset; `min` is then the offset (fcn_declare.h)
+CATCH_UP_CHOICES = [60, 90, 120, 180, 240, 0]  # minutes between catch-up timers, first that fits
 
 # WLED time zone indexes (wled00/ntp.cpp TZ_* in v16.0.1).
 WLED_TIMEZONES = {"UTC": 0, "UK": 1, "CET": 2, "EET": 3, "US-EST": 4, "US-CST": 5, "US-MST": 6,
                   "US-AZ": 7, "US-PST": 8}
+# Hours from UTC during the season (winter, so no daylight saving). Only used to predict sunset here.
+TZ_WINTER_UTC_OFFSET = {"UTC": 0, "UK": 0, "CET": 1, "EET": 2, "US-EST": -5, "US-CST": -6, "US-MST": -7,
+                        "US-AZ": -7, "US-PST": -8}
 
 
 class SeasonError(ValueError):
@@ -55,9 +64,10 @@ class Compiled:
     presets: dict[str, dict]
     timers: list[dict]
     calendar: list[tuple[dt.date, storylib.Night]]
-    playlists: dict[str, int] = field(default_factory=dict)  # night key -> playlist preset id
-    timer_labels: list[tuple] = field(default_factory=list)  # (start, end, label, night) per timer
+    playlists: dict[str, int] = field(default_factory=dict)  # night key -> the preset its start timer runs
+    rows: list[tuple] = field(default_factory=list)  # (start, end, label, night) for the printed calendar
     notes: list[str] = field(default_factory=list)
+    catch_up: int = 0  # minutes between catch-up timers (0 = none)
 
 
 def season_year(today: dt.date | None = None) -> int:
@@ -108,74 +118,85 @@ def _resolve_fx(payload: dict, fx_ids: dict[str, int]) -> dict:
     return payload
 
 
+def sunset_minutes(d: dt.date, lat: float, lon: float, utc_offset_hours: float) -> int:
+    """Local clock time of sunset, in minutes after midnight. Same method as WLED (ntp.cpp getSunriseUTC),
+    so this matches what the board works out to within a minute or two."""
+    rad, deg = math.radians, math.degrees
+    n = math.floor(275 * d.month / 9) - math.floor((d.month + 9) / 12) * (
+        1 + math.floor((d.year - 4 * math.floor(d.year / 4) + 2) / 3)) + d.day - 30
+    lng_hour = lon / 15
+    t = n + (18 - lng_hour) / 24
+    m = 0.9856 * t - 3.289
+    l = (m + 1.916 * math.sin(rad(m)) + 0.02 * math.sin(rad(2 * m)) + 282.634) % 360
+    ra = deg(math.atan(0.91764 * math.tan(rad(l)))) % 360
+    ra = (ra + math.floor(l / 90) * 90 - math.floor(ra / 90) * 90) / 15
+    sin_dec = 0.39782 * math.sin(rad(l))
+    cos_dec = math.cos(math.asin(sin_dec))
+    cos_h = (math.sin(rad(-0.83)) - sin_dec * math.sin(rad(lat))) / (cos_dec * math.cos(rad(lat)))
+    if not -1 <= cos_h <= 1:
+        raise SeasonError(f"the sun doesn't set at latitude {lat} on {d}")
+    ut = (deg(math.acos(cos_h)) / 15 + ra - 0.06571 * t - 6.622 - lng_hour) % 24
+    return round(((ut + utc_offset_hours) % 24) * 60)
+
+
+def location(season: dict) -> tuple[float, float] | None:
+    lat, lon = season.get("latitude"), season.get("longitude")
+    if lat is None or lon is None:
+        return None
+    return float(lat), float(lon)
+
+
+def _rotate(mask: int, shift: int) -> int:
+    """Weekday bits moved `shift` days later (a Friday night's 12:30 AM timer fires on Saturday)."""
+    shift %= 7
+    return ((mask << shift) | (mask >> (7 - shift))) & 0b1111111
+
+
+class _TooBig(Exception):
+    pass
+
+
 def compile_house(house: vlib.House, story: storylib.Story, season: dict,
                   fx_ids: dict[str, int] | None = None, year: int | None = None) -> Compiled:
+    """Catch-up timers are spaced as closely as the board has room for (season.catch_up_minutes: auto),
+    or exactly as asked (a number of minutes; 0 for none)."""
+    want = season.get("catch_up_minutes", "auto")
+    tries = CATCH_UP_CHOICES if want in ("auto", None) else [int(want)]
+    for every in tries:
+        try:
+            return _compile(house, story, season, fx_ids, year, every)
+        except _TooBig as e:
+            last = e
+    raise SeasonError(f"{house.slug}: {last}. Use fewer special dates, or a larger season.catch_up_minutes.")
+
+
+def _compile(house, story, season, fx_ids, year, every: int) -> Compiled:
     fx_ids = fx_ids or dict(storylib.FX_FALLBACK_IDS)
     year = year or season_year()
     nights = nights_with_santa(story, season, year)
     santa = season.get("santa") or {}
     presets: dict[str, dict] = {"0": {}}
 
+    # Preset 1 is what the board shows when it powers up and whenever no story is playing: the house's
+    # idle look. It also carries the segment layout, like the one provision.py saves.
     boot = wled.build_segments_state(house)
+    idle = storylib.full_payload(house, storylib.idle_rooms(house, story))
+    by_id = {seg["id"]: seg for seg in _resolve_fx(idle, fx_ids)["seg"]}
+    for seg in boot["seg"]:
+        seg.update(by_id.get(seg["id"], {}))
     boot["n"] = wled.BOOT_PRESET_NAME
     presets[str(wled.BOOT_PRESET_ID)] = boot
 
     next_id = FIRST_SCENE_PRESET
-    out = Compiled(house.slug, presets, [], [])
+    out = Compiled(house.slug, presets, [], [], catch_up=every)
 
     def add(payload: dict) -> int:
         nonlocal next_id
         if next_id > MAX_PRESET_ID:
-            raise SeasonError(f"{house.slug}: more than {MAX_PRESET_ID} presets needed")
+            raise _TooBig(f"more than {MAX_PRESET_ID} presets needed")
         presets[str(next_id)] = _resolve_fx(payload, fx_ids)
         next_id += 1
         return next_id - 1
-
-    regular = [n.key for n in story.regular_nights()]
-    for key in regular + sorted(k for k in nights if k not in regular):
-        night = nights[key]
-        base = night.start
-        events: list[tuple[int, int, int]] = []  # (t tenths after the first scene, preset id, transition)
-        for n, sc in enumerate(night.scenes):
-            payload = storylib.scene_payload(house, sc, first=(n == 0))
-            payload["n"] = f"{key} {sc.at} {sc.name}"[:48]
-            events.append(((sc.minutes - base) * 600, add(payload), payload["tt"]))
-
-        if key == santa.get("date"):
-            at = storylib.parse_clock(santa["at"])
-            offset = float(house.show.get("x", 0.5)) * float(santa["duration"])
-            t = round((at - base) * 600 + offset * 10)
-            if t < 0:
-                raise SeasonError(f"{house.slug}: Santa at {santa['at']} comes before the {key} night starts")
-            flash = storylib.santa_payload(house)
-            flash["n"] = f"{key} santa flash"
-            rooms = storylib.room_states(house, night.scenes, at)
-            restore = storylib.full_payload(house, rooms, fade=1.0)
-            restore["n"] = f"{key} after santa"
-            events.append((t, add(flash), 0))
-            events.append((t + round(float(santa["flash"]) * 10), add(restore), 10))
-            out.notes.append(f"Santa passes at {storylib.format_clock(at)} + {offset:.1f}s on {key}")
-
-        events.sort(key=lambda e: e[0])
-        ps, durs, trans = [], [], []
-        for (t, pid, tr), nxt in zip(events, events[1:]):
-            gap = max(1, nxt[0] - t)
-            first = True
-            while gap > 0:
-                chunk = min(gap, MAX_DUR_TENTHS)
-                ps.append(pid)
-                durs.append(chunk)
-                trans.append(tr if first else 0)
-                gap -= chunk
-                first = False
-        last_pid = events[-1][1]
-        if not ps:
-            ps, durs, trans = [last_pid], [10], [events[-1][2]]
-        if len(ps) > MAX_PLAYLIST_ENTRIES:
-            raise SeasonError(f"{house.slug}: {key} playlist has {len(ps)} entries (max {MAX_PLAYLIST_ENTRIES})")
-        pl_id = add({"n": f"night {key}: {night.name}"[:48], "on": True,
-                     "playlist": {"ps": ps, "dur": durs, "transition": trans, "repeat": 1, "end": last_pid}})
-        out.playlists[key] = pl_id
 
     # Which night runs on each date of the season (real weekdays for this season's year).
     dates = season_dates(season["start"], season["end"], year)
@@ -186,46 +207,202 @@ def compile_house(house: vlib.House, story: storylib.Story, season: dict,
             raise SeasonError(f"{house.slug}: the {night.name} story on {mmdd(d)} runs until "
                               f"{storylib.format_clock(night.end)}, past the next night's start "
                               f"({storylib.format_clock(nxt.start)})")
+    nights_dates: dict[str, list[dt.date]] = {}
+    for d, night in out.calendar:
+        nights_dates.setdefault(night.key, []).append(d)
 
-    # Timers: one per special date, and for each run of regular dates one timer, or two weekday-masked
-    # timers (weeknights / weekend) when the story has a weekend version. WLED date ranges wrap past New Year.
-    special = {k for k in nights if k not in regular}
-    runs: list[list] = []
-    for d in dates:
-        key = mmdd(d) if mmdd(d) in special else "regular"
-        if runs and runs[-1][2] == key == "regular":
-            runs[-1][1] = d
-        else:
-            runs.append([d, d, key])
-    wk_mask = storylib.weekday_mask(season.get("weekend_nights", []))
-    all_days = 0b1111111
+    # Sunset: needs the board's location, and has to come before the night's next scene all season.
+    loc = location(season)
+    tz = season["timezone"]
+    if tz not in WLED_TIMEZONES:
+        raise SeasonError(f"unknown timezone {tz!r} (known: {', '.join(WLED_TIMEZONES)})")
 
-    def timer(start, end, key, dow, label):
+    def sunset_on(d: dt.date) -> int:
+        return sunset_minutes(d, loc[0], loc[1], TZ_WINTER_UTC_OFFSET[tz])
+
+    uses_sunset = [n for n in nights.values() if n.scenes[0].sunset is not None and n.key in nights_dates]
+    if uses_sunset:
+        if loc is None:
+            raise SeasonError(f"{house.slug}: the story starts at sunset, so the board needs to know where "
+                              "it is. Set season.latitude and season.longitude (one decimal is plenty) in "
+                              "village.yaml or village.local.yaml.")
+        for night in uses_sunset:
+            if len(night.scenes) < 2:
+                continue
+            worst = max(nights_dates[night.key], key=sunset_on)
+            late = sunset_on(worst) + night.scenes[0].sunset
+            if late >= night.scenes[1].minutes:
+                raise SeasonError(
+                    f"{house.slug}: {night.name}: on {mmdd(worst)} the sunset scene comes at "
+                    f"{storylib.format_clock(late)}, not before the next scene at "
+                    f"{storylib.format_clock(night.scenes[1].minutes)}. Move that scene later.")
+        sets = [sunset_on(d) for d in dates]
+        out.notes.append(f"sunset at {loc[0]:.1f}, {loc[1]:.1f}: {storylib.format_clock(min(sets))} to "
+                         f"{storylib.format_clock(max(sets))} over the season")
+
+    # One preset per scene, plus Santa's flash. `events` = (story minutes, preset id, transition).
+    regular = [n.key for n in story.regular_nights()]
+    order = regular + sorted(k for k in nights if k not in regular)
+    events: dict[str, list[tuple[float, int, int]]] = {}
+    for key in order:
         night = nights[key]
-        out.timers.append({"en": 1, "hour": night.start // 60, "min": night.start % 60,
-                           "macro": out.playlists[key], "dow": dow,
+        ev = []
+        for n, sc in enumerate(night.scenes):
+            payload = storylib.scene_payload(house, sc, first=(n == 0))
+            payload["n"] = f"{key} {sc.at} {sc.name}"[:48]
+            ev.append((float(sc.minutes), add(payload), payload["tt"]))
+        if key == santa.get("date"):
+            at = storylib.parse_clock(santa["at"])
+            offset = float(house.show.get("x", 0.5)) * float(santa["duration"])
+            if at < night.start:
+                raise SeasonError(f"{house.slug}: Santa at {santa['at']} comes before the {key} night starts")
+            flash = storylib.santa_payload(house)
+            flash["n"] = f"{key} santa flash"
+            restore = storylib.full_payload(house, storylib.room_states(house, night.scenes, at), fade=1.0)
+            restore["n"] = f"{key} after santa"
+            t = at + offset / 60
+            ev.append((t, add(flash), 0))
+            ev.append((t + float(santa["flash"]) / 60, add(restore), 10))
+            out.notes.append(f"Santa passes at {storylib.format_clock(at)} + {offset:.1f}s on {key}")
+        ev.sort(key=lambda e: e[0])
+        events[key] = ev
+
+    snapshots: dict[str, int] = {}
+    resumes: dict[tuple[str, int], int] = {}
+
+    def resume(key: str, m: int) -> int:
+        """Preset that puts the house where night `key` is at story minute `m` and plays on from there:
+        a snapshot of every room, then the rest of the night's scenes as a playlist."""
+        night = nights[key]
+        if m < night.start:
+            return wled.BOOT_PRESET_ID
+        if (key, m) in resumes:
+            return resumes[key, m]
+        here = [sc for sc in night.scenes if sc.minutes == m]
+        snap = storylib.full_payload(house, storylib.room_states(house, night.scenes, m),
+                                     fade=here[0].fade if here else 2.0)
+        body = json.dumps(_resolve_fx(snap, fx_ids), sort_keys=True)
+        if body not in snapshots:
+            snap["n"] = f"{key} as of {storylib.format_clock(m)}"[:48]
+            snapshots[body] = add(snap)
+        chain = [(float(m), snapshots[body], snap["tt"])] + [e for e in events[key] if e[0] > m]
+        if len(chain) == 1:
+            pid = chain[0][1]
+        else:
+            ps, durs, trans = [], [], []
+            for (t, p, tr), nxt in zip(chain, chain[1:]):
+                gap = max(1, round((nxt[0] - t) * 600))
+                first = True
+                while gap > 0:
+                    chunk = min(gap, MAX_DUR_TENTHS)
+                    ps.append(p)
+                    durs.append(chunk)
+                    trans.append(tr if first else 0)
+                    gap -= chunk
+                    first = False
+            if len(ps) > MAX_PLAYLIST_ENTRIES:
+                raise SeasonError(f"{house.slug}: {key} playlist has {len(ps)} entries "
+                                  f"(max {MAX_PLAYLIST_ENTRIES})")
+            pid = add({"n": f"{key} from {storylib.format_clock(m)}: {night.name}"[:48], "on": True,
+                       "playlist": {"ps": ps, "dur": durs, "transition": trans, "repeat": 1,
+                                    "end": chain[-1][1]}})
+        resumes[key, m] = pid
+        return pid
+
+    # Triggers: when a timer (re)starts each night. ("sunset", offset) or ("clock", story minute).
+    # A night gets one at its start, and then one every `every` minutes on the clock until it ends, so a
+    # board that rebooted (or was fiddled with in the app) rejoins the story at the next one.
+    def triggers(key: str) -> list[tuple[str, int]]:
+        night = nights[key]
+        out_t: list[tuple[str, int]] = []
+        begin = night.start
+        if night.scenes[0].sunset is not None:
+            out_t.append(("sunset", night.scenes[0].sunset))
+            begin = night.scenes[1].minutes if len(night.scenes) > 1 else None
+        if begin is not None:
+            out_t.append(("clock", begin))
+            if every:
+                g = (begin // every + 1) * every
+                while g < night.end:
+                    out_t.append(("clock", g))
+                    g += every
+        return out_t
+
+    def timer(trig, preset: int, start: dt.date, end: dt.date, dow: int):
+        kind, v = trig
+        shift = v // DAY if kind == "clock" else 0
+        start, end = start + dt.timedelta(days=shift), end + dt.timedelta(days=shift)
+        hour, minute = (TH_SUNSET, v) if kind == "sunset" else ((v % DAY) // 60, v % 60)
+        out.timers.append({"en": 1, "hour": hour, "min": minute, "macro": preset, "dow": _rotate(dow, shift),
                            "start": {"mon": start.month, "day": start.day},
                            "end": {"mon": end.month, "day": end.day}})
-        out.timer_labels.append((start, end, label, night))
 
-    for start, end, key in runs:
-        if key != "regular":
-            timer(start, end, key, all_days, nights[key].name)
-        elif story.weekend and wk_mask:
-            timer(start, end, "nightly", all_days & ~wk_mask, f"weeknights ({_days(all_days & ~wk_mask)})")
-            timer(start, end, "weekend", wk_mask, f"weekend ({_days(wk_mask)})")
-        else:
-            timer(start, end, "nightly", all_days, "every night")
+    def own_preset(key: str, trig) -> int:
+        kind, v = trig
+        if kind == "sunset":
+            return events[key][0][1] if nights[key].scenes[0].sunset is not None else None
+        return resume(key, v)
+
+    # Regular nights first: their timers cover the whole season (weeknights / weekend by weekday mask).
+    # Special dates come after and, for their date, answer every one of those timers too. When two timers
+    # fire in the same minute WLED applies the later one in the list (ntp.cpp checkTimers), so the special
+    # night wins on its date without cutting the season into separate date ranges.
+    wk_mask = storylib.weekday_mask(season.get("weekend_nights", []))
+    all_days = 0b1111111
+    split = bool(story.weekend and wk_mask)
+    base_trigs: list[tuple[str, int]] = []
+    for key in regular:
+        dow = (wk_mask if key == "weekend" else all_days & ~wk_mask) if split else all_days
+        for trig in triggers(key):
+            timer(trig, own_preset(key, trig), dates[0], dates[-1], dow)
+            if trig not in base_trigs:
+                base_trigs.append(trig)
+        out.playlists[key] = own_preset(key, [t for t in triggers(key) if t[0] == "clock"][0]) \
+            if any(t[0] == "clock" for t in triggers(key)) else events[key][0][1]
+    for key in [k for k in order if k not in regular]:
+        if key not in nights_dates:
+            continue  # a special date outside the season
+        d = nights_dates[key][0]
+        own = triggers(key)
+        for trig in own + [t for t in base_trigs if t not in own]:
+            preset = own_preset(key, trig)
+            if preset is None:  # a regular night's sunset timer, on a date whose own story has no sunset scene
+                preset = resume(key, sunset_on(d) + trig[1]) if loc else wled.BOOT_PRESET_ID
+            timer(trig, preset, d, d, all_days)
+        clock = [t for t in own if t[0] == "clock"]
+        out.playlists[key] = own_preset(key, clock[0]) if clock else events[key][0][1]
+
     if len(out.timers) > MAX_TIMERS:
-        raise SeasonError(f"{house.slug}: needs {len(out.timers)} timers, WLED has {MAX_TIMERS}.")
+        raise _TooBig(f"needs {len(out.timers)} timers, WLED has {MAX_TIMERS}")
+
+    # Rows for the printed calendar: each special date, and each run of regular dates in between.
+    runs: list[list] = []
+    for d, night in out.calendar:
+        if night.key in regular and runs and runs[-1][2] is None:
+            runs[-1][1] = d
+        else:
+            runs.append([d, d, None if night.key in regular else night])
+    for start, end, night in runs:
+        if night is not None:
+            out.rows.append((start, end, night.name, night))
+        elif split:
+            out.rows.append((start, end, f"weeknights ({_days(all_days & ~wk_mask)})", nights["nightly"]))
+            out.rows.append((start, end, f"weekend ({_days(wk_mask)})", nights["weekend"]))
+        else:
+            out.rows.append((start, end, "every night", nights["nightly"]))
     return out
 
 
-def timer_cfg(compiled: Compiled, timezone: str) -> dict:
+def timer_cfg(compiled: Compiled, season: dict) -> dict:
+    timezone = season["timezone"]
     if timezone not in WLED_TIMEZONES:
         raise SeasonError(f"unknown timezone {timezone!r} (known: {', '.join(WLED_TIMEZONES)})")
+    ntp = {"en": True, "tz": WLED_TIMEZONES[timezone]}
+    loc = location(season)
+    if loc:
+        ntp["lt"], ntp["ln"] = loc  # WLED works out sunset from these
     # WLED clears its timer list and rebuilds it from `ins`, so this replaces every timer on the board.
-    return {"timers": {"ins": list(compiled.timers)}, "if": {"ntp": {"en": True, "tz": WLED_TIMEZONES[timezone]}}}
+    return {"timers": {"ins": list(compiled.timers)}, "if": {"ntp": ntp}}
 
 
 def _days(mask: int) -> str:
@@ -234,10 +411,13 @@ def _days(mask: int) -> str:
 
 
 def print_calendar(compiled: Compiled, log=print) -> None:
-    log(f"{compiled.slug}: {len(compiled.presets) - 1} presets, {len(compiled.timers)} of {MAX_TIMERS} timers")
-    for start, end, label, night in compiled.timer_labels:
+    catch = f"catch-up every {compiled.catch_up} min" if compiled.catch_up else "no catch-up"
+    log(f"{compiled.slug}: {len(compiled.presets) - 1} of {MAX_PRESET_ID} presets, "
+        f"{len(compiled.timers)} of {MAX_TIMERS} timers, {catch}")
+    for start, end, label, night in compiled.rows:
         span = start.strftime("%b %d") + ("" if start == end else " - " + end.strftime("%b %d"))
-        log(f"  {span:<17} {label:<38} {storylib.format_clock(night.start)} to "
+        begin = "sunset" if night.scenes[0].sunset is not None else storylib.format_clock(night.start)
+        log(f"  {span:<17} {label:<38} {begin} to "
             f"{storylib.format_clock(night.end)}, {len(night.scenes)} scenes")
     for note in compiled.notes:
         log(f"  {note}")
@@ -306,7 +486,7 @@ def push(house, client: wled.WLEDClient, compiled_for, season: dict, pinned: str
     print_calendar(compiled, log)
     body = json.dumps(compiled.presets, separators=(",", ":")).encode()
     client.upload_file("/presets.json", body)
-    cfg = timer_cfg(compiled, season["timezone"])
+    cfg = timer_cfg(compiled, season)
     client.set_cfg(cfg)
     log("  rebooting so the board loads the new presets")
     client.reboot()
@@ -342,7 +522,7 @@ def main(argv=None) -> int:
                 out = Path(args.out)
                 out.mkdir(parents=True, exist_ok=True)
                 (out / "presets.json").write_text(json.dumps(compiled.presets, indent=1) + "\n")
-                (out / "timers.json").write_text(json.dumps(timer_cfg(compiled, season["timezone"]), indent=1) + "\n")
+                (out / "timers.json").write_text(json.dumps(timer_cfg(compiled, season), indent=1) + "\n")
             if args.dry_run:
                 print_calendar(compiled)
                 continue

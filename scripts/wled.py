@@ -251,6 +251,8 @@ def diff_subset(expected, actual, path: str = "") -> list[str]:
             out += diff_subset(v, actual[i], f"{path}[{i}]")
     elif actual is _MISSING:
         out.append(f"{path}: missing (expected {expected!r})")
+    elif isinstance(expected, float) and isinstance(actual, (int, float)) and abs(actual - expected) < 1e-3:
+        pass  # the board stores 32-bit floats: 39.7 reads back as 39.70000076
     elif actual != expected:
         out.append(f"{path}: expected {expected!r}, got {actual!r}")
     return out

@@ -7,7 +7,7 @@ house: victorian
 
 # Weeknights (Sun-Thu) of the season, except the dates below.
 nightly:
-  - at: "16:30"
+  - at: sunset
     name: dusk, the turret lamp is lit
     fade: 8
     rooms:
@@ -83,7 +83,7 @@ nightly:
 
 # Friday and Saturday nights (village.yaml season.weekend_nights): neighbors visit, everyone stays up later.
 weekend:
-  - at: "16:30"
+  - at: sunset
     name: dusk, the turret lamp is lit
     fade: 8
     rooms:
@@ -147,7 +147,7 @@ dates:
   "12-24":
     name: Christmas Eve
     scenes:
-      - at: "16:30"
+      - at: sunset
         name: dusk, the turret lamp is lit early
         fade: 8
         rooms:
@@ -291,7 +291,7 @@ dates:
   "12-31":
     name: New Year's Eve
     scenes:
-      - at: "16:30"
+      - at: sunset
         name: dusk, the turret lamp is lit
         fade: 8
         rooms:

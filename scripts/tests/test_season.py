@@ -38,14 +38,119 @@ def test_season_dates_wrap_new_year():
     assert [season.mmdd(d) for d in dates] == ["12-30", "12-31", "01-01", "01-02"]
 
 
-def test_timer_ranges_wrap_new_year_when_nothing_splits_them(tmp_path):
+def _fired(c, s, when: dt.datetime):
+    """What WLED's checkTimers would apply in this minute: the last matching timer wins (ntp.cpp)."""
+    lat, lon = season.location(s)
+    sunset = season.sunset_minutes(when.date(), lat, lon, -7)
+    now = when.hour * 60 + when.minute
+    hit = None
+    for t in c.timers:
+        at = sunset + t["min"] if t["hour"] == season.TH_SUNSET else t["hour"] * 60 + t["min"]
+        if at != now or not (t["dow"] >> when.weekday()) & 1:
+            continue
+        a, b, d = (t["start"]["mon"], t["start"]["day"]), (t["end"]["mon"], t["end"]["day"]), (when.month, when.day)
+        if (a <= d <= b) if a <= b else (d >= a or d <= b):   # WLED date ranges wrap past New Year
+            hit = t["macro"]
+    return hit
+
+
+def test_every_timer_all_season_starts_the_right_nights_story():
+    """Walk the whole season minute by minute the way the board does and check who is playing."""
+    house, s = _vic(), _season()
+    c = season.compile_house(house, storylib.load_story(house), s, year=2026)
+    night_of = dict(c.calendar)
+    fired = 0
+    for d, tonight in c.calendar[1:]:
+        begins = tonight.start if tonight.scenes[0].sunset is None else 15 * 60
+        for m in range(24 * 60):
+            night = tonight if m >= begins else night_of[d - dt.timedelta(days=1)]
+            pid = _fired(c, s, dt.datetime.combine(d, dt.time()) + dt.timedelta(minutes=m))
+            if pid is None or pid == wled.BOOT_PRESET_ID:
+                continue
+            fired += 1
+            name = c.presets[str(pid)]["n"]
+            assert name.startswith(night.key + " "), f"{d} {m // 60}:{m % 60:02d}: {name!r} on a {night.key} night"
+    assert fired > 300
+    assert night_of[dt.date(2026, 12, 25)].key == "12-25"
+
+
+def test_a_rebooted_board_rejoins_the_story_at_the_next_catch_up():
+    house, s = _vic(), _season()
+    c = season.compile_house(house, storylib.load_story(house), s, year=2026)
+    assert c.catch_up == 60
+    # Wednesday Dec 9, 9 PM: grandmother is reading (8:30), the children's nightlight is on (8:00)
+    pl = c.presets[str(_fired(c, s, dt.datetime(2026, 12, 9, 21, 0)))]
+    snapshot = c.presets[str(pl["playlist"]["ps"][0])]
+    by_room = {house.segments[seg["id"]].name: seg for seg in snapshot["seg"]}
+    assert by_room["bed_left"]["on"] and by_room["bed_center"]["bri"] == 18 and not by_room["dining"]["on"]
+    assert snapshot["on"] is True and snapshot["bri"] == house.default_bri
+    assert pl["playlist"]["dur"][0] == 15 * 600          # next scene is 9:15 PM
+    assert sum(pl["playlist"]["dur"]) == 4 * 60 * 600    # and it plays on to the 1 AM end
+    # after midnight the timer belongs to the next calendar day, and to the next weekday
+    after = [t for t in c.timers if t["hour"] == 0 and t["dow"] != 127][0]
+    assert after["start"] == {"mon": 11, "day": 26} and after["dow"] == 0b0011111   # Tue-Fri + Mon mornings
+
+
+def test_catch_up_spacing_widens_until_the_timers_fit(monkeypatch):
     house = _vic()
     st = storylib.load_story(house)
-    st.dates = {}
-    st.weekend = None
-    c = season.compile_house(house, st, _season(santa={}), year=2026)
-    assert [((t["start"]["mon"], t["start"]["day"]), (t["end"]["mon"], t["end"]["day"])) for t in c.timers] \
-        == [((11, 25), (1, 6))]
+    assert season.compile_house(house, st, _season(catch_up_minutes=0)).catch_up == 0
+    assert season.compile_house(house, st, _season(catch_up_minutes=120)).catch_up == 120
+    monkeypatch.setattr(season, "MAX_TIMERS", 40)
+    c = season.compile_house(house, st, _season())
+    assert c.catch_up > 60 and len(c.timers) <= 40
+    with pytest.raises(season.SeasonError, match="timers"):
+        season.compile_house(house, st, _season(catch_up_minutes=60))
+
+
+def test_sunset_start_uses_a_wled_sunset_timer_and_needs_a_location():
+    house = _vic()
+    st = storylib.load_story(house)
+    c = season.compile_house(house, st, _season())
+    first = c.timers[0]
+    assert (first["hour"], first["min"]) == (season.TH_SUNSET, 0)
+    dusk = c.presets[str(first["macro"])]
+    assert "playlist" not in dusk and dusk["on"] is True and dusk["bri"] == house.default_bri
+    assert season.timer_cfg(c, _season())["if"]["ntp"] == {"en": True, "tz": 6, "lt": 39.7, "ln": -105.0}
+    with pytest.raises(season.SeasonError, match="latitude"):
+        season.compile_house(house, st, _season(latitude=None))
+    # far enough west in the time zone and sunset lands after the 5 PM scene
+    with pytest.raises(season.SeasonError, match="Move that scene later"):
+        season.compile_house(house, st, _season(latitude=31.8, longitude=-112.0))
+
+
+def test_sunset_times_match_almanac_values():
+    # Denver: about 4:35 PM in early December, 4:41 PM on Christmas, 4:51 PM on Jan 6
+    assert abs(season.sunset_minutes(dt.date(2026, 12, 8), 39.7, -105.0, -7) - (16 * 60 + 35)) <= 3
+    assert abs(season.sunset_minutes(dt.date(2026, 12, 25), 39.7, -105.0, -7) - (16 * 60 + 41)) <= 3
+    assert abs(season.sunset_minutes(dt.date(2027, 1, 6), 39.7, -105.0, -7) - (16 * 60 + 51)) <= 3
+
+
+def test_sunset_scene_rules(tmp_path):
+    assert storylib.parse_at("sunset") == (storylib.SUNSET_NOMINAL, 0)
+    assert storylib.parse_at("sunset-15") == (storylib.SUNSET_NOMINAL - 15, -15)
+    assert storylib.parse_at("17:45") == (17 * 60 + 45, None)
+    with pytest.raises(storylib.StoryError):
+        storylib.parse_at("sunset+500")
+    p = tmp_path / "story.yaml"
+    p.write_text('house: victorian\nnightly:\n  - {at: "17:00", rooms: {all: warm}}\n'
+                 '  - {at: sunset, rooms: {all: off}}\n')
+    with pytest.raises(storylib.StoryError, match="first scene"):
+        storylib.load_story(_vic(), p)
+
+
+def test_boot_preset_is_the_idle_look_not_every_room_on(tmp_path):
+    house = _vic()
+    boot = _compiled().presets[str(wled.BOOT_PRESET_ID)]
+    lit = [seg["n"] for seg in boot["seg"] if seg["on"]]
+    assert lit == ["family"] and boot["seg"][0]["bri"] == 18      # the weeknight ends dark: one nightlight
+    assert [(seg["start"], seg["stop"]) for seg in boot["seg"]] == [(x.start, x.stop) for x in house.segments]
+    assert boot["on"] is True
+    p = tmp_path / "story.yaml"
+    p.write_text('house: victorian\nidle: {turret: moonlight}\nnightly:\n  - {at: "17:00", rooms: {all: warm}}\n'
+                 '  - {at: "23:00", rooms: {all: off}}\n')
+    boot = season.compile_house(house, storylib.load_story(house, p), _season()).presets["1"]
+    assert [seg["n"] for seg in boot["seg"] if seg["on"]] == ["turret"]
 
 
 def test_calendar_uses_date_nights_and_nightly_elsewhere():
@@ -54,23 +159,6 @@ def test_calendar_uses_date_nights_and_nightly_elsewhere():
     assert by_date["11-25"] == by_date["12-23"] == by_date["01-06"] == "nightly"
     assert by_date["12-24"] == "12-24" and by_date["12-25"] == "12-25"
     assert len(c.calendar) == 43
-
-
-def test_timers_cover_season_with_right_playlists():
-    c = _compiled()
-    ranges = [((t["start"]["mon"], t["start"]["day"]), (t["end"]["mon"], t["end"]["day"]), t["macro"], t["dow"])
-              for t in c.timers]
-    wk, we = c.playlists["nightly"], c.playlists["weekend"]
-    assert ranges == [
-        ((11, 25), (12, 23), wk, 0b1001111), ((11, 25), (12, 23), we, 0b0110000),
-        ((12, 24), (12, 24), c.playlists["12-24"], 127),
-        ((12, 25), (12, 25), c.playlists["12-25"], 127),
-        ((12, 26), (12, 30), wk, 0b1001111), ((12, 26), (12, 30), we, 0b0110000),
-        ((12, 31), (12, 31), c.playlists["12-31"], 127),
-        ((1, 1), (1, 6), wk, 0b1001111), ((1, 1), (1, 6), we, 0b0110000),
-    ]
-    assert (c.timers[0]["hour"], c.timers[0]["min"]) == (16, 30)
-    assert (c.timers[3]["hour"], c.timers[3]["min"]) == (6, 0)
     assert all(t["en"] == 1 for t in c.timers)
 
 
@@ -84,20 +172,22 @@ def test_weekend_story_on_fridays_and_saturdays():
     assert by_date[dt.date(2026, 12, 24)] == "12-24"     # Thursday, but Christmas Eve wins
 
 
-def test_no_weekend_story_means_one_timer_per_run(tmp_path):
+def test_no_weekend_story_means_no_weekday_masks(tmp_path):
     house = _vic()
     p = tmp_path / "story.yaml"
     p.write_text('house: victorian\nnightly:\n  - {at: "17:00", rooms: {all: warm}}\n'
                  '  - {at: "23:00", rooms: {all: off}}\n')
     c = season.compile_house(house, storylib.load_story(house, p), _season(), year=2026)
-    assert [t["dow"] for t in c.timers] == [127] * 3   # Nov 25-Dec 23, Dec 24 (Santa), Dec 25-Jan 6
+    assert {t["dow"] for t in c.timers} == {127}
+    whole = [t for t in c.timers if (t["start"], t["end"]) == ({"mon": 11, "day": 25}, {"mon": 1, "day": 6})]
+    assert len(whole) == 6   # 5 PM start + catch-ups at 6, 7, 8, 9, 10 PM, one range wrapping New Year
 
 
 def test_playlist_timing_matches_story():
     c = _compiled()
     st = storylib.load_story(_vic())
     pl = c.presets[str(c.playlists["nightly"])]["playlist"]
-    assert sum(pl["dur"]) == (st.nightly.end - st.nightly.start) * 600   # tenths of a second
+    assert sum(pl["dur"]) == (st.nightly.end - 17 * 60) * 600   # from the 5 PM scene, in tenths of a second
     assert max(pl["dur"]) <= season.MAX_DUR_TENTHS                        # 2 h gap was split
     assert pl["repeat"] == 1
     end = c.presets[str(pl["end"])]
@@ -111,10 +201,10 @@ def test_santa_flash_only_on_christmas_eve_and_offset_by_position():
     assert any("santa flash" in n for n in names)
     nightly = c.presets[str(c.playlists["nightly"])]["playlist"]
     assert not any("santa" in c.presets[str(p)].get("n", "") for p in nightly["ps"])
-    # flash starts at midnight + x*duration seconds after the 4:30 PM start
+    # flash starts at midnight + x*duration seconds; the playlist starts at the 5 PM scene
     i = names.index("12-24 santa flash")
     start = sum(eve["dur"][:i])
-    assert start == (24 * 60 - 16 * 60 - 30) * 600 + round(0.30 * 20 * 10)
+    assert start == (24 * 60 - 17 * 60) * 600 + round(0.30 * 20 * 10)
     assert eve["dur"][i] == 15  # 1.5 s flash
 
 
@@ -168,11 +258,11 @@ def test_too_many_timers_rejected(tmp_path, monkeypatch):
 
 def test_timer_cfg_replaces_timers_and_sets_timezone():
     c = _compiled()
-    cfg = season.timer_cfg(c, "US-MST")
+    cfg = season.timer_cfg(c, _season(latitude=None))
     assert cfg["timers"]["ins"] == c.timers
     assert cfg["if"]["ntp"] == {"en": True, "tz": 6}
     with pytest.raises(season.SeasonError):
-        season.timer_cfg(_compiled(), "Mars")
+        season.timer_cfg(c, _season(timezone="Mars"))
 
 
 def _provisioned(house):

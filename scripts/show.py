@@ -1,27 +1,24 @@
 #!/usr/bin/env python3
-"""Village light shows over the WLED JSON API.
+"""Preview a story, or test Santa's sweep, over the WLED JSON API.
 
-Shows:
-  evening   every house on, warm white, staggered by show.wake_rank
-  bedtime   houses go to bed in show.bedtime_rank order, room by room (show.bedtime_segments,
-            default: rooms in reverse room order). Houses with show.bedtime: stay_lit are left on.
-  morning   houses wake in show.wake_rank order (bakery first), room by room in room order
-  santa     a bright sweep across the village, left to right by show.x, each house flashing and then
-            returning to exactly what it was showing before
+The season itself runs on the boards (scripts/season.py). This script is for trying things from a
+computer:
+
   story     each house's own storyline from houses/<slug>/story.yaml, all on one shared story clock.
             Compressed by default (--hour = real seconds per story hour), or --clock wall to run at the
-            real times of day (scenes already past are applied at once so the house catches up)
+            real times of day (scenes already past are applied at once so the house catches up).
+            Played live, it takes over from the board's own story until the board's next catch-up timer.
+  santa     a bright sweep across the village, left to right by show.x, each house flashing and then
+            returning to exactly what it was showing before. Does not disturb the boards' stories.
 
 Each show is built as a timeline of (time, house, request) first, then played. --dry-run prints the
 timeline and sends nothing, so it works without any hardware.
 
 Usage:
-  python scripts/show.py bedtime --dry-run
-  python scripts/show.py bedtime --step 30          # 30 s between rooms
+  python scripts/show.py story victorian --dry-run              # the Victorian's weeknight, compressed
+  python scripts/show.py story victorian --dry-run --date 12-24 # Christmas Eve
+  python scripts/show.py story --clock wall                     # every house with a story, at real times
   python scripts/show.py santa --duration 6
-  python scripts/show.py evening victorian bakery   # only some houses
-  python scripts/show.py story victorian --dry-run  # the Victorian's evening, compressed
-  python scripts/show.py story --clock wall         # every house with a story, at real times
 """
 
 from __future__ import annotations
@@ -60,10 +57,6 @@ def _seg_ids(house) -> list[int]:
     return list(range(max(1, len(house.segments))))
 
 
-def _seg_name(house, i: int) -> str:
-    return house.segments[i].name if house.segments else house.slug
-
-
 class Timeline:
     def __init__(self):
         self.events: list[Event] = []
@@ -77,57 +70,6 @@ class Timeline:
     @property
     def duration(self) -> float:
         return max((e.t for e in self.events), default=0.0)
-
-
-def _rank(house, key: str, default: int = 99) -> float:
-    return house.show.get(key, default)
-
-
-def evening(houses, step: float = 2.0, transition: float = 3.0) -> Timeline:
-    tl = Timeline()
-    for n, house in enumerate(sorted(houses, key=lambda h: (_rank(h, "wake_rank"), h.slug))):
-        segs = [{"id": i, "on": True, "bri": 255, "col": [wled.segment_color(house)]} for i in _seg_ids(house)]
-        tl.add(n * step, house, "lights on",
-               {"on": True, "bri": house.default_bri, "tt": tt(transition), "seg": segs})
-    return tl
-
-
-def bedtime(houses, step: float = 20.0, transition: float = 4.0, house_gap: float | None = None) -> Timeline:
-    """Room by room. `house_gap` is the pause between one house finishing and the next starting."""
-    house_gap = step if house_gap is None else house_gap
-    tl = Timeline()
-    t = 0.0
-    sleepers = [h for h in houses if h.show.get("bedtime") != "stay_lit"]
-    for house in sorted(sleepers, key=lambda h: (_rank(h, "bedtime_rank"), h.slug)):
-        order = house.show.get("bedtime_segments")
-        ids = [house.segment_index(n) for n in order] if order else list(reversed(_seg_ids(house)))
-        for n, i in enumerate(ids):
-            if n:
-                t += step
-            tl.add(t, house, f"{_seg_name(house, i)} off",
-                   {"tt": tt(transition), "seg": [{"id": i, "on": False}]})
-        tl.add(t + transition, house, "house off (all rooms dark)", {"on": False})
-        t += transition + house_gap
-    return tl
-
-
-def morning(houses, step: float = 10.0, transition: float = 4.0, house_gap: float | None = None) -> Timeline:
-    house_gap = step if house_gap is None else house_gap
-    tl = Timeline()
-    t = 0.0
-    for house in sorted(houses, key=lambda h: (_rank(h, "wake_rank"), h.slug)):
-        ids = _seg_ids(house)
-        # Master on with every room off, then rooms come on one at a time.
-        tl.add(t, house, "wake up", {"on": True, "bri": house.default_bri,
-                                     "seg": [{"id": i, "on": False} for i in ids]})
-        for n, i in enumerate(ids):
-            if n:
-                t += step
-            tl.add(t, house, f"{_seg_name(house, i)} on",
-                   {"tt": tt(transition), "seg": [{"id": i, "on": True, "bri": 255,
-                                                   "col": [wled.segment_color(house)]}]})
-        t += house_gap
-    return tl
 
 
 def santa(houses, duration: float = 6.0, flash: float = 0.8) -> Timeline:
@@ -192,7 +134,8 @@ def story_show(houses, hour: float = 60.0, clock: str = "compressed", now_minute
     for house, night in nights:
         for n, sc in enumerate(night.scenes):
             t = max(0.0, (sc.minutes - origin) * scale)
-            tl.add(t, house, f"[{storylib.format_clock(sc.minutes)}] {storylib.describe(sc)}",
+            when = "sunset" if sc.sunset is not None else storylib.format_clock(sc.minutes)
+            tl.add(t, house, f"[{when}] {storylib.describe(sc)}",
                    storylib.scene_payload(house, sc, first=(n == 0)))
         if date and date == santa.get("date"):
             at = storylib.parse_clock(santa["at"])
@@ -206,7 +149,7 @@ def story_show(houses, hour: float = 60.0, clock: str = "compressed", now_minute
     return tl
 
 
-SHOWS = {"evening": evening, "bedtime": bedtime, "morning": morning, "santa": santa, "story": story_show}
+SHOWS = {"santa": santa, "story": story_show}
 
 # Fields copied when restoring a captured segment. The flash only changes on/bri/col, so only those go
 # back. In particular no "fx": WLED unloads a running playlist when a JSON call sets an effect
@@ -312,21 +255,13 @@ def build(show: str, houses, args) -> Timeline:
             storylib.parse_mmdd(args.date) if args.date else None)
         return story_show(houses, hour=args.hour, clock=args.clock, now_minutes=now, date=date,
                           season=args.season)
-    if show == "santa":
-        return santa(houses, duration=args.duration, flash=args.flash)
-    if show == "evening":
-        return evening(houses, step=args.step if args.step is not None else 2.0, transition=args.transition)
-    fn = SHOWS[show]
-    default_step = 20.0 if show == "bedtime" else 10.0
-    return fn(houses, step=args.step if args.step is not None else default_step, transition=args.transition)
+    return santa(houses, duration=args.duration, flash=args.flash)
 
 
 def main(argv=None) -> int:
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("show", choices=sorted(SHOWS))
     vlib.add_common_args(p)
-    p.add_argument("--step", type=float, help="seconds between rooms (bedtime 20, morning 10, evening 2)")
-    p.add_argument("--transition", type=float, default=4.0, help="fade time in seconds")
     p.add_argument("--duration", type=float, default=6.0, help="santa: seconds for the full sweep")
     p.add_argument("--flash", type=float, default=0.8, help="santa: seconds each house stays flashed")
     p.add_argument("--hour", type=float, default=60.0, help="story: real seconds per story hour (compressed)")

@@ -11,9 +11,9 @@ pip install -r scripts/requirements.txt
 | [`FLASHING.md`](FLASHING.md) | Flash a XIAO ESP32-C3 with the pinned WLED via install.wled.me |
 | `provision.py <slug>` | Push a house's WLED config from `village.yaml`: name, hostname, GPIO10, SK6812 RGBW GRB, pixel count, LED mA, ABL, segments (boot preset 1). Reads it back and reports anything the device didn't take. |
 | `backup.py [slugs]` | Save `cfg.json` + `presets.json` to `houses/<slug>/wled/`, with SSID, IPs, mDNS name and logins stripped. Never downloads `wsec.json`. |
-| `show.py <show>` | `story` (each house's own storyline), `evening`, `bedtime` (room by room), `morning` (bakery first), `santa` (sweep left to right). |
+| `show.py <show>` | Try things from a computer: `story` previews or plays a house's storyline, `santa` tests the sweep left to right. |
 | `story.py` | Loads `houses/<slug>/story.yaml` and the named looks (candle, fireplace, nightlight, ...). |
-| `season.py [slugs]` | Load each house's December stories onto its board: presets per scene, a playlist per night, WLED timers by date, NTP time zone. `--dry-run` prints the season calendar. |
+| `season.py [slugs]` | Load each house's December stories onto its board: presets per scene, playlists, WLED timers by date (sunset start, catch-up after a reboot), time zone and location. `--dry-run` prints the season calendar. |
 | `ota.py [slugs]` | Update every house to the pinned WLED version, one at a time, stopping on the first failure. |
 
 Every script takes house slugs (default: all houses), `--dry-run`, `--hosts FILE` and `--village FILE`.
@@ -22,7 +22,7 @@ request they would send; `show.py --dry-run` prints the timeline instantly (add 
 real speed).
 
 ```bash
-python scripts/show.py bedtime --dry-run
+python scripts/show.py story victorian --dry-run
 python scripts/show.py santa --dry-run --duration 8
 python scripts/provision.py victorian --dry-run --allow-placeholder
 python scripts/ota.py --dry-run
@@ -47,8 +47,19 @@ list of looks: `houses/_template/story.yaml`.
 The season (late Nov to early Jan) runs on the boards themselves: `season.py` turns each story into WLED
 presets, playlists and dated timers, so no computer stays on. Christmas Eve and Christmas Day can have their
 own stories (`dates:` in story.yaml), weekend nights can have a later one (`weekend:`, Fri + Sat by default),
-and Santa's sweep (`village.yaml` `season.santa`) is added to Christmas Eve. WLED 16 allows 64 timers per board;
-`season.py --dry-run` shows how many a house uses.
+and Santa's sweep (`village.yaml` `season.santa`) is added to Christmas Eve.
+
+- **Sunset.** A night's first scene can be `at: sunset`. The board works out the real sunset from
+  `season.latitude` / `season.longitude`, so dusk moves through the season while every later scene (supper,
+  bedtimes) stays at its clock time. `season.py` refuses a story whose second scene could come before sunset.
+- **Catch-up.** Besides its start, each night gets a timer every hour (`season.catch_up_minutes`) that puts
+  every room where the story is at that moment and plays on from there. A board that lost power, or that
+  someone changed in the app, is back in its story at the next one. `auto` uses the closest spacing that fits
+  WLED's 64 timers per board; `season.py --dry-run` shows the spacing and the timer count.
+- **Idle look.** When no story is playing (just powered up, daytime, outside the season) a house shows its
+  idle look: `idle:` in story.yaml, else how a weeknight ends, else one dim nightlight. It is boot preset 1.
+- **A copy somewhere else.** `village.local.yaml` (gitignored, next to village.yaml) overrides anything under
+  `season:` for that copy: `season: {timezone: US-CST, latitude: 41.9, longitude: -87.6}`.
 
 `season.py` checks two things before and after loading a board: its segments must match `village.yaml` (run
 `provision.py <slug>` first, and re-run `season.py` after any re-provision), and its clock must be right
@@ -59,11 +70,11 @@ While the season is running, a night's story is a WLED playlist, and three thing
 
 - **Turning the house off** in the WLED app pauses the story until it is turned back on. Stories never turn the
   house off themselves; dark rooms are dark segments with the house still "on".
-- **Picking an effect or preset in the app** stops that night's story. The next evening's timer starts fresh.
-- **A reboot or power blip** mid-evening shows the boot preset (all rooms warm white) until the next evening.
+- **Picking an effect or preset in the app** stops the story until the next catch-up timer (within the hour).
+- **A reboot or power blip** shows the idle look until the next catch-up timer.
 
-Running a live show from this folder (`show.py evening|bedtime|morning|story`) also takes over from the
-board's story for that night. `show.py santa` does not: its flash only touches brightness and color.
+Playing a story live from this folder (`show.py story` without `--dry-run`) also takes over from the board's
+own story until its next catch-up timer. `show.py santa` does not: its flash only touches brightness and color.
 
 With no house named, every script except `--dry-run` skips houses still at `status: planned`, so a
 village-wide `ota.py` or `backup.py` doesn't stop on a house that isn't built yet.
@@ -89,10 +100,6 @@ Each house can have a `show:` block:
 | Key | Meaning |
 |---|---|
 | `x` | Left-to-right position in the village, 0 to 1. Santa reaches a house at `x * duration`. |
-| `bedtime_rank` | Lower goes to bed earlier. |
-| `wake_rank` | Lower wakes earlier (evening lights-on uses it too). |
-| `bedtime_segments` | Room order for bedtime. Default: rooms in reverse room order. |
-| `bedtime: stay_lit` | House is skipped by bedtime (church, bank on their own schedules, the tree). |
 
 Segments use WLED's ranges: `stop` is exclusive (`{start: 0, stop: 3}` is pixels 0, 1, 2).
 

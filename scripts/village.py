@@ -19,6 +19,7 @@ DEFAULT_HOSTS = REPO_ROOT / "hosts.local.yaml"
 
 SEGMENT_LIMIT = 32  # WLED max segments on ESP32
 DEFAULT_SEASON = {"start": "11-25", "end": "01-06", "timezone": "US-MST", "weekend_nights": ["fri", "sat"],
+                  "latitude": None, "longitude": None, "catch_up_minutes": "auto",
                   "santa": {"date": "12-24", "at": "24:00", "duration": 20, "flash": 1.5}}
 
 
@@ -112,9 +113,6 @@ def _validate(house: House) -> None:
         if seg.start < last_stop:
             raise VillageError(f"{where}: segment {seg.name!r} overlaps or is out of room order")
         last_stop = seg.stop
-    for name in house.show.get("bedtime_segments", []):
-        if name not in names:
-            raise VillageError(f"{where}: show.bedtime_segments names unknown segment {name!r}")
 
 
 def load_village(path: Path | str = DEFAULT_VILLAGE) -> Village:
@@ -153,13 +151,25 @@ def load_village(path: Path | str = DEFAULT_VILLAGE) -> Village:
     if dupes:
         raise VillageError(f"duplicate house slugs: {sorted(dupes)}")
 
+    # village.local.yaml: one copy's own time zone and location, kept out of git.
+    season_raw = dict(data.get("season") or {})
+    local = Path(path).with_name("village.local.yaml")
+    if local.exists():
+        local_data = yaml.safe_load(local.read_text()) or {}
+        unknown = set(local_data) - {"season"}
+        if unknown or not isinstance(local_data.get("season", {}), dict):
+            raise VillageError(f"{local}: only a `season:` block is allowed here (found {sorted(unknown)})")
+        local_season = local_data.get("season") or {}
+        season_raw = {**season_raw, **local_season,
+                      "santa": {**(season_raw.get("santa") or {}), **(local_season.get("santa") or {})}}
+
     return Village(
         wled_version=wled.get("version"),
         wled_release=wled.get("release"),
         firmware_file=wled.get("firmware_file"),
         houses=houses,
-        season={**DEFAULT_SEASON, **(data.get("season") or {}),
-                "santa": {**DEFAULT_SEASON["santa"], **((data.get("season") or {}).get("santa") or {})}},
+        season={**DEFAULT_SEASON, **season_raw,
+                "santa": {**DEFAULT_SEASON["santa"], **(season_raw.get("santa") or {})}},
     )
 
 
