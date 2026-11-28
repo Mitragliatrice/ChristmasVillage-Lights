@@ -35,6 +35,17 @@ can go in.
 That photo gives the panel width, height, cut-outs and every pixel position in panel coordinates, which
 replaces measurements #1 to #6, #10, #11 and #13 below.
 
+### Done 2026-11-28
+
+Card marked and photographed (`photos/fit-card-marked.jpg`). It fit with a little play left and right.
+
+### Still needed: back wall lean
+
+The back wall leans into the house going up. With the house standing upright, put a square (or a book) flat
+on the table against the outside of the back wall, and measure the gap between the wall and the square at
+about 100 mm up. ______ mm at ______ mm up. (The wall is an even thickness, so the outside lean matches the
+inside.)
+
 ### 3. Then a cheap first print
 
 The first PETG panel will be a quick, electronics-free fit print sized from the card, with the arms and

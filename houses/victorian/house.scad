@@ -52,14 +52,18 @@ left_win      = [75, 45];  // [persp] [y, z] six-pane window, left wall, family 
 right_bay     = [50, 30];  // [persp] [y, z] 3-pane bay under the right-side gable, dining room
 right_gable   = [50, 80];  // [persp] [y, z] right-side gable window, right bedroom (z assumed = front gables)
 
+// ---- Fit card (photos/fit-card-marked.jpg), physical mm, x from the card's left edge ----
+card_w        = 116.5;  // [card] fits with a little play L/R; top corners near the sloped ceiling
+back_lean_deg = 0;      // TBD: back wall leans into the house going up (mold draft). Measure from outside.
+pixel_x       = [18.3, 35.0, 51.6, 68.3, 85.0, 101.6];  // [card] 16.7 mm pitch, both rows
+baffle_x      = [43.3, 76.6];   // [card] 43.3 upstairs only (z >= 62), 76.6 full height
+
 // ---- Panel ------------------------------------------------------------------
 panel_t       = 3.0;
 rooms         = 5;              // [plan] family, dining | bed_left, bed_center, bed_right (+ turret pixels)
-                                // 3 baffles: 2 upstairs-only at the gables, 1 ground-only beside the door.
-                                // Fallback rooms = 4: one ground room, 2 baffles.
-floor_rows_z  = [36, 82];       // [plan] row 1 ground floor, row 2 upstairs (center gable gets a raised arm)
-side_wings    = [true, true];   // [plan] left: family room's left-side six-pane window (clear the turret passage);
-                                // right: dining bay (row 1) + right-side gable window (row 2), both floors
+                                // 2 baffles at baffle_x (one full height, one upstairs only)
+floor_rows_z  = [34, 80];       // [card] row 1 between bay and door centers, row 2 on the gable windows
+side_wings    = [false, false]; // [plan] v1: side windows lit by room fill; add side-facing singles if dim
                                 // Both depend on the room being wider than the opening (MEASURE.md #4)
 extras        = [];             // turret pixels: positions wait for the turret caliper pass
                                 // [[x, y, 48], [x, y, 85]]

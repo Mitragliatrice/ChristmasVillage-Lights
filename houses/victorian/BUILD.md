@@ -2,8 +2,9 @@
 
 Byron Molds 1988 mold, painted 2017. House #1. Slug `victorian`, hostname `village-victorian`, tag `VIC`.
 
-**Status: draft spec from 4 tape-measure photos (2026-11-28).** Numbers below are estimates until the
-fit-card test and two quick measurements in [MEASURE.md](MEASURE.md) is done. Nothing gets modeled before that.
+**Status (2026-11-28): panel layout set from the marked fit card.** Window positions on the panel come from
+`photos/fit-card-marked.jpg` (card printed at 98.7%, readings scaled to real mm). Outside dimensions are still
+tape-photo estimates. Next: an electronics-free PETG fit print once the shared lib exists.
 
 ![layout](layout.svg)
 
@@ -104,63 +105,73 @@ Upstairs: one bedroom behind each gable.
 
 | Room | Floor | Windows it lights | WLED segment |
 |---|---|---|---|
-| Family room | ground, left | far-left window, bay, window right of bay, door fanlight, left-side six-pane (left wing) | `family` |
-| Dining / sunroom | ground, right | right-side bay window only, via the right wing | `dining` |
+| Family room | ground, left | far-left window, bay, window right of bay, door fanlight, left-side six-pane (room fill) | `family` |
+| Dining / sunroom | ground, right | right-side bay window only (room fill from pixels 4 and 5) | `dining` |
 | Left bedroom | upper | left gable window | `bed_left` |
-| Center bedroom | upper | center gable window (raised pixel arm, +11 mm) | `bed_center` |
-| Right bedroom | upper | right front gable window + right-side gable window (right wing) | `bed_right` |
+| Center bedroom | upper | center gable window | `bed_center` |
+| Right bedroom | upper | right front gable window + right-side gable window (room fill) | `bed_right` |
 | Turret | both levels | lower and upper turret windows (back-left corner) | `turret` |
 
-**Baffles: 3** (`rooms = 5`), the most PLAN allows per house:
+**Baffles: 2** (`rooms = 5`), placed from the fit card (x from the card's left edge, physical mm):
 
-- Two **upstairs-only** baffles at the gable boundaries, from the floor line (z ~60) up.
-- One **ground-only** baffle between the door and the dining panels, from the base up to z ~60.
+- **x 76.6, full height.** It splits family | dining downstairs and center | right bedroom upstairs, which
+  happen to line up.
+- **x 43.3, upstairs only** (z 62 up). It splits the left and center bedrooms. Downstairs it would cut the
+  family room, so it stops at the floor line.
 
-The floors still share light, because PLAN has no horizontal floor divider. The family room will glow a
-little in the bedroom windows above it, and the reverse. That's accepted for round one (PLAN: some bleed is OK).
-If it looks bad, the fix would be a printed floor shelf at z ~60 for the baffles to stand on. That would be a
-new lib part, so it's Colton's call.
+Both sit halfway between two pixels, so the baffle notch never lands on a pixel. The floors still share
+light (no floor divider, accepted for round one).
 
-**Fallback: ground floor as one room** (family + dining together). It saves the ground baffle (2 baffles,
-`rooms = 4`) but the two ground rooms can no longer look different. Either way the WLED segments can stay
-split. A baffle only stops light bleeding between rooms, so `family` and `dining` can still be scripted
-separately without one. They just blur together.
+## Pixel map (from the fit card, 14 pixels)
 
-## Pixel map (draft, 16 pixels)
+![panel layout](layout.svg)
 
-Board pocket at the lower left of the back face. Row 1 runs left to right, 3-wire riser on the right,
-row 2 runs right to left, then the two turret pixels chain off the left end of row 2 (nearest the turret).
-Row heights: row 1 z ~36, row 2 z ~82. Pixel pitch is 16.7 mm, so 7 pixels span ~100 mm.
+Window centers marked on the card (physical mm, x from the card's left edge, z from the table):
 
-| Pixel # (0-based) | Location | WLED segment |
+| Window | x span (center) | z span (center) |
 |---|---|---|
-| 0 | row 1 left end, on the left wing, aimed at the left-side six-pane window | `family` |
-| 1 to 3 | row 1, left of the ground baffle (bay, plain windows, fanlight) | `family` |
-| 4 to 5 | row 1, behind the solid front panels: dim fill or off | `dining` |
-| 6 | row 1 right end, on the right wing, aimed at the right-side bay window | `dining` |
-| 7 | row 2 right end, on the right wing, aimed at the right-side gable window | `bed_right` |
-| 8 to 9 | row 2, right front gable | `bed_right` |
-| 10 to 11 | row 2, center (pixel 10 lifted to z ~91 for the higher center window) | `bed_center` |
-| 12 to 13 | row 2, left | `bed_left` |
-| 14 to 15 | turret, lower then upper window level | `turret` |
+| L gable | 10.5 to 26.6 (18.5) | 71.9 to 88.8 (80.4) |
+| C gable | 49.6 to 67.6 (58.6) | 73.1 to 85.5 (79.3) |
+| R gable | 92.4 to 110.4 (101.4) | 73.1 to 88.5 (80.8) |
+| Bay | 10.1 to 30.5 (20.3) | 19.7 to 41.6 (30.6) |
+| Door | 50.3 to 69.8 (60.1) | 30.3 to 50.2 (40.3) |
 
-**Wings.** Wings stay inside the opening footprint: they reach forward from the panel ends (not outward)
-and aim their pixels sideways at the side windows. Both side window sets sit forward of the back wall:
-the left wing to the six-pane window near the front, and the right wing about halfway forward to the side
-bay and gable windows. The right wing serves both floors, so it carries the end of row 1 and the start of
-row 2, next to the riser. The left wing runs along the left wall past the **turret passage** (the hole in the
-left inside wall), so it has to stay low or leave that hole clear for the turret pixel wires.
+The three gable windows sit at the same height on the card (~80), so the earlier "center gable is 11 mm
+higher" guess from the front photo was perspective. No raised arm needed.
 
-The drawing assumes the opening sits ~28 mm in from the facade's left corner and a ~118 mm panel. With that,
-the far-left plain window and most of the bay are left of the panel, so the family room probably needs a
-**left wing** too (if the room is wider than the opening above the rim). Exact pixel-to-window assignment
-waits for the caliper pass: a pixel can't sit where a baffle slot is, and the window x positions above are on
-the facade, not yet mapped onto the opening.
+**Strip:** two 6-pixel pieces (100 mm each, x 10 to 110), 16.7 mm pitch, first pixel at x 18.3. Row 1 at
+z 34 (between the bay and door centers), row 2 at z 80. Board pocket at the lower left of the back face,
+row 1 runs left to right, 3-wire riser on the right, row 2 runs right to left, then the two turret pixels
+chain off the left end.
 
-16 pixels x 80 mA = ~1.3 A worst case, so ABL 1000 mA (matches `village.yaml`).
+| Pixel # (0-based) | x | Location | WLED segment |
+|---|---|---|---|
+| 0 | 18.3 | row 1, on the bay | `family` |
+| 1 | 35.0 | row 1, between bay and door | `family` |
+| 2, 3 | 51.6, 68.3 | row 1, either side of the door center | `family` |
+| 4, 5 | 85.0, 101.6 | row 1, behind the solid front panels: room fill that glows out the right-side bay | `dining` |
+| 6 | 101.6 | row 2, on the R gable | `bed_right` |
+| 7 | 85.0 | row 2 | `bed_right` |
+| 8, 9 | 68.3, 51.6 | row 2, either side of the C gable center | `bed_center` |
+| 10 | 35.0 | row 2 | `bed_left` |
+| 11 | 18.3 | row 2, on the L gable | `bed_left` |
+| 12 | | turret, lower windows (single pixel, wired off pixel 11) | `turret` |
+| 13 | | turret, upper windows (single pixel) | `turret` |
 
-The `village.yaml` entry is not changed in this PR (another branch is working on that file). Once both land,
-the segments above go into it.
+**Side windows** (family's left six-pane, the dining bay and the right bedroom's side gable window) get no
+pixels of their own in v1. The row-end pixels (0, 5, 6, 11) sit ~8 mm from the panel edges and light those
+rooms, which glow out the side windows. That saves ~18 solder joints and drops the wings (`side_wings` off).
+If a side window looks dim on the first test, add a side-facing single pixel there.
+
+**Back wall leans in** (Colton, 2026-11-28): the card lay flat on the back wall but tilted, leaning into the
+house from bottom to top (mold draft). A panel standing straight up would hit the wall at the top, so the
+panel tilts to match the wall (`back_lean_deg`, to measure) or stands far enough forward. The card had a
+little play left and right before its top corners touched the sloped ceiling, so ~116 mm wide fits.
+
+**Card position:** the x values assume the card sat centered in the opening (about 2.75 mm clear each side).
+If it sat hard against one side, everything shifts by that much.
+
+14 pixels x 80 mA = ~1.1 A worst case, so ABL 1000 mA (matches `village.yaml`).
 
 ## Open questions
 
