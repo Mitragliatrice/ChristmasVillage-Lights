@@ -8,7 +8,8 @@
 | SK6812 RGBW warm white strip, 5V, 60/m | 3 to 16 pixels | Cut from the shared reel |
 | USB-A to USB-C cable | 1 | Length per layout, right-angle C end preferred |
 | 26 AWG silicone wire (red / white / black, see STANDARDS.md) | short lengths | Board to strip, riser, turret pixels |
-| 330 ohm resistor | 1 | Inline on data wire |
+| 330 ohm resistor | 1 | Inline on data wire, after the shifter |
+| SN74AHCT1G125 (SOT-23-5, DBVR) on a SOT-23 to DIP adapter | 1 | Level shifter, standard on every house |
 | Printed module | 1 set | Panel, L-foot, brackets, wings, baffles as needed |
 
 ## Buy once (shared)
@@ -22,7 +23,8 @@
 | 26 AWG silicone wire kit | https://www.amazon.com/s?k=26+AWG+silicone+wire+kit |
 | Heat shrink assortment | https://www.amazon.com/s?k=heat+shrink+tubing+assortment |
 | 330 ohm resistors | https://www.amazon.com/s?k=330+ohm+resistor+pack |
-| SN74AHCT1G125 single-gate level shifters + SOT-23 to DIP adapter boards | https://www.amazon.com/s?k=SN74AHCT1G125 and https://www.amazon.com/s?k=SOT-23+to+DIP+adapter (only if the bench test fails) |
+| SN74AHCT1G125DBVR level shifters (x20, SOT-23 package, not the smaller SC-70) | https://www.digikey.com/en/products/result?keywords=SN74AHCT1G125DBVR |
+| SOT-23 to DIP adapter boards (x20) | https://www.amazon.com/s?k=SOT-23+to+DIP+adapter+board |
 | Inline USB power meter | https://www.amazon.com/s?k=USB+power+meter+inline (current, voltage drop, charger tests) |
 | 470 uF 10V capacitors | For larger houses (optional) |
 | Kapton tape | U.FL strain relief, insulating the XIAO's underside pads |

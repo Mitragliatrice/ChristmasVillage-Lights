@@ -25,8 +25,8 @@ Decided in the planning conversation on 2026-11-27. Each item says what we chose
   Avoid D8/D9 (GPIO8/9 are boot strapping pins). Verify against Seeed's pinout diagram before soldering.
 - **3.3V data into 5V SK6812 is technically out of spec** (they want ~3.5V). It usually works on 1 to 2 inch
   leads. **Bench-test before designing the panel:** one XIAO, a 16-pixel strip, short fat USB cable, cold
-  room, full white. If it glitches, the fix is a single-gate **SN74AHCT1G125** level shifter
-  (see "Level shifter plan" below).
+  room, full white. **Decision: a level shifter is standard on every house** (see "Level shifter" below),
+  so the bench test is just the first-house test.
   Either way the panel gets an **optional shifter slot** beside the XIAO pocket. If a shifter is fitted,
   the resistor goes after it.
 - If WiFi is weak anywhere: aim the antenna out the open bottom / away from wiring first, then add a cheap
@@ -142,7 +142,7 @@ Decided in the planning conversation on 2026-11-27. Each item says what we chose
 3. Flash WLED, restore that house's cfg/presets, set their WiFi.
 4. Run the same scripts with their hostnames. Adjust fit clearance if their casting differs.
 
-## Level shifter plan (only if the bench test fails)
+## Level shifter (standard on every house)
 
 - Part: **SN74AHCT1G125** (single gate, SOT-23-5) soldered onto a **SOT-23 to DIP adapter board**, so it can
   be hand-soldered and has proper pads. Fallback if unavailable: SN74AHCT125N (DIP-14), using one gate.
@@ -155,13 +155,16 @@ Decided in the planning conversation on 2026-11-27. Each item says what we chose
 - It's powered from 5V, so its output swings to 5V and the strip reads it cleanly.
 - Fits in the reserved **shifter slot** beside the XIAO pocket: ~12 x 10 mm pocket for the adapter board,
   in-line with the data groove, so the data wire runs XIAO -> shifter -> resistor -> strip.
-- Adds ~5 solder joints per house. If one house fails the bench test, add it to every house for consistency.
+- Adds ~5 solder joints per house (plus soldering the chip to its adapter).
+- Why standard: out-of-spec 3.3V data can glitch later (new strip batch, different cable, temperature),
+  and family copies will run on different chargers and cables. One identical build everywhere.
+- The 330 ohm resistor stays, moved to right after the shifter output (damps ringing, protects the chip
+  output and pixel 0).
 
 ## Decided after review
 
 - PETG for all modules.
-- Level shifting only if the bench test fails (see STANDARDS.md bench test). The fix is the
-  SN74AHCT1G125 level shifter (plan below). Every panel reserves the slot regardless.
+- Level shifter is standard on every house (changed from "only if the bench test fails").
 - No polyfuse per house. Risk is low at 5V from a port with its own short protection; the pre-install
   test catches shorts. Revisit if the charger turns out to lack short-circuit protection.
 

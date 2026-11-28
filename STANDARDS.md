@@ -7,11 +7,11 @@ Conventions every house follows, so builds and family copies are interchangeable
 | Signal | XIAO pad | Wire color | Groove label |
 |---|---|---|---|
 | 5V | 5V | Red | `+` |
-| Data | D10 (GPIO10) | White | `D` |
+| Data | D10 (GPIO10) -> shifter A, shifter Y -> 330 ohm -> strip DIN | White | `D` |
 | GND | GND | Black | `-` |
 
 - 26 AWG silicone wire, one brand for everything (groove dimensions depend on it).
-- 330 ohm resistor inline in the data wire, near the strip end. If a level shifter is fitted, resistor goes after it.
+- SN74AHCT1G125 level shifter on every house, in the shifter pocket beside the XIAO. 330 ohm resistor right after its output.
 - Grooves run in `+ D -` order to match the strip pads.
 
 ## Pixels and WLED
@@ -32,12 +32,12 @@ Conventions every house follows, so builds and family copies are interchangeable
 ## Bench test (once, before designing the panel)
 
 1. Flash WLED on one XIAO from install.wled.me (Chrome, USB-C cable).
-2. Solder 16 pixels of strip to it per the pin table, resistor inline, with leads as long as the longest planned.
+2. Solder 16 pixels of strip to it per the pin table, shifter and resistor inline, with leads as long as the longest planned.
 3. Power through the USB meter on the longest USB cable you plan to use.
 4. WLED LED settings: GPIO 10, 16 LEDs, SK6812 RGBW, color order GRB, ABL 1500 mA.
 5. Run full white, then fast effects (e.g. Rainbow at max speed, Twinkle) for 30 minutes.
 6. Pass: no random flashes, no wrong colors, last pixel behaves like the first.
-   Fail: add the SN74AHCT1G125 level shifter (PLAN.md "Level shifter plan"), retest.
+   Fail: check joints and the shifter wiring first (OE must be tied to GND).
 
 The bench test is just the first real house strip built early: no separate rig needed. Parts: the XIAO,
 strip, wire, resistor, USB cable and charger from BOM.md, plus a multimeter. The inline USB power meter is
