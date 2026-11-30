@@ -105,7 +105,7 @@ is driven from one shared route. If the route or a part's length changes, the bu
 | 12 Goodnight | 12:05:05 | stays all night |
 
 Parts 1 to 3 are the evening itself: the church service is 5:30 to 6:30 PM (the church's story), and the
-Victorian starts the hush at 11:30 PM.
+hush starts at 10:40 PM in every building (the Victorian drops to its low turret lamp then).
 
 ## The bedtime story (draft 1, 2026-11-29)
 
