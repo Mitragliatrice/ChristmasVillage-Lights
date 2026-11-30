@@ -1,48 +1,516 @@
-# Timed scenes for this house's STORY.md.
-# Loaded onto the board for the season: python scripts/season.py <slug>
-# Preview without lights:            python scripts/show.py story <slug> --dry-run [--date 12-24]
+# Timed scenes for STORY.md. Loaded onto the board for the season by: python scripts/season.py train-station
+# Preview: python scripts/show.py story train-station --dry-run [--date 12-24]
+# Agreed with Colton 2026-11-30 (Mr. Elias Pike, the stationmaster). Segment names match village.yaml
+# (placeholder zones: the station is not measured yet). See houses/_template/story.yaml for the format.
 #
-# nightly: the scenes for every night of the season (village.yaml season.start..end)
-# weekend: optional, replaces nightly on weekend nights (village.yaml season.weekend_nights, default Fri + Sat)
-# dates:   MM-DD -> {name, scenes} replacing the nightly scenes that night (Christmas Eve, Christmas Day).
-#          A night belongs to the date it starts on. Santa's sweep (village.yaml season.santa) is added
-#          automatically on its night.
+# The station runs on its timetable. Every train is the same four beats:
+#   signal green (train due) -> everything bright (train in) -> signal out, rooms settle (train gone).
+# The lantern by the door never goes out between dusk and morning, except in the hush on Christmas Eve.
 #
-# idle:    optional, rooms -> looks shown when no story is playing (after a power-up, in the daytime).
-#          Default: how a weeknight ends, or a one-pixel nightlight if that is a dark house.
-#
-# at:    story clock, HH:MM. Past midnight keep counting ("24:30" = 12:30 AM). Scenes must be in order.
-#        A night's first scene can be `sunset` (or sunset+10, sunset-15 in minutes): the board works out
-#        the real sunset for its location (village.yaml season.latitude/longitude). Every other scene is a
-#        clock time, so bedtimes stay put while dusk moves through the season.
-# rooms: WLED segment name from village.yaml (or "all") -> a look, or {look: ..., bri: 0-255, color: [r,g,b,w]}
-#        Rooms a scene doesn't mention keep doing what they were doing.
-# fade:  seconds to fade into the scene (default 4)
-#
-# Looks (scripts/story.py): off, warm, dim, nightlight, lamp, candle, fireplace, moonlight, bright
+# Colors are [r, g, b, w]. Signal green = [0, 255, 60, 0]. Lantern amber = [255, 120, 0, 80].
 
-# PLACEHOLDER: this is the template story, not this building's story. Write STORY.md with Colton first,
-# then replace these scenes. Santa's part is in STORY.md "Santa's visit" and ../../VILLAGE_STORY.md.
 house: train-station
+
+# When no story is playing (just powered up, daytime, lost): the lantern by the door, low.
+idle:
+  lantern: {look: lamp, bri: 90, color: [255, 120, 0, 80]}
+
+# Weeknights (Sun-Thu): three trains, the 5:40, the 7:10 and the 9:30 night mail.
 nightly:
   - at: sunset
-    name: dusk
+    name: dusk, the stationmaster lights the lantern
+    fade: 8
     rooms:
-      all: warm
-  - at: "22:00"
-    name: lights out
+      lantern: {look: lamp, bri: 130, color: [255, 120, 0, 80]}
+
+  - at: "17:20"
+    name: ticket window opens, stove lit in the waiting room
+    fade: 6
     rooms:
-      all: off
+      ticket: lamp
+      waiting: {look: warm, bri: 150}
+
+  - at: "17:35"
+    name: signal green, the 5:40 is due
+    fade: 2
+    rooms:
+      signal: {look: warm, bri: 140, color: [0, 255, 60, 0]}
+
+  - at: "17:40"
+    name: the 5:40 pulls in
+    fade: 3
+    rooms:
+      waiting: bright
+      ticket: bright
+      lantern: {look: lamp, bri: 255, color: [255, 120, 0, 80]}
+
+  - at: "17:48"
+    name: the 5:40 pulls out
+    fade: 10
+    rooms:
+      signal: off
+      waiting: dim
+      ticket: lamp
+      lantern: {look: lamp, bri: 130, color: [255, 120, 0, 80]}
+
+  - at: "19:05"
+    name: signal green, the 7:10 is due
+    fade: 2
+    rooms:
+      signal: {look: warm, bri: 140, color: [0, 255, 60, 0]}
+      waiting: {look: warm, bri: 150}
+
+  - at: "19:10"
+    name: the 7:10 pulls in
+    fade: 3
+    rooms:
+      waiting: bright
+      ticket: bright
+      lantern: {look: lamp, bri: 255, color: [255, 120, 0, 80]}
+
+  - at: "19:18"
+    name: the 7:10 pulls out, the quiet hours
+    fade: 10
+    rooms:
+      signal: off
+      waiting: {look: fireplace, bri: 110}   # just the stove
+      ticket: lamp
+      lantern: {look: lamp, bri: 130, color: [255, 120, 0, 80]}
+
+  - at: "21:25"
+    name: signal green, the night mail is due
+    fade: 2
+    rooms:
+      signal: {look: warm, bri: 140, color: [0, 255, 60, 0]}
+
+  - at: "21:30"
+    name: the night mail pulls in
+    fade: 3
+    rooms:
+      waiting: bright
+      ticket: bright
+      lantern: {look: lamp, bri: 255, color: [255, 120, 0, 80]}
+
+  - at: "21:38"
+    name: last train gone, he does the ledger
+    fade: 12
+    rooms:
+      signal: off
+      waiting: off
+      ticket: {look: lamp, bri: 140}
+      lantern: {look: lamp, bri: 130, color: [255, 120, 0, 80]}
+
+  - at: "22:15"
+    name: he locks the ticket office and goes up
+    fade: 10
+    rooms:
+      ticket: off
+      signal: {look: lamp, bri: 120}   # the dormer is his room; warm now, not green
+
+  - at: "22:45"
+    name: stationmaster asleep, the lantern keeps watch
+    fade: 15
+    rooms:
+      signal: off
+      lantern: {look: lamp, bri: 90, color: [255, 120, 0, 80]}
+
+# Friday and Saturday nights: a busier 5:40, and a late train (the 11:15) bringing people back from the city.
+weekend:
+  - at: sunset
+    name: dusk, the stationmaster lights the lantern
+    fade: 8
+    rooms:
+      lantern: {look: lamp, bri: 130, color: [255, 120, 0, 80]}
+  - at: "17:20"
+    name: ticket window opens, stove lit in the waiting room
+    fade: 6
+    rooms:
+      ticket: lamp
+      waiting: warm
+  - at: "17:35"
+    name: signal green, the 5:40 is due
+    fade: 2
+    rooms:
+      signal: {look: warm, bri: 140, color: [0, 255, 60, 0]}
+  - at: "17:40"
+    name: the 5:40 pulls in, full of weekend visitors
+    fade: 3
+    rooms:
+      waiting: bright
+      ticket: bright
+      lantern: {look: lamp, bri: 255, color: [255, 120, 0, 80]}
+  - at: "17:52"
+    name: the 5:40 pulls out
+    fade: 10
+    rooms:
+      signal: off
+      waiting: {look: warm, bri: 150}
+      ticket: lamp
+      lantern: {look: lamp, bri: 130, color: [255, 120, 0, 80]}
+  - at: "19:05"
+    name: signal green, the 7:10 is due
+    fade: 2
+    rooms:
+      signal: {look: warm, bri: 140, color: [0, 255, 60, 0]}
+  - at: "19:10"
+    name: the 7:10 pulls in
+    fade: 3
+    rooms:
+      waiting: bright
+      ticket: bright
+      lantern: {look: lamp, bri: 255, color: [255, 120, 0, 80]}
+  - at: "19:18"
+    name: the 7:10 pulls out
+    fade: 10
+    rooms:
+      signal: off
+      waiting: {look: warm, bri: 150}
+      ticket: lamp
+      lantern: {look: lamp, bri: 130, color: [255, 120, 0, 80]}
+  - at: "21:25"
+    name: signal green, the night mail is due
+    fade: 2
+    rooms:
+      signal: {look: warm, bri: 140, color: [0, 255, 60, 0]}
+  - at: "21:30"
+    name: the night mail pulls in
+    fade: 3
+    rooms:
+      waiting: bright
+      ticket: bright
+      lantern: {look: lamp, bri: 255, color: [255, 120, 0, 80]}
+  - at: "21:38"
+    name: mail gone, a few people wait by the stove for the late train
+    fade: 10
+    rooms:
+      signal: off
+      waiting: {look: fireplace, bri: 150}
+      ticket: {look: lamp, bri: 140}
+      lantern: {look: lamp, bri: 130, color: [255, 120, 0, 80]}
+  - at: "23:10"
+    name: signal green, the 11:15 is due
+    fade: 2
+    rooms:
+      signal: {look: warm, bri: 140, color: [0, 255, 60, 0]}
+  - at: "23:15"
+    name: the 11:15 pulls in from the city
+    fade: 3
+    rooms:
+      waiting: bright
+      ticket: bright
+      lantern: {look: lamp, bri: 255, color: [255, 120, 0, 80]}
+  - at: "23:23"
+    name: last train gone, he banks the stove
+    fade: 12
+    rooms:
+      signal: off
+      waiting: off
+      ticket: {look: lamp, bri: 140}
+      lantern: {look: lamp, bri: 130, color: [255, 120, 0, 80]}
+  - at: "23:45"
+    name: he locks up and goes up
+    fade: 10
+    rooms:
+      ticket: off
+      signal: {look: lamp, bri: 120}
+  - at: "24:15"
+    name: stationmaster asleep, the lantern keeps watch
+    fade: 15
+    rooms:
+      signal: off
+      lantern: {look: lamp, bri: 90, color: [255, 120, 0, 80]}
 
 dates:
   "12-24":
     name: Christmas Eve
     scenes:
       - at: sunset
-        name: dusk
+        name: dusk, lantern lit, signal already green for the Christmas Eve special
+        fade: 8
         rooms:
-          all: warm
-      - at: "24:30"
-        name: lights out after Santa
+          lantern: {look: lamp, bri: 130, color: [255, 120, 0, 80]}
+          signal: {look: warm, bri: 140, color: [0, 255, 60, 0]}
+          ticket: lamp
+          waiting: warm
+      - at: "17:15"
+        name: the Christmas Eve special pulls in, everyone coming home in time for church
+        fade: 3
+        rooms:
+          waiting: bright
+          ticket: bright
+          lantern: {look: lamp, bri: 255, color: [255, 120, 0, 80]}
+      - at: "17:23"
+        name: the special pulls out, the village walks to church
+        fade: 10
+        rooms:
+          signal: off
+          waiting: dim
+          ticket: lamp
+          lantern: {look: lamp, bri: 130, color: [255, 120, 0, 80]}
+      - at: "17:30"
+        name: the service (5:30 to 6:30), everyone is at church but him
+        fade: 10
+        rooms:
+          waiting: off
+          ticket: {look: lamp, bri: 100}
+      - at: "19:05"
+        name: signal green, the 7:10 is due
+        fade: 2
+        rooms:
+          signal: {look: warm, bri: 140, color: [0, 255, 60, 0]}
+      - at: "19:10"
+        name: the 7:10 pulls in, nearly empty
+        fade: 3
+        rooms:
+          waiting: warm
+          ticket: bright
+          lantern: {look: lamp, bri: 255, color: [255, 120, 0, 80]}
+      - at: "19:18"
+        name: the 7:10 pulls out
+        fade: 10
+        rooms:
+          signal: off
+          waiting: {look: fireplace, bri: 110}
+          ticket: lamp
+          lantern: {look: lamp, bri: 130, color: [255, 120, 0, 80]}
+      - at: "21:30"
+        name: no night mail, the telegraph says snow on the pass, he waits
+        fade: 10
+        rooms:
+          ticket: {look: candle, bri: 140}
+          waiting: {look: fireplace, bri: 80}
+      - at: "22:35"
+        name: the hush (10:40 PM), he turns the lantern down and waits in the dark
+        fade: 20
         rooms:
           all: off
+      # Santa's visit at midnight. The station is stop 9, the last: 12:04:05 to 12:04:35 AM in the midnight
+      # timetable in VILLAGE_STORY.md. Scenes marked `santa: true` run at full master brightness.
+      - at: "24:04:05"
+        name: Santa's last stop, the stationmaster's lantern comes up out of the dark
+        santa: true
+        fade: 4
+        rooms:
+          lantern: {look: lamp, bri: 255, color: [255, 120, 0, 80]}
+      - at: "24:04:20"
+        name: he tips his cap (the lantern dips)
+        santa: true
+        fade: 2
+        rooms:
+          lantern: {look: lamp, bri: 70, color: [255, 120, 0, 80]}
+      - at: "24:04:25"
+        name: and leaves his lantern on
+        santa: true
+        fade: 3
+        rooms:
+          lantern: {look: lamp, bri: 255, color: [255, 120, 0, 80]}
+      - at: "24:04:35"
+        name: Santa is gone, the lantern stays (not a santa scene, master brightness back to normal)
+        fade: 6
+        rooms:
+          lantern: {look: lamp, bri: 200, color: [255, 120, 0, 80]}
+      - at: "24:05:05"
+        name: goodnight, a soft Christmas glow
+        fade: 10
+        rooms:
+          waiting: {look: dim, bri: 60}
+          lantern: {look: lamp, bri: 150, color: [255, 120, 0, 80]}
+      - at: "24:40"
+        name: the late train comes in at last, quietly
+        fade: 8
+        rooms:
+          signal: {look: warm, bri: 70, color: [0, 255, 60, 0]}
+          waiting: dim
+      - at: "24:50"
+        name: the late train is gone, a soft glow until morning
+        fade: 15
+        rooms:
+          signal: off
+          waiting: {look: dim, bri: 60}
+
+  "12-25":
+    name: Christmas Day
+    scenes:
+      - at: "07:00"
+        name: the stationmaster is up, stove lit
+        fade: 6
+        rooms:
+          signal: lamp
+          waiting: {look: fireplace, bri: 150}
+          lantern: {look: lamp, bri: 150, color: [255, 120, 0, 80]}
+      - at: "09:30"
+        name: daylight, no trains this morning
+        fade: 30
+        rooms:
+          signal: off
+          waiting: off
+          lantern: {look: lamp, bri: 90, color: [255, 120, 0, 80]}
+      - at: "16:05"
+        name: signal green, the afternoon train is due
+        fade: 2
+        rooms:
+          signal: {look: warm, bri: 140, color: [0, 255, 60, 0]}
+          ticket: lamp
+          waiting: warm
+      - at: "16:10"
+        name: the afternoon train pulls in, the cottage grandchildren are on it
+        fade: 3
+        rooms:
+          waiting: bright
+          ticket: bright
+          lantern: {look: lamp, bri: 255, color: [255, 120, 0, 80]}
+      - at: "16:18"
+        name: the afternoon train pulls out
+        fade: 10
+        rooms:
+          signal: off
+          waiting: off
+          ticket: off
+          lantern: {look: lamp, bri: 130, color: [255, 120, 0, 80]}
+      - at: "16:45"
+        name: dusk, Christmas dinner upstairs
+        fade: 8
+        rooms:
+          signal: {look: candle, bri: 160}
+      - at: "18:50"
+        name: he comes down and opens up for the one train of the day
+        fade: 6
+        rooms:
+          signal: off
+          ticket: lamp
+          waiting: warm
+      - at: "19:05"
+        name: signal green, the 7:10 is due
+        fade: 2
+        rooms:
+          signal: {look: warm, bri: 140, color: [0, 255, 60, 0]}
+      - at: "19:10"
+        name: the 7:10 pulls in to take the visitors home
+        fade: 3
+        rooms:
+          waiting: bright
+          ticket: bright
+          lantern: {look: lamp, bri: 255, color: [255, 120, 0, 80]}
+      - at: "19:20"
+        name: the 7:10 pulls out, goodbyes on the platform
+        fade: 12
+        rooms:
+          signal: off
+          waiting: off
+          ticket: {look: lamp, bri: 140}
+          lantern: {look: lamp, bri: 130, color: [255, 120, 0, 80]}
+      - at: "20:00"
+        name: he goes up early
+        fade: 10
+        rooms:
+          ticket: off
+          signal: {look: lamp, bri: 120}
+      - at: "21:00"
+        name: stationmaster asleep, the lantern keeps watch
+        fade: 15
+        rooms:
+          signal: off
+          lantern: {look: lamp, bri: 90, color: [255, 120, 0, 80]}
+
+  "12-31":
+    name: New Year's Eve
+    scenes:
+      - at: sunset
+        name: dusk, the stationmaster lights the lantern
+        fade: 8
+        rooms:
+          lantern: {look: lamp, bri: 130, color: [255, 120, 0, 80]}
+      - at: "17:20"
+        name: ticket window opens, stove lit
+        fade: 6
+        rooms:
+          ticket: lamp
+          waiting: warm
+      - at: "17:35"
+        name: signal green, the 5:40 is due
+        fade: 2
+        rooms:
+          signal: {look: warm, bri: 140, color: [0, 255, 60, 0]}
+      - at: "17:40"
+        name: the 5:40 pulls in with party guests
+        fade: 3
+        rooms:
+          waiting: bright
+          ticket: bright
+          lantern: {look: lamp, bri: 255, color: [255, 120, 0, 80]}
+      - at: "17:50"
+        name: the 5:40 pulls out
+        fade: 10
+        rooms:
+          signal: off
+          waiting: {look: warm, bri: 150}
+          ticket: lamp
+          lantern: {look: lamp, bri: 130, color: [255, 120, 0, 80]}
+      - at: "21:25"
+        name: signal green, the night mail is due
+        fade: 2
+        rooms:
+          signal: {look: warm, bri: 140, color: [0, 255, 60, 0]}
+      - at: "21:30"
+        name: the night mail pulls in
+        fade: 3
+        rooms:
+          waiting: bright
+          ticket: bright
+          lantern: {look: lamp, bri: 255, color: [255, 120, 0, 80]}
+      - at: "21:38"
+        name: mail gone, the waiting room stays open for the Midnight Special
+        fade: 10
+        rooms:
+          signal: off
+          waiting: {look: fireplace, bri: 170}
+          ticket: lamp
+          lantern: {look: lamp, bri: 130, color: [255, 120, 0, 80]}
+      - at: "23:50"
+        name: signal green, the Midnight Special is due
+        fade: 2
+        rooms:
+          signal: {look: warm, bri: 140, color: [0, 255, 60, 0]}
+      - at: "23:55"
+        name: the Midnight Special pulls in and waits
+        fade: 3
+        rooms:
+          waiting: bright
+          ticket: bright
+          lantern: {look: lamp, bri: 255, color: [255, 120, 0, 80]}
+      - at: "24:00"
+        name: Happy New Year! the engineer blows the whistle, every window blazes
+        fade: 0
+        rooms:               # each room by name, never `all:` with a lit look (village rule)
+          waiting: bright
+          ticket: bright
+          lantern: bright
+          signal: bright
+      - at: "24:02"
+        name: back to the platform, the Special is still in
+        fade: 6
+        rooms:
+          waiting: bright
+          ticket: lamp
+          signal: {look: warm, bri: 140, color: [0, 255, 60, 0]}
+          lantern: {look: lamp, bri: 255, color: [255, 120, 0, 80]}
+      - at: "24:10"
+        name: the Midnight Special pulls out
+        fade: 12
+        rooms:
+          signal: off
+          waiting: dim
+          lantern: {look: lamp, bri: 130, color: [255, 120, 0, 80]}
+      - at: "24:40"
+        name: he locks up and goes up
+        fade: 10
+        rooms:
+          waiting: off
+          ticket: off
+          signal: {look: lamp, bri: 120}
+      - at: "25:10"
+        name: stationmaster asleep, the lantern keeps watch
+        fade: 15
+        rooms:
+          signal: off
+          lantern: {look: lamp, bri: 90, color: [255, 120, 0, 80]}
