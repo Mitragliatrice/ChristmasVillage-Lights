@@ -89,13 +89,12 @@ The one night the whole village is in this building. The service is early so the
 | 10:30 PM | Finch carries the vigil flame up the tower, so it can be seen from the sky | Windows dark, a low light on the stairs |
 | 10:40 PM | **The hush** | Only the belfry, low. Nothing else until Santa. |
 | 12:00 AM | **Santa's visit** (village-wide, see below) | The church is not a stop; the belfry stays low |
-| 12:04 AM | The bell rings, just once, very soft | Belfry swells to full |
-| 12:05 AM | Goodnight | Belfry settles, windows and round window dim: the soft Christmas glow, all night |
+| 12:04:35 AM | The bell rings, just once, very soft | Belfry swells to full |
+| 12:05:05 AM | Goodnight | Belfry settles, windows and round window dim: the soft Christmas glow, all night |
 
-The last two scenes are the church's part of the finale, timed to the village's midnight timetable (the
-Victorian chimney PR, #17): "He was here" at 12:04:35 AM and the goodnight glow at 12:05:05 AM. Until that PR
-merges, scene times are whole minutes and `season.py` still adds the old flash sweep at midnight. After it
-merges, the two scenes move to the exact seconds and are marked `santa: true`.
+The last two scenes are the church's part of the finale, on the village's midnight timetable in
+`VILLAGE_STORY.md`: "He was here" at 12:04:35 AM and the goodnight glow at 12:05:05 AM. The bell scene is
+marked `santa: true`, so it runs at full brightness and the church no longer gets the old flash sweep.
 
 ## Christmas Day
 
