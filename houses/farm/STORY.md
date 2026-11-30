@@ -1,7 +1,6 @@
 # The farm: story
 
-**Draft 2026-11-30, waiting on Colton.** Everything here except "Santa's visit (agreed, keep these)" is a
-proposal: see "Questions for Colton" at the bottom. `story.yaml` is the same story as timed scenes, and
+**Agreed with Colton 2026-11-30** (see "Decisions"). `story.yaml` is the same story as timed scenes, and
 `python scripts/season.py farm` loads the whole season onto the board (preview any night with
 `python scripts/show.py story farm --dry-run --date 12-24`). When the story changes, change both. Zones, pixel
 counts, brightness and colors are guesses until the barn is measured.
@@ -181,28 +180,32 @@ Christmas glow. No red and gold inside: Santa doesn't go into the barn, he only 
 **What this story adds that the bedtime story could use:** the farmer is Silas Tuttle; the rooster is the
 General and the hen is Henrietta; the hay is by the barn doors, and it is gone on Christmas morning.
 
-## Questions for Colton
+## Decisions (Colton, 2026-11-30)
 
-Each has the answer the draft assumes. A "yes" to all of them means nothing changes.
+Colton said he is happy with the draft and its suggested answers.
 
-1. **Do the cupola louvers and the silo window let light through** (open slots, or thin enough to glow)?
-   Assumed yes for both. If either is solid, that zone is dropped and its scenes go to the stalls.
-2. **Is there anything else that lights up** that the photo doesn't show: windows on the sides or back, an
-   open hayloft door? Assumed no: two front windows, the cupola and the silo.
-3. **Two separate front windows** (cows on the left, the chicks' red lamp on the right, a baffle between), or
-   one barn light? Assumed two.
-4. **No chimney on the barn, so the cupola stands in for the chimney light:** low all month, bright only when
-   Santa is there. Assumed yes.
-5. **The names:** Farmer Silas Tuttle, Buttercup and Clover, Duke the horse, the General, Henrietta, Hamlet the
-   pig, and an owl nobody has named. Keep, change or cut.
-6. **The 5:15 AM milking light every morning**, a quarter hour after Nell's kitchen. It is a light on in the
-   room before dawn. Assumed yes. The alternative is Christmas morning only.
-7. **Weekend sleigh rides** with the village sleigh and horse. Assumed yes. The alternative is the same story
-   every night.
-8. **Barn dark at 9:15 PM on weeknights, just after the cottage**, with only the one-pixel red chicks' lamp left all night (also the
-   look when the board is lost or just powered up). Assumed yes.
-9. **Christmas Eve around the 5:30 to 6:30 PM church service** (the time proposed in the church's story): chores
-   from 4:15 PM, the farmer gone 5:15 to 6:45, lantern out at 9:10, after the cottage. Assumed yes.
+1. **Nell Birdwell at the cottage is the earliest to bed and the earliest to rise**, not the farm. The barn
+   follows her by a quarter hour: dark at 9:15 PM on weeknights, the farmer in the yard at 5:15 AM. Christmas
+   morning is the one exception (barn 5:30 AM, Nell 6:30).
+2. **Two front windows lit separately**: cows on the left, the chicks' red lamp on the right, a baffle between.
+3. **No chimney on the barn, so the cupola stands in for the chimney light**: low all month, bright only when
+   Santa is there.
+4. **The names**: Farmer Silas Tuttle, Buttercup and Clover, Duke the horse, the General, Henrietta, Hamlet the
+   pig, and an owl nobody has named.
+5. **A milking light every morning**, 5:15 to 5:55 AM.
+6. **Weekend sleigh rides** with the village sleigh and horse.
+7. **Overnight, and when no story is playing**: the one-pixel red chicks' lamp.
+8. **Christmas Eve around the 5:30 to 6:30 PM church service**: chores from 4:15 PM, the farmer gone 5:15 to
+   6:45, lantern out at 9:10, after the cottage.
+
+## Still to check on the real barn
+
+These are facts about the ceramic, so they wait until Colton looks at it. The story assumes yes and no.
+
+1. **Do the cupola louvers and the silo window let light through** (open slots, or thin enough to glow)? If
+   either is solid, that zone is dropped and its scenes go to the stalls.
+2. **Does anything else light up** that the photo doesn't show: windows on the sides or back, an open hayloft
+   door?
 
 ## Timer budget
 

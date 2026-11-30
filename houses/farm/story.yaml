@@ -1,6 +1,6 @@
 # Timed scenes for STORY.md. Loaded onto the board for the season by: python scripts/season.py farm
 # Preview: python scripts/show.py story farm --dry-run [--date 12-24]
-# DRAFT 2026-11-30 (Tuttle's farm), waiting on Colton's answers in STORY.md "Questions for Colton".
+# Agreed with Colton 2026-11-30 (Tuttle's farm). See STORY.md "Decisions".
 # Segment names match village.yaml (proposed from the photo, not measured). Brightness and colors are guesses
 # until the first-house bench test. See houses/_template/story.yaml for the format.
 #
