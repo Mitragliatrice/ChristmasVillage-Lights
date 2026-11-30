@@ -92,15 +92,21 @@ houses:
     segments:
       - {name: main, start: 0, stop: 4}
     show: {x: 0.15}
-  - slug: blue-house               # The blue house
+  - slug: blue-house               # The blue house (the Marlowes)
     hostname: village-blue-house
     extras: [chimney]        # a light shining up the chimney; not wired or placed yet
     status: planned
     placeholder: true
-    pixel_count: 6           # PLACEHOLDER
+    pixel_count: 11          # PLACEHOLDER: rooms proposed from a photo (houses/blue-house/STORY.md), not measured
     abl_ma: 500
-    segments:
-      - {name: main, start: 0, stop: 6}
+    segments:                # PLACEHOLDER pixel counts; the room names are what story.yaml uses
+      - {name: parlor, start: 0, stop: 3}      # ground right, the bay window (piano and fireplace)
+      - {name: hall, start: 3, stop: 4}        # front door glass and transom, under the porch
+      - {name: kitchen, start: 4, stop: 6}     # ground left wing
+      - {name: bedroom, start: 6, stop: 8}     # upstairs right, the gable window over the bay
+      - {name: nursery, start: 8, stop: 9}     # the tower window over the front door
+      - {name: attic, start: 9, stop: 10}      # the dormer at the top of the tower (Ben's workshop)
+      - {name: chimney, start: 10, stop: 11}   # one pixel aimed up the hollow chimney
     show: {x: 0.40}
   - slug: toy-shoppe               # The toy shoppe
     hostname: village-toy-shoppe

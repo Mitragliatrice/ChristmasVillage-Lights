@@ -1,35 +1,146 @@
 # The blue house: story
 
-**Not written yet.** Only the "Santa's visit" section below is agreed (Colton, 2026-11-29). The rest of this
-building's story is written with Colton when the building is built; `story.yaml` next to this file is still
-the template placeholder. When the story changes, change both.
+**Draft for Colton, 2026-11-30.** Written from the village photo with the Victorian as the worked example.
+Nothing here is agreed yet except the "Santa's visit" section; the open questions are at the bottom, each with
+a suggested answer. `story.yaml` is the same story as timed scenes, and `python scripts/season.py blue-house`
+loads the whole season onto the board (preview any night with
+`python scripts/show.py story blue-house --dry-run --date 12-24`). Rooms and pixel counts are proposed from the
+photo, not measured. Brightness and colors are guesses until the bench test.
+
+The season runs from Nov 25 to Jan 6 (`village.yaml` `season:`). One story repeats on weeknights (Sunday to
+Thursday), another on weekend nights (Friday and Saturday), and Christmas Eve, Christmas Day and New Year's Eve
+have their own.
 
 ## What it looks like
 
-Blue and white Victorian-style house with a mansard roof, dormers and a front porch.
+Blue and white clapboard house with a mansard roof. A square tower stands in the middle of the front, with the
+front door and its porch at the bottom, one window above the door and a dormer in the tower's cap. To the right
+of the tower is a bay window with a gable window above it. A lower mansard wing runs off to the left. One
+chimney stands at the back right.
 
-## Who lives or works here
+## Who lives here
 
-(To write with Colton.)
+The Marlowes, the youngest family in the village. This is their first Christmas in the blue house, and their
+first Christmas with a baby.
+
+- **Ben Marlowe**, a carpenter. Every evening in December he slips up to the little workshop at the top of the
+  tower. He is building a cradle, because June has outgrown her basket, and Clara is not supposed to know.
+- **Clara Marlowe**, who plays the piano in the bay window after supper. She knows about the cradle.
+- **June**, the baby, born in June. She keeps her own hours, so the nursery lamp comes back on in the small
+  hours when every other house is dark.
+
+They are the couple walking arm in arm in front of the house. On weekends they are the neighbors who visit the
+Whitlocks next door.
 
 ## Rooms
 
-| Room (WLED segment) | Whose / what it is | Notes for lighting |
-|---|---|---|
-| `main` | | Placeholder segment, not measured |
+Proposed from the photo. Segment names are the WLED segments in `village.yaml` (placeholder pixel counts,
+11 pixels in all).
+
+| Room (segment) | Pixels (guess) | Whose / what it is | Notes for lighting |
+|---|---|---|---|
+| `parlor` (ground right) | 3 | The bay window: piano and fireplace | The biggest glass on the house. Fireplace look when the fire is lit, a steady lamp when Clara plays. |
+| `hall` (ground center) | 1 | Front door glass and the transom over it, under the porch | The hall lamp. First light at dusk, and the one light left on when the family is out. |
+| `kitchen` (ground left wing) | 2 | Kitchen | The left wing's windows are not visible in the photo. If it has none, this room goes away. |
+| `bedroom` (upstairs right) | 2 | Ben and Clara's room | The gable window over the bay. |
+| `nursery` (tower, second floor) | 1 | June's room | The window over the front door. The nightlight lives here, and it is what the house shows when no story is playing. |
+| `attic` (tower dormer) | 1 | Ben's workshop | The highest window. Lit late on weeknights while the cradle is being built. |
+| `chimney` | 1 | A pixel aimed up the hollow chimney | A faint fire glow when the parlor fire is lit, never more than low. Bright only in Santa's visit. |
 
 ## Weeknights (Sunday to Thursday)
 
-(To write.)
+| Story time | Scene | What the windows show |
+|---|---|---|
+| Sunset | Clara starts supper and lights the hall lamp for Ben | Kitchen warm, hall lamp low |
+| 5:40 PM | Ben is home and lights the parlor fire | Hall lamp up, parlor fire, chimney glow |
+| 6:00 PM | Supper in the kitchen | Hall lamp turned down |
+| 6:45 PM | Clara plays the piano, Ben washes up | Parlor steady lamp, kitchen dim |
+| 7:15 PM | June's bath and bedtime | Kitchen dark, nursery lamp |
+| 7:45 PM | June asleep | Nursery nightlight, parlor fire |
+| 8:15 PM | Ben slips up to the workshop, Clara reads by the fire | Attic lamp, parlor fire lower, hall dark |
+| 9:30 PM | Clara banks the fire and goes up | Parlor fades out, chimney down to embers, bedroom lamp |
+| 10:00 PM | Clara asleep | Bedroom dark |
+| 10:30 PM | Ben puts down his tools | Attic dark, chimney dark |
+| 12:30 AM | June wakes and Clara rocks her | Nursery lamp, low |
+| 12:50 AM | Back to sleep | Nursery nightlight for the rest of the night |
 
 ## Weekend nights (Friday and Saturday)
 
-(To write, or leave out to use the weeknight story.)
+The Marlowes go next door. The Victorian's weekend story has the neighbors over from 7:00 to 11:00 PM, so the
+blue house empties just before 7 and fills again just after 11.
 
-## Christmas Eve and Christmas Day
+| Story time | Scene | What the windows show |
+|---|---|---|
+| Sunset | Clara starts supper and lights the hall lamp | Kitchen warm, hall lamp low |
+| 5:40 PM | Ben is home, an early supper | Hall lamp up, parlor fire, chimney glow |
+| 6:30 PM | Getting ready, June bundled up | Kitchen dark, bedroom and nursery lamps |
+| 6:55 PM | Off to the Whitlocks | Everything dark except the hall lamp, chimney embers |
+| 11:05 PM | Home again through the snow | Hall lamp up, nursery lamp, chimney dark |
+| 11:20 PM | June asleep in a minute, parents go up | Nursery nightlight, hall dark, bedroom lamp |
+| 11:50 PM | Everyone asleep | Only the nightlight |
 
-(To write. It has to fit the village's Christmas Eve in `VILLAGE_STORY.md`: the church service, everyone home,
-early bedtime, the hush, then Santa's visit.)
+## Christmas Eve
+
+Fits the village's Christmas Eve in `VILLAGE_STORY.md`: church, home, early bed, the hush, then Santa. The
+service time is not set for the village yet; this assumes about 6:00 to 7:00 PM.
+
+| Story time | Scene | What the windows show |
+|---|---|---|
+| Sunset | Hall lamp lit, an early supper | Kitchen warm, hall lamp low |
+| 5:30 PM | Dressing for church, June in her Christmas bonnet | Kitchen dark, bedroom and nursery lamps |
+| 5:50 PM | Everyone at the church service | Only the hall lamp, low |
+| 7:15 PM | Home through the snow, fire lit | Hall lamp, parlor fire, chimney glow |
+| 7:35 PM | June's first stocking is hung, Clara plays one carol | Parlor bright |
+| 8:15 PM | June to bed | Nursery lamp, parlor fire |
+| 8:30 PM | June asleep. Ben ties the bow on the cradle | Nursery nightlight, attic lamp |
+| 9:00 PM | The cradle is carried down and set by the tree | Attic dark, parlor steady lamp |
+| 9:15 PM | Early to bed: "there goes the blue house" | Parlor and hall fade out. Only the nightlight and chimney embers |
+| 11:30 PM | The hush | Nightlight and embers out. Not a light in the house |
+| 12:00 AM | **Santa passes** | The village's part (see "Santa's visit") |
+| 12:10 AM | He was here | Soft glow: parlor low, hall lamp very low (something is by the door), nightlight, chimney embers |
+| 2:00 AM | June wakes, the first in the village to see what Santa left | Nursery lamp, low |
+| 2:25 AM | Back to sleep | Nightlight. The soft glow stays all night |
+
+## Christmas Day
+
+| Story time | Scene | What the windows show |
+|---|---|---|
+| 6:30 AM | June wakes everyone, as usual | Nursery and bedroom lamps |
+| 6:45 AM | Down to the tree, and what is that by the door? | Hall lamp, parlor bright, chimney glow |
+| 8:00 AM | Christmas breakfast | Kitchen warm, hall dark |
+| 9:30 AM | Daylight | Everything fades out |
+| 3:50 PM | Off to Christmas dinner at the Whitlocks (their guests arrive at 4:00) | Hall lamp only |
+| 8:00 PM | Home, June fast asleep on Ben's shoulder | Hall lamp up, nursery lamp |
+| 8:15 PM | June in her new cradle, a last fire for two | Nightlight, parlor fire, chimney glow |
+| 9:30 PM | Parents go up | Parlor fades, chimney embers, bedroom lamp |
+| 10:00 PM | Everyone asleep | Only the nightlight |
+
+## New Year's Eve (Dec 31)
+
+New parents trying to stay up until midnight.
+
+| Story time | Scene | What the windows show |
+|---|---|---|
+| Sunset | Supper started, hall lamp lit | Kitchen warm, hall lamp low |
+| 5:40 PM | Ben is home, fire lit | Hall lamp, parlor fire, chimney glow |
+| 6:45 PM | Piano and singing, June claps along | Parlor bright, kitchen dark |
+| 7:30 PM | June to bed | Nursery lamp |
+| 7:50 PM | June asleep. Her parents mean to see midnight this year | Nightlight, parlor fire |
+| 10:30 PM | They fall asleep by the fire | Parlor fire burns low, chimney embers |
+| 11:55 PM | June wakes them just in time | Nursery lamp, fire back up |
+| 12:00 AM | **Happy New Year!** All three at the tower window | Every window blazes for two minutes, with the Victorian (the chimney stays low) |
+| 12:02 AM | One more look at the fireworks | Nursery lamp, parlor fire low |
+| 12:20 AM | Everyone asleep | Only the nightlight |
+
+## Ties to the rest of the village
+
+- **The Whitlocks (Victorian):** the Marlowes are the neighbors who visit on weekend nights, and their guests
+  on Christmas Day. The times match the Victorian's story.
+- **The church:** the house is down to its hall lamp during the Christmas Eve service.
+- **Bedtime order on Christmas Eve:** the cottage goes dark first, then the blue house at 9:15 PM. The
+  cottage's story needs to go dark before that.
+- **The hush:** from 11:30 PM on Christmas Eve the house is completely dark, the nightlight too.
+- **New Year's midnight** fires at the same minute as the Victorian's.
 
 ## Santa's visit (agreed, keep these)
 
@@ -52,12 +163,36 @@ moderate all month (a faint fire glow when a fire is lit) and goes really bright
 
 - Goes dark right after the cottage at bedtime on Christmas Eve ("There goes the blue house").
 
+**What this house's story adds (proposed, not agreed):**
+
+- Why he is fast here: there is a baby asleep upstairs, and Santa does not wake babies.
+- The quick glow is in the `parlor`, and the `hall` lamp is left on very low afterward, because what he left
+  is by the door.
+- What he left: a little red sled with "June" painted on it, too long for the chimney. The bedtime story can
+  keep saying "I'm not telling you what"; the answer is here for whoever asks.
+
+The visit is not built yet, so Christmas Eve above still gets the old midnight sweep.
+
 If this building's story changes any of this, change its part in `VILLAGE_STORY.md` and the bedtime story too.
 
-## Ideas, not decided
+## Open questions for Colton
 
-- Who lives here is not decided. The mystery gift by the door is the hook for this house's story.
+1. **Who lives here?** Suggested: the Marlowes as written (Ben, Clara and baby June, first Christmas in the
+   house). The baby is what makes this house's lights different: a lamp that comes back on after midnight.
+2. **Rooms.** Suggested: the seven in the table. Does the left wing have windows (the kitchen), and are there
+   side or back windows the photo doesn't show? A photo of the left side and the back would settle it.
+3. **What did Santa leave by the door?** Suggested: a red sled for June, and the bedtime story keeps the
+   secret.
+4. **The night feeding.** Suggested: 12:30 AM on weeknights, none on weekends, 2:00 AM on Christmas Eve. A
+   2 AM feeding every night also fits the board, but catch-up after a power blip would go from hourly to every
+   90 minutes.
+5. **Weekends at the Whitlocks.** Suggested: yes, the blue house is down to its hall lamp from 6:55 to
+   11:05 PM on Fridays and Saturdays. The other choice is a weekend at home.
+6. **Christmas Eve church time.** Suggested: the service runs about 6:00 to 7:00 PM for the whole village, and
+   the blue house goes dark at 9:15 PM, after the cottage.
+7. **Idle look** (just powered up, daytime, lost): suggested June's one-pixel nightlight in the tower window.
 
-## Open questions
+## Timers
 
-- Everything above "Santa's visit": who is here, the rooms, the ordinary nights.
+`python scripts/season.py blue-house --dry-run` (2026-11-30): 59 of 64 timers, 139 of 250 presets, catch-up
+every 60 minutes.

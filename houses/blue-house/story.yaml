@@ -1,48 +1,384 @@
-# Timed scenes for this house's STORY.md.
-# Loaded onto the board for the season: python scripts/season.py <slug>
-# Preview without lights:            python scripts/show.py story <slug> --dry-run [--date 12-24]
+# Timed scenes for STORY.md. Loaded onto the board for the season by: python scripts/season.py blue-house
+# Preview: python scripts/show.py story blue-house --dry-run [--date 12-24 | --date weekend]
+# DRAFT for Colton (2026-11-30): the Marlowe family. Room names match village.yaml; pixel counts there are
+# placeholders until the house is measured. See houses/_template/story.yaml for the format.
 #
-# nightly: the scenes for every night of the season (village.yaml season.start..end)
-# weekend: optional, replaces nightly on weekend nights (village.yaml season.weekend_nights, default Fri + Sat)
-# dates:   MM-DD -> {name, scenes} replacing the nightly scenes that night (Christmas Eve, Christmas Day).
-#          A night belongs to the date it starts on. Santa's sweep (village.yaml season.santa) is added
-#          automatically on its night.
-#
-# idle:    optional, rooms -> looks shown when no story is playing (after a power-up, in the daytime).
-#          Default: how a weeknight ends, or a one-pixel nightlight if that is a dark house.
-#
-# at:    story clock, HH:MM. Past midnight keep counting ("24:30" = 12:30 AM). Scenes must be in order.
-#        A night's first scene can be `sunset` (or sunset+10, sunset-15 in minutes): the board works out
-#        the real sunset for its location (village.yaml season.latitude/longitude). Every other scene is a
-#        clock time, so bedtimes stay put while dusk moves through the season.
-# rooms: WLED segment name from village.yaml (or "all") -> a look, or {look: ..., bri: 0-255, color: [r,g,b,w]}
-#        Rooms a scene doesn't mention keep doing what they were doing.
-# fade:  seconds to fade into the scene (default 4)
-#
-# Looks (scripts/story.py): off, warm, dim, nightlight, lamp, candle, fireplace, moonlight, bright
+# Chimney rule (VILLAGE_STORY.md): the `chimney` pixel only ever shows a low fire glow here (bri 70 or less).
+# It goes bright only in Santa's visit, which the village adds. So no scene uses `all:` with a lit look:
+# that would light the chimney too.
 
-# PLACEHOLDER: this is the template story, not this building's story. Write STORY.md with Colton first,
-# then replace these scenes. Santa's part is in STORY.md "Santa's visit" and ../../VILLAGE_STORY.md.
 house: blue-house
+
+# When no story is playing (just powered up, daytime, outside the season): baby June's nightlight,
+# one pixel in the tower window over the front door.
+idle:
+  nursery: nightlight
+
+# Weeknights (Sun-Thu) of the season, except the dates below.
 nightly:
   - at: sunset
-    name: dusk
+    name: dusk, Clara starts supper and lights the hall lamp for Ben
+    fade: 8
     rooms:
-      all: warm
+      kitchen: warm
+      hall: {look: lamp, bri: 110}
+
+  - at: "17:40"
+    name: Ben is home, he lights the parlor fire
+    fade: 6
+    rooms:
+      hall: lamp
+      parlor: {look: fireplace, bri: 170}
+      chimney: {look: fireplace, bri: 60}
+
+  - at: "18:00"
+    name: supper in the kitchen
+    fade: 6
+    rooms:
+      hall: {look: lamp, bri: 90}
+
+  - at: "18:45"
+    name: Clara plays the piano in the bay window, Ben washes up
+    fade: 6
+    rooms:
+      parlor: lamp
+      kitchen: dim
+
+  - at: "19:15"
+    name: June's bath and bedtime
+    rooms:
+      kitchen: off
+      nursery: lamp
+
+  - at: "19:45"
+    name: June is asleep, nightlight on
+    fade: 10
+    rooms:
+      nursery: nightlight
+      parlor: fireplace
+
+  - at: "20:15"
+    name: Ben slips up to the attic workshop, Clara reads by the fire
+    fade: 6
+    rooms:
+      attic: {look: lamp, bri: 160}
+      parlor: {look: fireplace, bri: 150}
+      hall: off
+
+  - at: "21:30"
+    name: Clara banks the fire and goes up
+    fade: 15
+    rooms:
+      parlor: off
+      chimney: {look: fireplace, bri: 30}
+      bedroom: lamp
+
   - at: "22:00"
-    name: lights out
+    name: Clara asleep
+    fade: 10
     rooms:
-      all: off
+      bedroom: off
+
+  - at: "22:30"
+    name: Ben puts down his tools, the embers are out
+    fade: 15
+    rooms:
+      attic: off
+      chimney: off
+
+  # 12:30 AM, not later: a night that runs past 1 AM pushes the board's catch-up timers from hourly to
+  # every 90 minutes (64 timers per board). Checked with season.py --dry-run: 59 of 64 timers, hourly.
+  - at: "24:30"
+    name: half past midnight, June wakes and Clara rocks her
+    fade: 6
+    rooms:
+      nursery: {look: lamp, bri: 90}
+
+  - at: "24:50"
+    name: back to sleep
+    fade: 20
+    rooms:
+      nursery: nightlight
+
+# Friday and Saturday nights: the Marlowes are the neighbors who visit the Whitlocks (the Victorian's weekend
+# story has neighbors over from 7:00 to 11:00 PM). The blue house waits with one lamp in the hall.
+weekend:
+  - at: sunset
+    name: dusk, Clara starts supper and lights the hall lamp for Ben
+    fade: 8
+    rooms:
+      kitchen: warm
+      hall: {look: lamp, bri: 110}
+
+  - at: "17:40"
+    name: Ben is home, an early supper
+    fade: 6
+    rooms:
+      hall: lamp
+      parlor: {look: fireplace, bri: 150}
+      chimney: {look: fireplace, bri: 50}
+
+  - at: "18:30"
+    name: getting ready to go out, June bundled up
+    rooms:
+      kitchen: off
+      bedroom: lamp
+      nursery: lamp
+
+  - at: "18:55"
+    name: off to the Whitlocks, one lamp left in the hall
+    fade: 10
+    rooms:
+      bedroom: off
+      nursery: off
+      parlor: off
+      chimney: {look: fireplace, bri: 25}
+      hall: {look: lamp, bri: 90}
+
+  - at: "23:05"
+    name: home again through the snow
+    fade: 4
+    rooms:
+      hall: lamp
+      nursery: lamp
+      chimney: off
+
+  - at: "23:20"
+    name: June asleep in a minute, parents go up
+    fade: 10
+    rooms:
+      nursery: nightlight
+      hall: off
+      bedroom: lamp
+
+  - at: "23:50"
+    name: everyone asleep
+    fade: 10
+    rooms:
+      bedroom: off
 
 dates:
   "12-24":
     name: Christmas Eve
     scenes:
       - at: sunset
-        name: dusk
+        name: dusk, hall lamp lit, an early supper
+        fade: 8
         rooms:
-          all: warm
-      - at: "24:30"
-        name: lights out after Santa
+          kitchen: warm
+          hall: {look: lamp, bri: 110}
+      - at: "17:30"
+        name: dressing for church, June in her Christmas bonnet
         rooms:
-          all: off
+          kitchen: off
+          bedroom: lamp
+          nursery: lamp
+      - at: "17:50"
+        name: everyone at the church service, the house waits
+        fade: 10
+        rooms:
+          bedroom: off
+          nursery: off
+          hall: {look: lamp, bri: 70}
+      - at: "19:15"
+        name: home through the snow, fire lit
+        fade: 6
+        rooms:
+          hall: lamp
+          parlor: fireplace
+          chimney: {look: fireplace, bri: 70}
+      - at: "19:35"
+        name: June's first stocking is hung, Clara plays one carol
+        fade: 6
+        rooms:
+          parlor: bright
+          hall: {look: lamp, bri: 90}
+      - at: "20:15"
+        name: June to bed
+        rooms:
+          nursery: lamp
+          parlor: fireplace
+      - at: "20:30"
+        name: June asleep, Ben ties the bow on the cradle upstairs
+        fade: 10
+        rooms:
+          nursery: nightlight
+          attic: {look: lamp, bri: 160}
+      - at: "21:00"
+        name: the cradle is carried down and set by the tree
+        fade: 6
+        rooms:
+          attic: off
+          parlor: lamp
+      - at: "21:15"
+        name: early to bed, there goes the blue house
+        fade: 20
+        rooms:
+          parlor: off
+          hall: off
+          chimney: {look: fireplace, bri: 25}
+      - at: "23:30"
+        name: the hush, not a light in the house
+        fade: 30
+        rooms:
+          nursery: off
+          chimney: off
+      # Santa comes at midnight (village.yaml season.santa). Today that is the quick sweep; when the village
+      # visit in VILLAGE_STORY.md is built, this house is stop 4: a quick glow and a chimney flash.
+      - at: "24:10"
+        name: he was here, a soft Christmas glow and something by the door
+        fade: 20
+        rooms:
+          parlor: {look: warm, bri: 60}
+          hall: {look: lamp, bri: 50}
+          nursery: nightlight
+          chimney: {look: fireplace, bri: 30}
+      - at: "26:00"
+        name: 2 AM, June wakes, the first in the village to see what Santa left
+        fade: 6
+        rooms:
+          nursery: {look: lamp, bri: 90}
+      - at: "26:25"
+        name: back to sleep, the glow stays all night
+        fade: 20
+        rooms:
+          nursery: nightlight
+
+  "12-25":
+    name: Christmas Day
+    scenes:
+      - at: "06:30"
+        name: June wakes everyone, as usual
+        fade: 3
+        rooms:
+          nursery: lamp
+          bedroom: lamp
+          parlor: off
+          hall: off
+          chimney: off
+      - at: "06:45"
+        name: down to the tree, and what is that by the door?
+        fade: 4
+        rooms:
+          nursery: off
+          bedroom: off
+          hall: lamp
+          parlor: bright
+          chimney: {look: fireplace, bri: 60}
+      - at: "08:00"
+        name: Christmas breakfast
+        rooms:
+          kitchen: warm
+          hall: off
+      - at: "09:30"
+        name: daylight
+        fade: 30
+        rooms:
+          parlor: off
+          kitchen: off
+          chimney: off
+      - at: "15:50"
+        name: off to Christmas dinner at the Whitlocks, hall lamp left on
+        fade: 8
+        rooms:
+          hall: {look: lamp, bri: 90}
+      - at: "20:00"
+        name: home, June fast asleep on Ben's shoulder
+        rooms:
+          hall: lamp
+          nursery: lamp
+      - at: "20:15"
+        name: June in her new cradle, a last fire for two
+        fade: 10
+        rooms:
+          nursery: nightlight
+          hall: off
+          parlor: {look: fireplace, bri: 150}
+          chimney: {look: fireplace, bri: 50}
+      - at: "21:30"
+        name: parents go up
+        fade: 15
+        rooms:
+          parlor: off
+          chimney: {look: fireplace, bri: 25}
+          bedroom: lamp
+      - at: "22:00"
+        name: everyone asleep
+        fade: 10
+        rooms:
+          bedroom: off
+          chimney: off
+
+  "12-31":
+    name: New Year's Eve
+    scenes:
+      - at: sunset
+        name: dusk, Clara starts supper and lights the hall lamp
+        fade: 8
+        rooms:
+          kitchen: warm
+          hall: {look: lamp, bri: 110}
+      - at: "17:40"
+        name: Ben is home, fire lit
+        fade: 6
+        rooms:
+          hall: lamp
+          parlor: fireplace
+          chimney: {look: fireplace, bri: 60}
+      - at: "18:45"
+        name: piano and singing, June claps along
+        fade: 6
+        rooms:
+          parlor: bright
+          kitchen: off
+          hall: {look: lamp, bri: 90}
+      - at: "19:30"
+        name: June to bed
+        rooms:
+          nursery: lamp
+      - at: "19:50"
+        name: June asleep, her parents mean to see midnight this year
+        fade: 10
+        rooms:
+          nursery: nightlight
+          parlor: fireplace
+          hall: off
+      - at: "22:30"
+        name: they fall asleep by the fire
+        fade: 30
+        rooms:
+          parlor: {look: fireplace, bri: 90}
+          chimney: {look: fireplace, bri: 35}
+      - at: "23:55"
+        name: June wakes them just in time
+        fade: 3
+        rooms:
+          nursery: lamp
+          parlor: fireplace
+      - at: "24:00"
+        name: Happy New Year! all three at the tower window
+        fade: 0
+        rooms:
+          nursery: bright
+          bedroom: bright
+          attic: bright
+          parlor: bright
+          hall: bright
+          kitchen: bright
+      - at: "24:02"
+        name: one more look at the fireworks
+        fade: 6
+        rooms:
+          nursery: lamp
+          bedroom: off
+          attic: off
+          hall: off
+          kitchen: off
+          parlor: {look: fireplace, bri: 90}
+      - at: "24:20"
+        name: everyone asleep
+        fade: 15
+        rooms:
+          nursery: nightlight
+          parlor: off
+          chimney: off
