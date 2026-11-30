@@ -118,8 +118,8 @@ Only two trains: the station rests.
 | 7:00 AM | The stationmaster is up, stove lit | Dormer lamp, stove flicker, lantern |
 | 9:30 AM | Daylight, no trains this morning | Lantern only, low |
 | 4:05 / 4:10 / 4:18 PM | **The afternoon train**, with the cottage grandchildren on it | Green, bright, then dark again |
-| 4:45 PM | Dusk, Christmas dinner upstairs | Dormer candle, lantern |
-| 6:50 PM | He comes down and opens up for the evening train | Ticket lamp, waiting room warm |
+| 4:50 PM | Dusk. He walks over to the general store: Christmas dinner at the Calloways' table, with the village's other single folks (5:00 to about 6:45) | Station dark, lantern only |
+| 6:50 PM | Back from dinner, he opens up for the evening train | Ticket lamp, waiting room warm |
 | 7:05 / 7:10 / 7:20 PM | **The 7:10 takes the visitors home**, goodbyes on the platform | Green, bright, settle |
 | 8:00 PM | He goes up early | Dormer warm |
 | 9:00 PM | Stationmaster asleep | Lantern only, low |
@@ -150,6 +150,8 @@ Only two trains: the station rests.
 - The cottage's grandchildren come up from the Christmas afternoon train (in at 4:10 PM, at the cottage 4:30).
 - Ben Marlowe from the blue house, a bookkeeper, rides the 5:40 home on weeknights. The blue house has him
   at his door at 5:40 PM, the minute the train pulls in; one of the two could move a few minutes.
+- On Christmas Day Elias eats dinner above the general store with the Calloways, Silas Tuttle, Mr. Finch and
+  Mr. Gimble (Colton, 2026-11-30). The station is dark except the lantern from 4:50 to 6:50 PM.
 - The 9:30 night mail is what the general store's post office sorts the next morning.
 - The station never uses red and gold (that means Santa is inside) and never goes colorful (only the toy shoppe
   does). Its one color is the green signal.

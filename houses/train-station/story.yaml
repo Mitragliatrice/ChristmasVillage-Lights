@@ -367,13 +367,16 @@ dates:
           waiting: off
           ticket: off
           lantern: {look: lamp, bri: 130, color: [255, 120, 0, 80]}
-      - at: "16:45"
-        name: dusk, Christmas dinner upstairs
+      - at: "16:50"
+        name: dusk, he walks over to the Calloways' for Christmas dinner, the station is dark but the lantern
         fade: 8
         rooms:
-          signal: {look: candle, bri: 160}
+          signal: off
+          waiting: off
+          ticket: off
+          lantern: {look: lamp, bri: 130, color: [255, 120, 0, 80]}
       - at: "18:50"
-        name: he comes down and opens up for the one train of the day
+        name: back from dinner, he opens up for the evening train
         fade: 6
         rooms:
           signal: off
