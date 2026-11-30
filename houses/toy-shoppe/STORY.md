@@ -18,7 +18,7 @@ of the front, a "Toy Shoppe" sign over brown double doors, and a yellow-shuttere
 
 ## Who lives and works here
 
-**Mr. Pennywhistle, the toymaker.** He has kept the shop longer than anyone in the village can remember, and he
+**Mr. Gimble, the toymaker.** He has kept the shop longer than anyone in the village can remember, and he
 lives in the back room behind it: a workbench, a cot, and an iron stove whose pipe runs up the big red chimney.
 He sells toys in the front all day and builds them in the back all evening.
 
@@ -96,14 +96,13 @@ The busiest day of the year, and the one night the toymaker does not go to bed.
 | 9:30 PM | He lets the stove go out, the one night of the year he does | Chimney fades to dark, back room low |
 | 10:00 PM | Lamp out. He waits in the dark | Back room dark, window nightlight |
 | 10:30 PM | Ready for the hush (it begins at 10:40) | The shop is completely dark, nightlight too |
-| 12:00 AM | **Santa's visit** (below) | Dark, then the brightest minute of the year, then a soft glow |
+| 12:02:25 AM | **Santa's visit** (below) | Dark, then the brightest minute of the year, then a soft glow |
 | After | A soft Christmas glow | Display window and shop in soft red-gold all night, a low glow in the chimney |
 
 The eight o'clock minute does not happen tonight. The toys are saving it.
 
-The village-wide visit is not built yet, so `story.yaml` carries a stand-in on whole minutes (Santa lands at
-12:02, the magic at 12:03, up the chimney at 12:04, the glow from 12:05) plus the real second-by-second shape
-in `santa_visit` for when it is built. The old flash sweep still runs at midnight.
+Santa's visit is written as real scenes in `story.yaml`, marked `santa: true`, in this shop's slot of the
+midnight timetable in `VILLAGE_STORY.md`: 12:02:25 to 12:03:25 AM. The old flash sweep is left out here.
 
 ## Christmas Day
 
@@ -173,23 +172,24 @@ If this building's story changes any of this, change its part in `VILLAGE_STORY.
 
 ### The visit, second by second (proposed)
 
-About 60 seconds, `santa_visit` in `story.yaml`. It starts from a completely dark shop.
+Sixty seconds, from 12:02:25 AM. It starts from a completely dark shop. Sixty seconds is enough for the build
+and the peak; no extra time is needed.
 
-| Seconds | What happens | What the lights do |
+| Time (12:..) | What happens | What the lights do |
 |---|---|---|
-| 0 | Santa lands by the big red chimney | The chimney lights red and gold. Nothing else |
-| 5 | Down he goes. His bag opens in the workshop | Back room red and gold |
-| 12 | The two of them get to work | Back room starts pulsing through colors, the chimney follows |
-| 22 | The magic spills into the shop | Shop pulses, the toys in the window start to twinkle |
-| 32 | Wheels on trains, bows tying themselves | Fast colored sparkle everywhere, the board at full brightness |
-| 44 | Every color there is | Racing rainbow in every window, color pouring out of the chimney. The brightest moment of the show |
-| 52 | The bag is full | Everything swells to bright gold-white |
-| 56 | Up the chimney | Windows drop to a soft glow, the chimney flares |
-| 60 | He is gone | Soft red-gold glow in the windows, a low glow in the chimney, all night |
+| 02:25 | Santa lands by the big red chimney | The chimney lights gold. Nothing else |
+| 02:30 | Down he goes. His bag opens in the workshop | Back room red |
+| 02:35 | The two of them get to work | Back room starts pulsing through colors, the chimney follows |
+| 02:45 | The magic spills into the shop | Shop pulses, the toys in the window start to twinkle |
+| 02:55 | Wheels on trains, bows tying themselves | Fast colored sparkle everywhere |
+| 03:06 | Every color there is | Racing rainbow in every window, color pouring out of the chimney. The brightest moment of the show |
+| 03:15 | The bag is full | Everything swells to gold |
+| 03:19 | Up the chimney | Windows drop to a soft glow, the chimney flares |
+| 03:24 | He is gone | Soft red-gold glow in the windows, a low glow in the chimney, all night |
 
 ### Proposed additions to the bedtime story (not yet in `VILLAGE_STORY.md`)
 
-- Part 2, as the village goes to bed: "At the toy shoppe, old Mr. Pennywhistle does a funny thing. He lets his
+- Part 2, as the village goes to bed: "At the toy shoppe, old Mr. Gimble does a funny thing. He lets his
   stove go out. On the coldest night of the year! I wonder why."
 - Part 8, first line: "Remember the cold stove? Here's why."
 
@@ -197,7 +197,7 @@ About 60 seconds, `santa_visit` in `story.yaml`. It starts from a completely dar
 
 Suggested answers are what the draft already does.
 
-1. **The toymaker.** Is "Mr. Pennywhistle", living alone in the back room, right? *Suggested: yes.*
+1. **The toymaker.** Is "Mr. Gimble", living alone in the back room, right? *Suggested: yes.*
 2. **Zones.** Four zones: display window, shop floor, back workshop, chimney (about 7 pixels). Does the
    building have a back or left side window that a back room could show through? *Suggested: keep four; if
    there is no window for it, the workshop simply glows out the back.*
@@ -214,8 +214,8 @@ Suggested answers are what the draft already does.
 ## Notes for the build
 
 - "The brightest point of the show" needs the whole board at full brightness for those seconds. Scenes cannot
-  change board brightness today, so the stand-in runs at the normal level; the visit build needs that
-  (`master: 255` in `santa_visit`).
+  change board brightness today, so the magic runs at the board's normal level (about 35%). Worth adding to
+  the shared scripts before Christmas Eve.
 - Seven RGBW pixels at full color can ask for more than the placeholder 500 mA limit. Set it when the charger
   is chosen.
 - The magic looks use the WLED effects Colorloop, Rainbow and Colortwinkles (names and ids checked against the

@@ -1,6 +1,6 @@
 # Timed scenes for STORY.md. Loaded onto the board for the season by: python scripts/season.py toy-shoppe
 # Preview: python scripts/show.py story toy-shoppe --dry-run [--date 12-24 | --date weekend]
-# DRAFT for Colton (2026-11-30): Mr. Pennywhistle the toymaker. Zones and pixel counts are proposals
+# DRAFT for Colton (2026-11-30): Mr. Gimble the toymaker. Zones and pixel counts are proposals
 # (village.yaml), brightness and colors are guesses until the bench test.
 # See houses/_template/story.yaml for the format.
 
@@ -14,7 +14,6 @@ _looks:
   stove_low: &stove_low {look: fireplace, bri: 50}            # chimney: the stove ticking over
   stove_up: &stove_up {look: fireplace, bri: 100}             # chimney: the stove stoked. Never brighter all month
   toys_awake: &toys_awake {look: bright, effect: Colortwinkles, bri: 70, sx: 60, ix: 200}   # faint colored twinkle
-  santa_glow: &santa_glow {look: candle, bri: 255, color: [255, 60, 0, 40]}                 # red and gold: Santa is inside
   magic_swirl: &magic_swirl {look: bright, effect: Colorloop, bri: 255, sx: 200, ix: 255}   # the whole room pulsing through every color
   magic_rainbow: &magic_rainbow {look: bright, effect: Rainbow, bri: 255, sx: 220, ix: 128} # every pixel a different racing color
   magic_sparkle: &magic_sparkle {look: bright, effect: Colortwinkles, bri: 255, sx: 255, ix: 255}  # fast colored sparkle
@@ -213,37 +212,83 @@ dates:
         rooms:
           all: off
 
-      # Santa's visit. STAND-IN at whole minutes until the village-wide visit is built; the real timing
-      # is `santa_visit` at the bottom of this file. The old sweep (village.yaml season.santa) still
-      # flashes every building at midnight.
-      - at: "24:02"
+      # Santa's visit: stop 5, 12:02:25 to 12:03:25 AM in the midnight timetable (VILLAGE_STORY.md).
+      # Scenes marked `santa: true` are Santa at this shop: the chimney may go bright, and season.py leaves
+      # out the old flash sweep. It starts from a completely dark shop.
+      - at: "24:02:25"
         name: Santa lands by the big red chimney
-        fade: 2
+        santa: true
+        fade: 1.5
         rooms:
-          chimney: *santa_glow
-          workshop: *santa_glow
+          chimney: {look: santa_gold, bri: 255}
 
-      - at: "24:03"
-        name: the magic. Every color there is
-        fade: 5
+      - at: "24:02:30"
+        name: down he goes, his bag opens in the workshop
+        santa: true
+        fade: 1.5
+        rooms:
+          workshop: santa_red
+          chimney: {look: santa_gold, bri: 120}
+
+      - at: "24:02:35"
+        name: the two of them get to work
+        santa: true
+        fade: 4
         rooms:
           workshop: *magic_swirl
-          shop: *magic_rainbow
+          chimney: {look: bright, effect: Colorloop, bri: 160, sx: 120}
+
+      - at: "24:02:45"
+        name: the magic spills into the shop
+        santa: true
+        fade: 3
+        rooms:
+          shop: *magic_swirl
+          display: *toys_awake
+
+      - at: "24:02:55"
+        name: wheels on trains, bows tying themselves
+        santa: true
+        fade: 2
+        rooms:
           display: *magic_sparkle
+          shop: *magic_rainbow
+          workshop: *magic_sparkle
           chimney: *magic_swirl
 
-      - at: "24:04"
-        name: the bag is full, up the chimney he goes
-        fade: 2
-        rooms:          # the chimney is named on purpose: it flares as he leaves
-          display: bright
-          shop: bright
-          workshop: bright
-          chimney: bright
+      - at: "24:03:06"
+        name: every color there is, color pours out of the chimney
+        santa: true
+        fade: 1
+        rooms:
+          display: *magic_rainbow
+          shop: *magic_rainbow
+          workshop: *magic_rainbow
+          chimney: *magic_swirl
 
-      - at: "24:05"
+      - at: "24:03:15"
+        name: the bag is full
+        santa: true
+        fade: 1
+        rooms:
+          display: santa_gold
+          shop: santa_gold
+          workshop: bright
+          chimney: santa_gold
+
+      - at: "24:03:19"
+        name: up the chimney
+        santa: true
+        fade: 1
+        rooms:
+          display: *christmas_glow
+          shop: *christmas_glow
+          workshop: off
+          chimney: bright         # the flare as he leaves
+
+      - at: "24:03:24"
         name: a soft Christmas glow for the rest of the night
-        fade: 15
+        fade: 6
         rooms:
           display: *christmas_glow
           shop: *christmas_glow
@@ -391,23 +436,3 @@ dates:
         rooms:
           chimney: off
           display: nightlight
-
-# Santa's visit, this building's part (stop 5 of 9, part 8 of VILLAGE_STORY.md, about 60 seconds).
-# NOT LOADED YET: the village-wide visit is not built, and scenes can only start on whole minutes.
-# This is the shape the visit should have here, in seconds from the moment Santa reaches the shop.
-# `master: 255` means the whole board at full brightness: this is the brightest point of the show.
-santa_visit:
-  - {t: 0, name: Santa lands by the big red chimney, rooms: {chimney: *santa_glow}}
-  - {t: 5, name: down he goes. His bag opens in the workshop, rooms: {workshop: *santa_glow}}
-  - {t: 12, name: the two of them get to work, fade: 4,
-     rooms: {workshop: *magic_swirl, chimney: {look: bright, effect: Colorloop, bri: 160, sx: 120}}}
-  - {t: 22, name: the magic spills into the shop, fade: 3, rooms: {shop: *magic_swirl, display: *toys_awake}}
-  - {t: 32, name: "wheels on trains, bows tying themselves", fade: 2, master: 255,
-     rooms: {display: *magic_sparkle, shop: *magic_rainbow, workshop: *magic_sparkle, chimney: *magic_swirl}}
-  - {t: 44, name: "every color there is, color pours out of the chimney", fade: 1, master: 255,
-     rooms: {display: *magic_rainbow, shop: *magic_rainbow, workshop: *magic_rainbow, chimney: *magic_swirl}}
-  - {t: 52, name: the bag is full, fade: 1, master: 255,
-     rooms: {display: bright, shop: bright, workshop: bright, chimney: bright}}
-  - {t: 56, name: up the chimney, fade: 1, rooms: {display: *christmas_glow, shop: *christmas_glow, workshop: off, chimney: bright}}
-  - {t: 60, name: a soft glow is left behind, fade: 6,
-     rooms: {display: *christmas_glow, shop: *christmas_glow, workshop: off, chimney: *stove_low}}
