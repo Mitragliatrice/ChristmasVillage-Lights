@@ -151,13 +151,13 @@ dates:
     name: Christmas Eve
     scenes:
       # The library closed at 4 and Miss Pennyfeather is at the church (VILLAGE_STORY.md: houses dim during
-      # the service). The service time is not settled village-wide; 19:15 is "people walk home".
+      # the service). The service is 5:30 to 6:30 PM (proposed in houses/church/STORY.md), so she is home by 6:45.
       - at: sunset
         name: closed early, only the door lamp while she is at church
         fade: 8
         rooms:
           desk: {look: lamp, bri: 90}
-      - at: "19:15"
+      - at: "18:45"
         name: home from the service
         fade: 6
         rooms:

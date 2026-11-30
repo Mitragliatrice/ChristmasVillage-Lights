@@ -88,7 +88,7 @@ before bed, she makes a gap on the children's shelf exactly one book wide. She h
 | Story time | Scene | What the windows show |
 |---|---|---|
 | Sunset | Closed early, she is at church | Only the desk lamp, low |
-| 7:15 PM | Home from the service | Upstairs lamp |
+| 6:45 PM | Home from the service | Upstairs lamp |
 | 7:45 PM | She makes the gap on the children's shelf | Children's corner lamp, desk lamp |
 | 8:15 PM | Lamps out downstairs, up to bed early | Children's corner dark, desk one low pixel, upstairs candle |
 | 9:15 PM | No extra chapter tonight | Upstairs dark |
@@ -96,7 +96,8 @@ before bed, she makes a gap on the children's shelf exactly one book wide. She h
 | 12:00 AM | **Santa's visit** (the village event; this is stop 7) | A quick red and gold glow |
 | 12:10 AM | One new book on the shelf | Children's corner, one low pixel, until morning |
 
-The 7:15 PM "home from the service" depends on the church service time, which is not settled village-wide.
+The church bell calls everyone at sunset and the service runs 5:30 to 6:30 PM (proposed in
+`houses/church/STORY.md`), so she is home by 6:45 PM.
 
 ## Christmas Day
 
@@ -185,5 +186,3 @@ If this building's story changes any of this, change its part in `VILLAGE_STORY.
    Victorian? *Suggested: yes, it costs no lights and ties two buildings together.*
 7. **The gap on the shelf** and the bedtime story line above. *Suggested: add it.*
 8. **Green desk lamp.** *Suggested: try it at the bench test, decide by eye.*
-9. **Church service time** on Christmas Eve. This draft assumes people walk home about 7:15 PM.
-   *Suggested: service 6:00 to 7:00 PM, the same for every building.*
