@@ -207,7 +207,9 @@ Colton said he is happy with the draft and its suggested answers.
 
 ## Still to check on the real barn
 
-These are facts about the ceramic, so they wait until Colton looks at it. The story assumes yes and no.
+Colton is building the lights one building at a time (2026-11-30). When he gets to the farm he will bring
+better photos, measurements and the lighting specs, and the zones, pixel counts, brightness and colors here get
+finalized then. Until then they are proposals from one front photo. The story assumes yes and no to these:
 
 1. **Do the cupola louvers and the silo window let light through** (open slots, or thin enough to glow)? If
    either is solid, that zone is dropped and its scenes go to the stalls.
