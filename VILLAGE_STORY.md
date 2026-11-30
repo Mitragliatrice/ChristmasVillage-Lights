@@ -45,6 +45,11 @@ The route is an ordered list, and Colton may reorder it to match how the village
 
 - On Christmas Eve nearly everybody is at the **church** first. Houses are dim during the service and warm up
   when people walk home. Even the farmer goes.
+- **Christmas Eve service time (proposed 2026-11-30 in `houses/church/STORY.md`, not yet confirmed by Colton):**
+  the church bell calls everyone at sunset (about 5:05 PM), the service runs **5:30 to 6:30 PM**, and everyone
+  walks home at 6:30. Houses are dim from sunset to 6:30 PM and warm up after. The church locks at 8:30 PM and
+  shows its hush look (belfry only, low) from 10:40 PM, so no building should be brighter than a nightlight
+  after that. On Christmas Day the morning service is 9:30 to 10:45 AM.
 - The **toy shoppe** and the **general store** stay open late for last-minute shoppers, then close.
 - Bedtime is early. The houses go dark one at a time (the cottage, then the blue house) until only
   nightlights are left.
