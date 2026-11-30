@@ -146,6 +146,8 @@ Only two trains: the station rests.
 - On Christmas Eve the special arrives at 5:15 PM, before the church service (5:30 to 6:30 PM), and the station
   stays low during it. It is fully dark from 10:35 PM, five minutes before the hush begins at 10:40.
 - The cottage's grandchildren come up from the Christmas afternoon train (in at 4:10 PM, at the cottage 4:30).
+- Ben Marlowe from the blue house, a bookkeeper, rides the 5:40 home on weeknights. The blue house has him
+  at his door at 5:40 PM, the minute the train pulls in; one of the two could move a few minutes.
 - The 9:30 night mail is what the general store's post office sorts the next morning.
 - The station never uses red and gold (that means Santa is inside) and never goes colorful (only the toy shoppe
   does). Its one color is the green signal.
