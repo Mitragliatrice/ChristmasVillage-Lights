@@ -112,7 +112,7 @@ Upstairs: one bedroom behind each gable.
 | Right bedroom | upper | right front gable window + right-side gable window (pixel 8 on the right wing) | `bed_right` |
 | Turret | both levels | lower and upper turret windows (pixels on the left wing) | `turret` |
 
-**Baffles: 2, both upstairs only** (Colton, 2026-11-28), at x 43.3 and x 76.6 (x from the card's left edge,
+**Baffles: 2, both upstairs only** (Colton, 2026-11-28), at x 41.3 and x 74.6 (x from the card's left edge,
 physical mm), standing on the floor shelf. They split the three bedrooms. **Downstairs has no baffle:** the
 family and dining rooms share one lighting look. They stay two WLED segments (free), so a script can still
 drive them apart, but they'll blend. The turret needs no baffle: it's its own pocket behind the passage.
@@ -122,7 +122,7 @@ Both baffles sit halfway between two pixels, so the baffle notch never lands on 
 **Floor shelf at z 62** (Colton, 2026-11-28), ~55 mm deep (the panel now stands 10 mm forward). Assembly (chosen 2026-11-28):
 
 - The shelf and both baffles are **flat prints** (white / black / white, like PLAN's baffles).
-- The two baffles **stand on the shelf**: each has a short slot in its bottom edge that drops over the shelf.
+- The two baffles **stand on the shelf**: tabs on each baffle's bottom edge drop into slots in the shelf.
 - The shelf-and-baffles unit then **slides down the panel from the top** as one piece. The baffles' half-dovetail
   tongues ride in the panel's vertical rails (as in PLAN), and the shelf comes to rest on two small ledges on
   the panel front at z 62. The half-dovetails stay (PLAN): they stop the cross pulling away from the panel. The
@@ -131,8 +131,12 @@ Both baffles sit halfway between two pixels, so the baffle notch never lands on 
   and a root fillet on the rails, as in PLAN.
 - The shelf's back edge has a notch where it passes the upper strip row and the riser.
 
-It can't seal against the front wall (it has to fit through the opening), so it blocks most of the light
-between floors, not all.
+**Gaps around the shelf and baffles.** The rigid shelf covers only about 116 x 55 mm of an inside that is
+roughly 165 x 105 (estimate from the rim widths). With ~25 mm open at the front wall, the downstairs row
+(z 34) can shine under the shelf edge onto the front wall up to about z 75, the bottom of the gable windows
+(z 72 to 89). The parts are printed plain, with no foam channels (Colton, 2026-11-28). If the bleed shows on
+the real house, glue 2 mm black craft foam to the shelf's front and side edges and the baffles' front and
+top edges (~20 mm, trimmed to fit), and note it here.
 
 ## Pixel map (from the fit card, 17 pixels)
 
@@ -157,62 +161,82 @@ back toward the back wall, so its face looks sideways and a little forward. The 
 flat center and **wraps around each corner onto the wing**, one continuous piece per floor:
 
 - Wrapping a vertical corner bends the strip across its flat width, which is its easy direction (not a
-  fold, so no cracked traces). The corners get a ~4 mm radius and no pixel or solder pad sits on a bend.
-- Strip pitch is 16.7 mm, so the wing pixel lands ~8 mm past the corner. Each wing is ~14 mm long, angled
+  fold, so no cracked traces). The corners get a ~4 mm radius to start (a house parameter: test it on a strip scrap when the strip
+  arrives, and open it up to ~6 mm if the strip resists).
+- Strip pitch is 16.7 mm, so the wing pixel lands ~8 mm past the corner. Each wing is ~15 mm long, angled
   ~45 degrees back, and stays inside the opening.
 - No separate side walls, so nothing casts a shadow across the side windows, and the side pixels need no
   extra solder joints.
 
 **Strip:** row 1 is one 8-pixel piece (left wing + 6 on the flat + right wing), row 2 is one 7-pixel piece
 (right wing + 6 on the flat; it stops at the left corner because there's no upstairs window on the left
-side). Flat pixels at x 18.3 to 101.6 (16.7 mm pitch), row 1 at z 34, row 2 at z 80. Board pocket at the
+side). Flat pixels at x 16.3 to 99.6 (16.7 mm pitch), row 1 at z 34, row 2 at z 80. (The grid sits 2 mm left of
+the card marks, 2026-11-28, so both corner bends land about 6 mm from the nearest pixel and each wing pixel
+sits ~4 mm in from the wing's end. The gable windows are then ~2 mm off-center, inside the fit play.) The left
+wing is only as tall as row 1 (top at ~40.5), since row 2 doesn't use it. Board pocket at the
 lower left of the back face. Row 1 runs left to right, the 3-wire riser goes up behind the right wing,
 row 2 runs right to left, and the two **turret post** pixels end the chain.
 
 | Pixel # (0-based) | x | Location | WLED segment |
 |---|---|---|---|
 | 0 | left wing | row 1, faces the left-side six-pane window | `family` |
-| 1 | 18.3 | row 1, on the bay | `family` |
-| 2 | 35.0 | row 1, between bay and door | `family` |
-| 3, 4 | 51.6, 68.3 | row 1, either side of the door center | `family` |
-| 5, 6 | 85.0, 101.6 | row 1, behind the solid front panels (room fill) | `dining` |
+| 1 | 16.3 | row 1, on the bay | `family` |
+| 2 | 33.0 | row 1, between bay and door | `family` |
+| 3, 4 | 49.6, 66.3 | row 1, either side of the door center | `family` |
+| 5, 6 | 83.0, 99.6 | row 1, behind the solid front panels (room fill) | `dining` |
 | 7 | right wing | row 1, faces the right-side bay window | `dining` |
 | 8 | right wing | row 2, faces the right-side gable window | `bed_right` |
-| 9 | 101.6 | row 2, on the R gable | `bed_right` |
-| 10 | 85.0 | row 2 | `bed_right` |
-| 11, 12 | 68.3, 51.6 | row 2, either side of the C gable center | `bed_center` |
-| 13 | 35.0 | row 2 | `bed_left` |
-| 14 | 18.3 | row 2, on the L gable | `bed_left` |
-| 15 | turret post | single pixel, z ~45, lower windows | `turret` |
+| 9 | 99.6 | row 2, on the R gable | `bed_right` |
+| 10 | 83.0 | row 2 | `bed_right` |
+| 11, 12 | 66.3, 49.6 | row 2, either side of the C gable center | `bed_center` |
+| 13 | 33.0 | row 2 | `bed_left` |
+| 14 | 16.3 | row 2, on the L gable | `bed_left` |
+| 15 | turret post | single pixel, z ~47, lower windows | `turret` |
 | 16 | turret post | single pixel, z ~85, upper windows | `turret` |
 
 **Turret post:** PLAN's approach, single cut pixels in the lib's single-pixel holder on a post. The post
 stands at the back-left corner, behind the left wing, and reaches the turret passage in the left inside
 wall (pencil test, Colton 2026-11-28, `photos/turret-pencil-test.jpg`). One pixel per window level. Exact
 height and reach get settled on the first fit print.
+Each turret pixel sits in a **hood** aimed into the turret passage, so "only the turret lamp is lit" doesn't
+also glow the family room and the left bedroom. **The hood must stay inside the opening footprint** (nothing
+past x -2.75): a rigid 15 mm tube pointing left would stick out ~12 mm and the house couldn't be lowered over
+it. So the pixel is set back in a pocket whose walls are the hood, as deep as fits (aim for 6 mm or more),
+not a tube that projects outward.
 
 **Back face routing** (see the third drawing in `layout.svg`; all recesses, since the panel prints
 back-face down):
 
-- **XIAO pocket** at the lower left (seen from the front), USB-C pointing down. The right-angle USB-C plug
-  sits in the ~10 mm gap between the panel and the back wall, and a strain-relief slot at the bottom edge
-  holds the cable where it leaves.
+- **XIAO pocket** at the lower left (seen from the front), with **USB-C pointing sideways toward the middle
+  of the panel**, not down (changed 2026-11-28: at this height a plug pointing down hits the platform). The
+  plug lies flat along the back face in the ~10 mm gap behind the panel (a plug is ~7 mm thick), so a
+  straight or a right-angle plug both work. The cable then drops to the platform's channel, with a
+  strain-relief clip on the back face where it turns.
 - **Shifter slot** (~13 x 10 mm) right next to it, toward the left wing.
 - **Three grooves** (`+`, `D`, `-`, STANDARDS.md order) from the XIAO through the shifter to a chamfered
   pass-through behind pixel 0 on the left wing. The D groove widens after the shifter to hold the 330 ohm
   resistor. The leads are only a few cm long, as PLAN wants.
 - **Riser:** three grooves up the back of the right wing, from row 1's end to row 2's start.
 - **Turret wires:** three grooves from row 2's end (left corner) over to the turret post.
-- **Antenna:** the patch sits in its own recess on the back face, upper middle, facing the back wall, with
+- **Antenna:** the patch sits in its own recess on the back face, in the middle between the two rows
+  (the panel is only 98 tall now), facing the back wall, with
   its own U.FL cable channel up from the XIAO, away from the data grooves (left) and the riser (right).
   (PLAN changed 2026-11-28: was a tab off the side edge, which won't fit through the opening.)
-- **Label** "Victorian" debossed in the middle (the PLAN standard: ~0.6 mm deep, 5 to 6 mm letters, painted white in the slicer). Loose parts (baffles, shelf) get the short tag `VIC`.
+- **Label** "Victorian" debossed along the top edge, above row 2's grooves (the PLAN standard: ~0.6 mm deep, 5 to 6 mm letters, painted white in the slicer). Loose parts (baffles, shelf) get the short tag `VIC`.
 
 **Panel stands upright, no lean** (Colton, 2026-11-28). The back wall leans into the house going up, so
 the panel doesn't hug it. It stands vertical, ~10 mm forward of the back lip (wings angle back to the lip), as tall as it needs to be.
-Checked (Colton, 2026-11-28): standing straight up from the back lip of the opening,
-a panel as tall as the fit card (113.5 mm) fits fine. The card
-had a little play left and right, so ~116 mm wide fits.
+**Height (Colton's ruler, 2026-11-28):** the ceiling is about **100 mm** above the table just above the back
+lip, and about 110 to 115 mm at 50 mm forward of it. At the panel (10 mm forward) that is ~102, so the
+**panel is 98 mm tall**. This replaces the earlier 113.5 from the upright card test (the card must have leaned
+forward into the taller part). Row 2 at z 80 only needs the panel to reach ~90. The card had a little play
+left and right, so ~116 mm wide fits. The upstairs baffles follow the ceiling slope (about 97 at the panel,
+rising to ~109 at 50 mm forward).
+
+**Base: a full platform** (Colton, 2026-11-28), not an L-foot. A thin white plate runs forward from the
+panel's foot and fills most of the opening (~116 x 67). It keeps the panel from tipping, bounces light, and
+its edges carry small bumpers that center the module in the opening. A channel on its underside leads the
+USB cable out toward the back.
 
 **Card position:** the x values assume the card sat centered in the opening (about 2.75 mm clear each side).
 If it sat hard against one side, everything shifts by that much.
@@ -231,9 +255,24 @@ If it sat hard against one side, everything shifts by that much.
    window only (photos 2026-11-28). Caliper pass still needs its exact heights and how far back it sits.
 4. **Right-side gable window:** is it part of the right front bedroom, or a separate room? Assumed part of
    the right bedroom (you said three upstairs bedrooms).
-5. **Floor shelf?** Only if bleed between floors looks bad on the first test (see Room plan).
+5. ~~**Floor shelf?**~~ Decided: shelf at z 62 (see Room plan).
 6. **Interior obstructions:** the bottom-depth photo shows a block near the top edge of the opening and
    raised shapes at the far end. Need to know what and how far they stick into the module's space.
+
+## To check on a lit cardboard mockup or the first fit print
+
+From the plan review (2026-11-28). Not decided yet, just things to look at:
+
+1. **Hot spots:** the pixels face the windows directly. If they show as bright dots, aim them at a white
+   surface or add a diffuser.
+2. **Gaps past the shelf and baffles:** does light bleed between floors or bedrooms? If so, glue on foam (see Room plan).
+3. **Locating the module:** the house is lowered on blind with ~3 mm of play each way. Small bumpers on the
+   foot against the rim's inner edge would center it.
+4. **Strip hold-down:** the channels should grip the strip (adhesive fails in attic heat), with a clip at
+   each wing end. Check with a real scrap that both corner bends land between LEDs.
+5. **Antenna lead length:** measure it before fixing the recess position (XIAO lower left, patch in the middle).
+6. **Dim scenes:** nightlight levels have few brightness steps. One pixel at a moderate level looks smoother
+   than a whole room at minimum.
 
 ## Wiring
 

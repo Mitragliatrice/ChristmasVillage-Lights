@@ -66,7 +66,11 @@ Decided in the planning conversation on 2026-11-27. Each item says what we chose
 - Backs of houses are the dark side. Back windows are not lit individually. **Light leaking out the back is
   fine** (decided 2026-11-28 on the Victorian, whose back is fully windowed); only bleed between rooms on the
   front matters.
-- **L-foot** keeps the panel standing (not a full base plate).
+- **Base:** an **L-foot** keeps the panel standing by default. **A house can choose a full platform instead**
+  (Colton, 2026-11-28, on the Victorian): a thin plate running forward from the panel's foot that fills most
+  of the bottom opening. It keeps the tall panel from tipping, gives the module a white floor to bounce
+  light, carries locating bumpers that center the module in the opening, and has a channel for the USB
+  cable. It still has to pass through the opening. Changed from "not a full base plate".
 - **Floor shelf (optional, per house):** a horizontal shelf sticking straight out of the panel front at the
   floor line, printed as part of the panel (grows straight up from the bed, no supports). Upper-floor baffles
   sit on it, the riser passes through a notch at one end. It must fit through the opening like everything
@@ -84,13 +88,16 @@ Decided in the planning conversation on 2026-11-27. Each item says what we chose
   - Same treatment up the riser and to turret pixels.
   - Chamfered pass-through holes front to back, gentle bends only, strain-relief clamp at the USB-C exit.
   - Antenna cable gets its own channel, on the opposite side from the data wire.
-- **Antenna:** the patch sticks to the **back face** of the panel, in its own shallow recess, upper middle,
+- **Antenna:** the patch sticks to the **back face** of the panel, in its own shallow recess, upper middle (or mid-height on a short panel),
   away from the data wire and the riser, facing the house's back wall (ceramic barely blocks WiFi). Changed
   2026-11-28 from an in-plane tab off the side edge: on the Victorian a tab won't fit through the bottom
   opening, and with the panel standing ~10 mm off the back wall there's room behind it. Make the recess
   size parametric (measure the actual patch).
 - **Single-pixel holder** in lib: a clip that grips one cut pixel by its edges with a stub to mount on a
   post or turret tube.
+  - **Optional hood** (Colton, 2026-11-28): a short tube around the pixel (~12 mm inside, ~15 mm long, length
+    per house; it must stay inside the bottom opening's footprint, so on a tight house it is a recessed pocket), so a turret or steeple pixel lights only its own pocket and doesn't spill into the room it
+    stands in. Printed as part of the holder, open end first on the bed.
 - **House name label** debossed ~0.6 mm on the back face, letters 5 to 6 mm tall, printed in a second color.
   Separate parts (arms, baffles) get a short tag like `VIC`. Note: a layer color change only works with the
   label face flat on the bed, and recolors that whole layer, not just the letters. Multi-material painting
@@ -133,6 +140,11 @@ Decided in the planning conversation on 2026-11-27. Each item says what we chose
     the panel's print orientation. The label on the black back face is painted white in the slicer.
   - Some bleed (mostly around baffle edges where they meet the ceramic) is accepted for the first rounds.
     Revisit only if it looks bad on a real house.
+  - **Soft foam edges are an optional hand fix, not a printed feature** (Colton, 2026-11-28). Rooms are wider
+    and deeper than the bottom opening, so rigid baffles and shelves stop short of the ceramic walls. If that
+    gap shows on a real house, glue a strip of 2 mm black craft foam to the baffle or shelf edge and trim it
+    with scissors. No edge beads or slots are printed for it: they complicate the baffles and their
+    dovetails for something that may not be needed. Record any foam added in the house's BUILD.md.
 - **Material: PETG.** The village is stored in a hot attic and PLA parts deformed there last year.
 - **Printer: Bambu Lab H2C** (multi-color), so labels are painted a second color in the slicer, not done
   with a whole-layer color change.
