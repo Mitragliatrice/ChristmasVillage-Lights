@@ -18,11 +18,13 @@ figures stand outside: a rooster, a hen with chicks, two ducks and a pig. Photo:
 
 ## The idea: the farm keeps farm hours
 
-Every other building in the village stays up in the evening and sleeps in. The farm does the opposite. Its
-lantern goes out before anyone else's, and it is **the only building awake before dawn**, when the farmer comes
-out to milk. If the kids are ever up at 5 AM (Christmas morning, say), the barn is the one light in the village.
+Most of the village stays up in the evening and sleeps in. Two places don't: the cottage, where Nell Birdwell
+bakes the village's bread, and the farm. **Nell is the earliest to bed and the earliest to rise** (dark at 9:00
+PM, kitchen lit at 5:00 AM). The farm is always a step behind her: the lantern goes out at 9:15 PM, and when the
+farmer crosses the yard at 5:15 AM her kitchen window is already lit. At 5:55 the milk and the bread go down to
+the general store together. Before dawn, those two are the only lights in the village.
 
-The other thing only the farm has is light that isn't a person's: the red glow of the lamp that keeps the
+What only the farm has is light that isn't a person's: the red glow of the lamp that keeps the
 chicks warm, and moonlight in the silo where the owl lives.
 
 ## Who lives or works here
@@ -59,12 +61,12 @@ The white double doors are painted shut, so nothing shows there.
 | 6:15 PM | Up the ladder to fork down hay | Cupola glows, low |
 | 6:45 PM | Chores done, the farmer goes in to supper | Cupola dark, stalls dim, chicks' lamp down to a nightlight |
 | 7:30 PM | The moon is up, the owl wakes | Silo window, faint blue |
-| 8:30 PM | Last rounds, a pat for each cow | Stalls lantern |
-| 8:45 PM | Lantern out: the first building in the village asleep | Stalls dark. Only the chicks' lamp and the silo |
+| 9:00 PM | Last rounds, a pat for each cow | Stalls lantern |
+| 9:15 PM | Lantern out, a quarter hour after the cottage | Stalls dark. Only the chicks' lamp and the silo |
 | 10:00 PM | The owl flies out to hunt | Silo dark. Only the chicks' lamp, all night |
-| 5:00 AM | The General is up, and so is the farmer | Stalls lantern, chicks' lamp brighter |
-| 5:10 AM | Morning milking | Stalls warm, cupola low |
-| 5:50 AM | Milk cans out, the farmer goes in to breakfast | Back to just the chicks' lamp |
+| 5:15 AM | The farmer crosses the yard. Nell's kitchen window is already lit | Stalls lantern, chicks' lamp brighter |
+| 5:25 AM | Morning milking | Stalls warm, cupola low |
+| 5:55 AM | Milk cans carried down to the general store, alongside Nell's bread | Back to just the chicks' lamp |
 
 ## Weekend nights (Friday and Saturday)
 
@@ -79,8 +81,8 @@ busy early, quiet while they are out, and awake again when they come home.
 | 6:30 PM | The sleigh is out giving rides | Stalls dim, cupola dark, chicks' nightlight |
 | 7:30 PM | The owl wakes | Silo faint blue |
 | 9:30 PM | The sleigh comes home, Duke gets a rubdown | Stalls warm |
-| 10:15 PM | Last rounds | Stalls lantern |
-| 10:30 PM | Lantern out | Stalls dark |
+| 10:45 PM | Last rounds | Stalls lantern |
+| 11:00 PM | Lantern out, after the cottage (10:45) | Stalls dark |
 | 11:30 PM | The owl flies out | Silo dark |
 | 5:30 AM | Morning milking, a little late. The cows don't know it's the weekend | Stalls warm, chicks' lamp |
 | 5:55 AM | In to breakfast | Just the chicks' lamp |
@@ -98,7 +100,8 @@ calls everyone at sunset.
 | 5:15 PM | The bell has rung. The farmer leaves for church, the one night he leaves his cows | One low lantern in the stalls, the rest dim |
 | 6:45 PM | Home from church; he forks down hay for the reindeer | Stalls warm, cupola low |
 | 7:10 PM | Hay set out by the barn doors; last rounds | Stalls lantern |
-| 7:30 PM | Lantern out, an early night | Only the chicks' nightlight |
+| 7:30 PM | He sits a while with the cows, as he does every Christmas Eve | Stalls lantern, low |
+| 9:10 PM | Lantern out, just after the cottage ("There goes the cottage") | Only the chicks' nightlight |
 | 11:00 PM | The hush. Henrietta tucks the chicks under her wing | The barn is completely dark |
 | 12:00 AM | **Santa lands at the farm first** | For now, the village flash. See "Santa's visit" for what it becomes |
 | 12:02 AM | The animals are awake. The General wants to crow; Henrietta tells him to hush | Stalls flicker warm, chicks' lamp up |
@@ -106,7 +109,8 @@ calls everyone at sunset.
 
 ## Christmas Day
 
-Cows need milking on Christmas too.
+Cows need milking on Christmas too. This is the one morning the barn is lit before Nell's kitchen (she sleeps
+in until 6:30 and makes cinnamon rolls).
 
 | Story time | Scene | What the windows show |
 |---|---|---|
@@ -117,10 +121,10 @@ Cows need milking on Christmas too.
 | 4:00 PM | Early chores, so he can go to Christmas dinner | Stalls warm, chicks' lamp |
 | 4:45 PM | Off to dinner in the village | One low lantern for the cows |
 | 7:30 PM | The owl wakes | Silo faint blue |
-| 8:30 PM | Home, full of pie; last rounds | Stalls lantern |
-| 8:45 PM | Lantern out | Stalls dark |
+| 9:30 PM | Home, full of pie; last rounds | Stalls lantern |
+| 9:45 PM | Lantern out | Stalls dark |
 | 10:00 PM | The owl flies out | Only the chicks' lamp |
-| 5:00 AM | Back to work: morning milking as usual | As a weeknight morning |
+| 5:15 AM | Back to work: morning milking as usual | As a weeknight morning |
 
 ## New Year's Eve (Dec 31)
 
@@ -141,8 +145,9 @@ The farmer says he'll stay up this year. He doesn't.
 
 ## Ties to the rest of the village
 
-- The Victorian's turret lamp is the first light at dusk; the barn lantern is lit at the same sunset. The barn
-  is the **first building dark** on a weeknight (8:45 PM) and the **only one lit before dawn**.
+- The Victorian's turret lamp is the first light at dusk; the barn lantern is lit at the same sunset. The
+  cottage is the first house dark and the first one up; the barn follows it by a quarter hour both times, and
+  the milk goes to the general store with Nell's bread at 5:55 AM.
 - The farmer and Duke pull the village sleigh (the sleigh and horse figure) on weekend nights, the same nights
   the Whitlocks have the neighbors over.
 - On Christmas Day the farmer goes to dinner in the village, late, after chores. Whose table he sits at is
@@ -190,17 +195,17 @@ Each has the answer the draft assumes. A "yes" to all of them means nothing chan
    Santa is there. Assumed yes.
 5. **The names:** Farmer Silas Tuttle, Buttercup and Clover, Duke the horse, the General, Henrietta, Hamlet the
    pig, and an owl nobody has named. Keep, change or cut.
-6. **The 5 AM milking light every morning.** It is the farm's signature, but it is a light on in the room at
-   5 AM. Assumed yes. The alternative is Christmas morning only.
+6. **The 5:15 AM milking light every morning**, a quarter hour after Nell's kitchen. It is a light on in the
+   room before dawn. Assumed yes. The alternative is Christmas morning only.
 7. **Weekend sleigh rides** with the village sleigh and horse. Assumed yes. The alternative is the same story
    every night.
-8. **Barn dark by 8:45 PM on weeknights**, with only the one-pixel red chicks' lamp left all night (also the
+8. **Barn dark at 9:15 PM on weeknights, just after the cottage**, with only the one-pixel red chicks' lamp left all night (also the
    look when the board is lost or just powered up). Assumed yes.
 9. **Christmas Eve around the 5:30 to 6:30 PM church service** (the time proposed in the church's story): chores
-   from 4:15 PM, the farmer gone 5:15 to 6:45, barn dark by 7:30. Assumed yes.
+   from 4:15 PM, the farmer gone 5:15 to 6:45, lantern out at 9:10, after the cottage. Assumed yes.
 
 ## Timer budget
 
-`season.py farm --dry-run`: 141 of 250 presets, **64 of 64 timers**, catch-up every 90 minutes. The nights are
+`season.py farm --dry-run`: 143 of 250 presets, **64 of 64 timers**, catch-up every 90 minutes. The nights are
 long (sunset to almost 6 AM), which is what uses the timers; the compiler widened catch-up from 60 to 90
 minutes to fit. It is full: one more special date would push catch-up to every 2 hours.

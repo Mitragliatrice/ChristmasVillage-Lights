@@ -4,7 +4,8 @@
 # Segment names match village.yaml (proposed from the photo, not measured). Brightness and colors are guesses
 # until the first-house bench test. See houses/_template/story.yaml for the format.
 #
-# The farm keeps farm hours: it is the first building dark at night and the only one awake before dawn.
+# The farm keeps farm hours: early to bed and up before dawn. Nell Birdwell, the baker at the cottage, is
+# the earliest of all (dark 9:00 PM, kitchen lit 5:00 AM), so the farm is always a little after her.
 # Story clock past midnight keeps counting, so "29:00" is 5:00 AM the next morning.
 #
 # Looks used again and again:
@@ -54,13 +55,13 @@ nightly:
     rooms:
       silo: moonlight
 
-  - at: "20:30"
+  - at: "21:00"
     name: last rounds, a pat for each cow
     rooms:
       stalls: {look: lamp, bri: 150}
 
-  - at: "20:45"
-    name: lantern out, the first building asleep
+  - at: "21:15"
+    name: lantern out, the cottage went dark a quarter hour ago
     fade: 12
     rooms:
       stalls: off
@@ -71,23 +72,23 @@ nightly:
     rooms:
       silo: off
 
-  # Before dawn: the only building in the village that is awake.
-  - at: "29:00"
-    name: the rooster is up, and so is the farmer
+  # Before dawn: only the cottage kitchen (5:00 AM) is up before the barn.
+  - at: "29:15"
+    name: the baker's window is already lit when the farmer crosses the yard
     fade: 6
     rooms:
       stalls: {look: lamp, bri: 130}
       coop: {look: lamp, bri: 120, color: [255, 70, 0, 60]}
 
-  - at: "29:10"
+  - at: "29:25"
     name: morning milking
     fade: 6
     rooms:
       stalls: warm
       loft: {look: lamp, bri: 110}
 
-  - at: "29:50"
-    name: milk cans out, the farmer goes in to breakfast
+  - at: "29:55"
+    name: milk cans carried down to the general store, alongside the bread
     fade: 15
     rooms:
       stalls: off
@@ -135,13 +136,13 @@ weekend:
     rooms:
       stalls: warm
 
-  - at: "22:15"
+  - at: "22:45"
     name: last rounds
     fade: 8
     rooms:
       stalls: {look: lamp, bri: 150}
 
-  - at: "22:30"
+  - at: "23:00"
     name: lantern out
     fade: 12
     rooms:
@@ -208,7 +209,14 @@ dates:
           stalls: {look: lamp, bri: 150}
 
       - at: "19:30"
-        name: lantern out, an early night
+        name: he sits a while with the cows, as he does every Christmas Eve
+        fade: 12
+        rooms:
+          stalls: {look: lamp, bri: 90}
+
+      # After the cottage (9:00 PM), which is the first house dark in the village story.
+      - at: "21:10"
+        name: lantern out
         fade: 12
         rooms:
           stalls: off
@@ -289,12 +297,12 @@ dates:
         rooms:
           silo: moonlight
 
-      - at: "20:30"
+      - at: "21:30"
         name: home, full of pie, last rounds
         rooms:
           stalls: {look: lamp, bri: 150}
 
-      - at: "20:45"
+      - at: "21:45"
         name: lantern out
         fade: 12
         rooms:
@@ -306,21 +314,21 @@ dates:
         rooms:
           silo: off
 
-      - at: "29:00"
-        name: the rooster is up, and so is the farmer
+      - at: "29:15"
+        name: the baker's window is already lit when the farmer crosses the yard
         fade: 6
         rooms:
           stalls: {look: lamp, bri: 130}
           coop: {look: lamp, bri: 120, color: [255, 70, 0, 60]}
 
-      - at: "29:10"
+      - at: "29:25"
         name: morning milking
         fade: 6
         rooms:
           stalls: warm
           loft: {look: lamp, bri: 110}
 
-      - at: "29:50"
+      - at: "29:55"
         name: the farmer goes in to breakfast
         fade: 15
         rooms:
