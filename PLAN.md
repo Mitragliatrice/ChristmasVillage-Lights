@@ -211,8 +211,12 @@ Decided in the planning conversation on 2026-11-27. Each item says what we chose
   replaces the flash sweep, which stays in `season.py` only until the visit is built. Shape: the church is the
   heart of the evening, the village goes to bed early and hushes, then Santa goes building to building (about
   a minute each) and the town tree is the finale. The toy shoppe is the showpiece: full color, pulsing,
-  "magic is happening". It runs three ways: at midnight on Dec 24 (the real one), at 9 PM the same night (so
-  people see it), and from an on-demand button. The village sits in clusters under the tree, not along a
+  "magic is happening". It runs two ways (Colton, 2026-11-29): by itself at midnight on Dec 24, lights only
+  (the real one), and on demand as a told story. The on-demand story is started from a phone and **advances
+  on a tap**, part by part; each part plays Colton's recorded voice, music and sound effects from the phone
+  (to a Bluetooth speaker behind the tree) while the village acts it out. The story page is meant to be
+  served from a village board along with the village app; the audio is too big for a board's storage, so it
+  stays on the phone. There is no 9 PM run. The village sits in clusters under the tree, not along a
   street, so the visit follows an ordered **route** of buildings, not the left-to-right `show.x`. The visit is
   defined once for the village as named beats with a default reaction for any building, and a building's
   story may override its part, so it works for any set of buildings. The **town tree** (ceramic, plastic
@@ -220,8 +224,8 @@ Decided in the planning conversation on 2026-11-27. Each item says what we chose
   and shimmer as a whole. Colton also wants a **bedtime story** to read to the kids while the village acts it
   out (draft: "The Night Santa Came to the Village", one part per building, so parts can change as each
   building's story is written). Colton's village: three houses (Victorian, blue house, cottage), school,
-  church, general store / post office, library, toy shoppe, train station, farm, town tree. Still open:
-  whether the on-demand show is timed or advances on a tap.
+  church, general store / post office, library, toy shoppe, train station, farm, town tree. The story gets
+  fleshed out as each building's own story is written.
 - Back up each house's WLED config/presets into its folder so copies can be restored. WiFi passwords are
   believed to live in `wsec.json` (never commit it); `cfg.json` still holds the SSID, static IP and mDNS name,
   so strip those before committing. Verify on the pinned version.
