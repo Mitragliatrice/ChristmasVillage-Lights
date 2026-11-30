@@ -18,7 +18,7 @@ Eleven buildings, set in clusters on snow under the real Christmas tree (not alo
 | `victorian` | Brick Victorian with a turret (the Whitlocks) | Stop 3: the lamp in the turret, the children peek |
 | `blue-house` | Blue and white house | Stop 4: quick |
 | `toy-shoppe` | Toy shoppe with a big red chimney | Stop 5: the showpiece, full color magic |
-| `school` | Red one-room schoolhouse | Stop 6: quick |
+| `school` | Red one-room schoolhouse (Miss Bell's) | Stop 6: quick, down the bell rope (it has no chimney) |
 | `library` | Maroon library with white columns | Stop 7: quick |
 | `general-store` | General store and post office | Stop 8: quick, red and green |
 | `train-station` | Train station (with the ceramic train) | Stop 9: the last stop |
@@ -65,7 +65,8 @@ The route is an ordered list, and Colton may reorder it to match how the village
   gets a light shining up it (cottage has two; Victorian, blue house, toy shoppe and general store one each). They follow the same rule as the tree: low or
   moderate all month (a faint fire glow when a fire is lit), and really bright only during Santa's visit, to
   draw the eye to where he is. A chimney lights as he arrives and flares as he leaves. At the cottage the wrong
-  chimney lights first; at the toy shoppe color pours out of the big red chimney.
+  chimney lights first; at the toy shoppe color pours out of the big red chimney. The school has no chimney: its bell cupola gets the
+  light and follows the same rule (Santa comes down the bell rope).
 
 ## The parts
 
@@ -81,7 +82,7 @@ Twelve parts, about 8 minutes told aloud. Times are estimates until the script i
 | 6 | The big brick house | victorian | Turret lamp brightens, fireplace room red and gold, fade, then the children's window flicks on and off | 50 |
 | 7 | The blue house | blue-house | Quick glow | 20 |
 | 8 | The toy shoppe | toy-shoppe | Full color, pulsing and sparkling, the brightest point of the show, then a soft glow | 60 |
-| 9 | School, library, general store | school, library, general-store | Three quick glows in a row; red and green twinkle at the store | 40 |
+| 9 | School, library, general store | school, library, general-store | Three quick glows in a row; the school's bell cupola lights (Santa comes down the bell rope); red and green twinkle at the store | 40 |
 | 10 | The train station | train-station | One lantern glow that stays on (the late train comes in quietly afterward, at 12:40 AM) | 30 |
 | 11 | He was here | church, tree | Bell tower brightens, the tree swells to full and shimmers | 30 |
 | 12 | Goodnight | all | Every building in a soft Christmas glow | 25 |
@@ -177,8 +178,10 @@ Bows tying themselves. Paint drying in one second flat.
 Santa's bag was half empty when he went in. Look how bright it's getting. And now it's full again. Enough for
 every kid in the world.
 
-**9. School, library, general store.** Then quick as anything. The school: new chalk for the teacher. The
-library: one new book. The librarian leaves a space on the shelf, just one book wide. She says it's for
+**9. School, library, general store.** Then quick as anything. The school has no chimney, so Santa slides
+down the bell rope. Careful. Careful! He almost rang it. New chalk for Miss Bell.
+
+The library: one new book. The librarian leaves a space on the shelf, just one book wide. She says it's for
 dusting. There is always exactly one new book on Christmas morning, and nobody knows who put it there.
 
 And the general store, which is also the post office. That's where the village kids mailed their letters.
