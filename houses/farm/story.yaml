@@ -172,42 +172,42 @@ dates:
   "12-24":
     name: Christmas Eve
     scenes:
-      - at: sunset
-        name: dusk, chores start early for church
+      - at: "16:15"
+        name: chores start before dusk, so he can go to church
         fade: 8
         rooms:
           stalls: warm
           coop: {look: lamp, bri: 120, color: [255, 70, 0, 60]}
 
-      - at: "17:20"
+      - at: "16:45"
         name: fresh straw and extra oats for everybody
         rooms:
           stalls: bright
           loft: {look: lamp, bri: 110}
 
-      - at: "17:45"
-        name: the farmer leaves for church, one lantern left for the cows
+      - at: "17:15"
+        name: the church bell has rung, the farmer leaves for the 5:30 service, one lantern left for the cows
         fade: 10
         rooms:
           stalls: {look: lamp, bri: 60}
           loft: off
           coop: {look: nightlight, color: [255, 70, 0, 60]}
 
-      - at: "19:15"
+      - at: "18:45"
         name: home from church, he forks down hay for the reindeer
         fade: 6
         rooms:
           stalls: warm
           loft: {look: lamp, bri: 110}
 
-      - at: "19:40"
+      - at: "19:10"
         name: hay set out by the barn doors, last rounds
         fade: 8
         rooms:
           loft: off
           stalls: {look: lamp, bri: 150}
 
-      - at: "20:00"
+      - at: "19:30"
         name: lantern out, an early night
         fade: 12
         rooms:

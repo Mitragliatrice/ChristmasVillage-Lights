@@ -88,17 +88,17 @@ busy early, quiet while they are out, and awake again when they come home.
 ## Christmas Eve
 
 Fits the village's Christmas Eve in `VILLAGE_STORY.md`: the church service, everyone home, early bedtime, the
-hush, then Santa. The service is assumed to run from about 6 to 7 PM (its time is still open in the village
-story).
+hush, then Santa. The service runs 5:30 to 6:30 PM (proposed in the church's story, PR #9); the church bell
+calls everyone at sunset.
 
 | Story time | Scene | What the windows show |
 |---|---|---|
-| Sunset | Chores start early for church | Stalls warm, chicks' lamp |
-| 5:20 PM | Fresh straw and extra oats for everybody | Stalls bright, cupola low |
-| 5:45 PM | The farmer leaves for church, the one night he leaves his cows | One low lantern in the stalls, the rest dim |
-| 7:15 PM | Home from church; he forks down hay for the reindeer | Stalls warm, cupola low |
-| 7:40 PM | Hay set out by the barn doors; last rounds | Stalls lantern |
-| 8:00 PM | Lantern out, an early night | Only the chicks' nightlight |
+| 4:15 PM | Chores start before dusk, so he can go to church | Stalls warm, chicks' lamp |
+| 4:45 PM | Fresh straw and extra oats for everybody | Stalls bright, cupola low |
+| 5:15 PM | The bell has rung. The farmer leaves for church, the one night he leaves his cows | One low lantern in the stalls, the rest dim |
+| 6:45 PM | Home from church; he forks down hay for the reindeer | Stalls warm, cupola low |
+| 7:10 PM | Hay set out by the barn doors; last rounds | Stalls lantern |
+| 7:30 PM | Lantern out, an early night | Only the chicks' nightlight |
 | 11:00 PM | The hush. Henrietta tucks the chicks under her wing | The barn is completely dark |
 | 12:00 AM | **Santa lands at the farm first** | For now, the village flash. See "Santa's visit" for what it becomes |
 | 12:02 AM | The animals are awake. The General wants to crow; Henrietta tells him to hush | Stalls flicker warm, chicks' lamp up |
@@ -196,8 +196,8 @@ Each has the answer the draft assumes. A "yes" to all of them means nothing chan
    every night.
 8. **Barn dark by 8:45 PM on weeknights**, with only the one-pixel red chicks' lamp left all night (also the
    look when the board is lost or just powered up). Assumed yes.
-9. **Christmas Eve service from about 6 to 7 PM**, with the farmer back at 7:15. This is a village-wide time,
-   so the answer applies to every building.
+9. **Christmas Eve around the 5:30 to 6:30 PM church service** (the time proposed in the church's story): chores
+   from 4:15 PM, the farmer gone 5:15 to 6:45, barn dark by 7:30. Assumed yes.
 
 ## Timer budget
 
