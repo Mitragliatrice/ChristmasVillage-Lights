@@ -29,8 +29,9 @@ steps, and two hollow brick chimneys, one at each end of the roof.
 **Why two chimneys matter here.** The left chimney is the parlor hearth. The right one is Nell's cookstove,
 which is almost never cold, because there is always bread. That is the chimney Santa picked "once", years ago:
 he came down into a kitchen full of rising dough. He doesn't like to talk about it. Ever since, on Christmas
-Eve only, Nell lets the stove go stone cold on purpose and leaves gingerbread on the parlor mantel, so he
-knows which chimney is the right one.
+Eve Nell leaves gingerbread on the parlor mantel, so he can follow his nose to the right chimney. (He still
+tries the wrong one first. A cold stove on Christmas Eve is the toy shoppe's story, not the cottage's:
+Colton, 2026-11-30.)
 
 ## Rooms
 
@@ -79,7 +80,7 @@ Nell bakes double in the afternoon, so they stay up for checkers and pie and nob
 | 6:15 PM | A slow supper | Kitchen candle, parlor fire lower |
 | 7:15 PM | Checkers by the fire | Parlor warm and bright, kitchen dim |
 | 8:30 PM | Pie, and a rematch | Kitchen warm again |
-| 9:00 PM | The stove goes cold | Kitchen and its chimney dark, parlor lamp |
+| 9:00 PM | The stove is banked for the night | Kitchen and its chimney dark, parlor lamp |
 | 10:15 PM | Lamp out, the fire burns down | Parlor low firelight |
 | 10:45 PM | Late for the Birdwells | House dark |
 
@@ -94,7 +95,7 @@ Fits the village's Christmas Eve in `VILLAGE_STORY.md`. The service runs 5:30 to
 | 5:20 PM | Off to church, one lamp left in the kitchen window | One pixel in the kitchen, chimney barely glowing |
 | 6:45 PM | Home through the snow, Otis lights the fire | Parlor firelight, kitchen warm |
 | 7:15 PM | Gingerbread on the mantel and a candle in the window | Parlor candle, kitchen dim |
-| 8:30 PM | Nell lets the stove go stone cold, on purpose | Kitchen and its chimney dark |
+| 8:30 PM | Nell banks the stove and checks the gingerbread on the mantel one more time | Kitchen and its chimney dark |
 | 8:45 PM | Candle out, the fire burns down | Parlor low firelight |
 | 9:00 PM | "There goes the cottage" | House dark, first in the village, and dark through the hush |
 | 12:00:35 AM | **Santa's visit** (below), 40 seconds | Wrong chimney, right chimney, parlor red and gold |
@@ -172,7 +173,7 @@ goes bright.
 |---|---|---|
 | 12:00:35 | Cottage dark | "First house: the little cottage with the green door." |
 | 12:00:38 | `chimney_kitchen` snaps to full | He picks the wrong one. Again. |
-| 12:00:42 | `chimney_kitchen` out. The kitchen window stays dark | The stove is cold this year, so no harm done |
+| 12:00:42 | `chimney_kitchen` out. The kitchen window stays dark | Then he smells the gingerbread, from the other chimney |
 | 12:00:47 | `chimney_parlor` rises to full gold | "The glow up high" |
 | 12:00:52 | `parlor` turns red, `chimney_parlor` drops back | "See the room glow? That's the magic from his bag." |
 | 12:00:58 | `parlor` turns slowly to gold | He finds the gingerbread |
