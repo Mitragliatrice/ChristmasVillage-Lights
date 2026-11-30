@@ -102,10 +102,12 @@ there when it comes. That is why he is the only grown-up still awake when Santa 
 | 7:05 / 7:10 / 7:18 PM | The 7:10, nearly empty | Green, a smaller brightening, settle to stove glow |
 | 9:30 PM | No night mail. The telegraph says: snow on the pass. He waits | Ticket candle, stove very low |
 | 10:35 PM | **The hush** (it begins at 10:40). He turns the lantern down and waits in the dark | Station completely dark |
-| 12:00 AM | Santa passes (the old village sweep, until the visit is built) | |
-| 12:05 AM | **Santa's last stop.** He tips his cap and leaves the lantern on | Lantern only, brighter than any other night |
+| 12:04:05 AM | **Santa's last stop.** The lantern comes up out of the dark | Lantern only, brighter than any other night |
+| 12:04:20 AM | He tips his cap | The lantern dips for a few seconds, then comes back |
+| 12:04:35 AM | Santa is gone. He leaves the lantern on | Lantern stays, a little lower |
+| 12:05:05 AM | Goodnight | A soft glow in the waiting room joins the lantern |
 | 12:40 AM | The late train comes in at last, quietly | Dormer green, low; waiting room dim. Nothing bright |
-| 12:50 AM | The late train is gone | A soft glow in the waiting room and the lantern, until morning |
+| 12:50 AM | The late train is gone | Signal out. The soft glow and the lantern stay until morning |
 
 ## Christmas Day
 
@@ -161,6 +163,8 @@ kids. This building's own story must not contradict these, and should build on t
 **Its part:** Stop 9 of 9. The last stop.
 
 **What the lights do:** A single lantern glow that stays on. (The `lantern` pixel; everything else stays dark.)
+Scripted as `santa: true` scenes from 12:04:05 to 12:04:35 AM (the midnight timetable in the village story): the
+lantern comes up, dips once as he tips his cap, and stays on.
 
 **What the bedtime story says about it:**
 
@@ -193,6 +197,4 @@ If this building's story changes any of this, change its part in `VILLAGE_STORY.
 ## Still open
 
 - Check on the real station: do the dormer windows let a pixel shine through, and is there a chimney?
-- Santa's stop becomes timed `santa: true` scenes (12:04:05 to 12:04:35 AM) once the shared script changes in
-  PR #17 are merged; until then the 12:05 AM lantern scene stands in.
 - Ben Marlowe's 5:40 (see "Ties to the rest of the village").

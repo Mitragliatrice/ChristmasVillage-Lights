@@ -284,13 +284,37 @@ dates:
         fade: 20
         rooms:
           all: off
-      # Santa's sweep passes at midnight (village.yaml season.santa). When the village visit is built, the
-      # next scene becomes stop 9 of the visit instead of a clock time.
-      - at: "24:05"
-        name: Santa's last stop, he tips his cap and leaves the lantern on
+      # Santa's visit at midnight. The station is stop 9, the last: 12:04:05 to 12:04:35 AM in the midnight
+      # timetable in VILLAGE_STORY.md. Scenes marked `santa: true` run at full master brightness.
+      - at: "24:04:05"
+        name: Santa's last stop, the stationmaster's lantern comes up out of the dark
+        santa: true
+        fade: 4
+        rooms:
+          lantern: {look: lamp, bri: 255, color: [255, 120, 0, 80]}
+      - at: "24:04:20"
+        name: he tips his cap (the lantern dips)
+        santa: true
+        fade: 2
+        rooms:
+          lantern: {look: lamp, bri: 70, color: [255, 120, 0, 80]}
+      - at: "24:04:25"
+        name: and leaves his lantern on
+        santa: true
+        fade: 3
+        rooms:
+          lantern: {look: lamp, bri: 255, color: [255, 120, 0, 80]}
+      - at: "24:04:35"
+        name: Santa is gone, the lantern stays (not a santa scene, master brightness back to normal)
         fade: 6
         rooms:
           lantern: {look: lamp, bri: 200, color: [255, 120, 0, 80]}
+      - at: "24:05:05"
+        name: goodnight, a soft Christmas glow
+        fade: 10
+        rooms:
+          waiting: {look: dim, bri: 60}
+          lantern: {look: lamp, bri: 150, color: [255, 120, 0, 80]}
       - at: "24:40"
         name: the late train comes in at last, quietly
         fade: 8
@@ -303,7 +327,6 @@ dates:
         rooms:
           signal: off
           waiting: {look: dim, bri: 60}
-          lantern: {look: lamp, bri: 150, color: [255, 120, 0, 80]}
 
   "12-25":
     name: Christmas Day
