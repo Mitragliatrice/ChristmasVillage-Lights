@@ -1,0 +1,48 @@
+# Timed scenes for this house's STORY.md.
+# Loaded onto the board for the season: python scripts/season.py <slug>
+# Preview without lights:            python scripts/show.py story <slug> --dry-run [--date 12-24]
+#
+# nightly: the scenes for every night of the season (village.yaml season.start..end)
+# weekend: optional, replaces nightly on weekend nights (village.yaml season.weekend_nights, default Fri + Sat)
+# dates:   MM-DD -> {name, scenes} replacing the nightly scenes that night (Christmas Eve, Christmas Day).
+#          A night belongs to the date it starts on. Santa's sweep (village.yaml season.santa) is added
+#          automatically on its night.
+#
+# idle:    optional, rooms -> looks shown when no story is playing (after a power-up, in the daytime).
+#          Default: how a weeknight ends, or a one-pixel nightlight if that is a dark house.
+#
+# at:    story clock, HH:MM. Past midnight keep counting ("24:30" = 12:30 AM). Scenes must be in order.
+#        A night's first scene can be `sunset` (or sunset+10, sunset-15 in minutes): the board works out
+#        the real sunset for its location (village.yaml season.latitude/longitude). Every other scene is a
+#        clock time, so bedtimes stay put while dusk moves through the season.
+# rooms: WLED segment name from village.yaml (or "all") -> a look, or {look: ..., bri: 0-255, color: [r,g,b,w]}
+#        Rooms a scene doesn't mention keep doing what they were doing.
+# fade:  seconds to fade into the scene (default 4)
+#
+# Looks (scripts/story.py): off, warm, dim, nightlight, lamp, candle, fireplace, moonlight, bright
+
+# PLACEHOLDER: this is the template story, not this building's story. Write STORY.md with Colton first,
+# then replace these scenes. Santa's part is in STORY.md "Santa's visit" and ../../VILLAGE_STORY.md.
+house: farm
+nightly:
+  - at: sunset
+    name: dusk
+    rooms:
+      all: warm
+  - at: "22:00"
+    name: lights out
+    rooms:
+      all: off
+
+dates:
+  "12-24":
+    name: Christmas Eve
+    scenes:
+      - at: sunset
+        name: dusk
+        rooms:
+          all: warm
+      - at: "24:30"
+        name: lights out after Santa
+        rooms:
+          all: off

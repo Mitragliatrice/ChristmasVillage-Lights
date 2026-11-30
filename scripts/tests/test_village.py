@@ -81,7 +81,7 @@ def test_village_wide_run_skips_houses_not_built_yet():
     _, houses = vlib.houses_from_args(_args(["victorian"]), log=said.append)
     assert [h.slug for h in houses] == ["victorian"]    # naming a house includes it
     _, houses = vlib.houses_from_args(_args([], dry_run=True), log=said.append)
-    assert len(houses) == 5                             # dry runs still see the whole village
+    assert len(houses) == 11                            # dry runs still see the whole village
 
 
 def test_village_local_yaml_overrides_the_season_for_one_copy(tmp_path):

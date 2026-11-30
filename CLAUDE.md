@@ -19,6 +19,8 @@ in the same commit.
 - **Each house has a storyline**, discussed with Colton while the house is built: `STORY.md` in words,
   `story.yaml` as timed scenes (a nightly story plus Christmas Eve / Christmas Day). `scripts/season.py` loads
   it onto the house's board for the whole December season, so the lights follow the story. Change both together.
+  Every building also has a part in the village story (`VILLAGE_STORY.md`, Santa's Christmas Eve visit); its
+  STORY.md has a "Santa's visit" section that must stay in step with it.
 - After a house is built and working: export STLs to `houses/<slug>/stl/`, back up WLED `cfg.json` and
   `presets.json` to `houses/<slug>/wled/` (strip WiFi credentials), fill in `BUILD.md`, add the house to
   `village.yaml`.
@@ -28,6 +30,7 @@ in the same commit.
 ```
 CLAUDE.md        this file
 PLAN.md          design decisions (source of truth)
+VILLAGE_STORY.md the story all buildings share: the building list, Santa's Christmas Eve visit, the bedtime story
 STANDARDS.md     pins, wire colors, pixel indexing, test procedure
 BOM.md           parts list with links
 village.yaml     every house: slug, hostname, data pin, charger port, pixel count, segments, versions

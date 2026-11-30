@@ -67,4 +67,4 @@ def test_multipart_body_shape():
 
 def test_cli_dry_run(capsys):
     assert ota.main(["--dry-run"]) == 0
-    assert "updated 5" in capsys.readouterr().out
+    assert "updated 11" in capsys.readouterr().out

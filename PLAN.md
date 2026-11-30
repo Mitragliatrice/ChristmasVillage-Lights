@@ -231,7 +231,9 @@ Decided in the planning conversation on 2026-11-27. Each item says what we chose
   bulbs lit by one light inside) is planned as its own building with a controller; it can only dim, brighten
   and shimmer as a whole. Colton also wants a **bedtime story** to read to the kids while the village acts it
   out (draft: "The Night Santa Came to the Village", one part per building, so parts can change as each
-  building's story is written). Colton's village: three houses (Victorian, blue house, cottage), school,
+  building's story is written). The shared story, route, parts and script are in `VILLAGE_STORY.md`, and
+  every building's STORY.md carries its own part in a "Santa's visit" section (folders for all eleven
+  buildings exist as placeholders in `houses/` and `village.yaml`). Colton's village: three houses (Victorian, blue house, cottage), school,
   church, general store / post office, library, toy shoppe, train station, farm, town tree. The story gets
   fleshed out as each building's own story is written.
 - Back up each house's WLED config/presets into its folder so copies can be restored. WiFi passwords are
