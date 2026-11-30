@@ -46,8 +46,8 @@ Proposed from the photo, not measured. Six pixels. Segment names are the WLED se
 |---|---|---|---|
 | `stalls` (left front window) | 0-1 | The cows and the horse; where the farmer hangs his lantern | The main light of the barn. Warm white when he is working, a lower amber "lantern" when he is just passing through. |
 | `coop` (right front window) | 2-3 | The hens' corner and the chicks' warm lamp | Red-orange, never white. Overnight it is one pixel, low: the farm's nightlight, and what the barn shows when no story is playing. Needs a baffle from `stalls` (the doors sit between the two windows) so the two windows can differ. |
-| `loft` (cupola) | 4 | The hayloft lantern | One pixel shining up into the cupola, shielded from below. The barn has no chimney, so the cupola takes that job: low or moderate all month, really bright only while Santa is at the farm. Only works if the cupola louvers let light through. |
-| `silo` (silo window) | 5 | The owl | One pixel up the silo. Dim blue moonlight in the evening. Only works if the silo window lets light through. |
+| `silo` (silo window) | 4 | The owl | One pixel up the silo. Dim blue moonlight in the evening. Only works if the silo window lets light through. |
+| `chimney_cupola` (cupola) | 5 | The hayloft lantern | One pixel shining up into the cupola, shielded from below, last in the chain. The barn has no chimney, so the cupola takes that job: low or moderate all month, really bright only while Santa is at the farm. Only works if the cupola louvers let light through. |
 
 The white double doors are painted shut, so nothing shows there.
 
@@ -102,9 +102,9 @@ calls everyone at sunset.
 | 7:30 PM | He sits a while with the cows, as he does every Christmas Eve | Stalls lantern, low |
 | 9:10 PM | Lantern out, just after the cottage ("There goes the cottage") | Only the chicks' nightlight |
 | 11:00 PM | The hush. Henrietta tucks the chicks under her wing | The barn is completely dark |
-| 12:00 AM | **Santa lands at the farm first** | For now, the village flash. See "Santa's visit" for what it becomes |
-| 12:02 AM | The animals are awake. The General wants to crow; Henrietta tells him to hush | Stalls flicker warm, chicks' lamp up |
-| 12:15 AM | The reindeer have eaten; the barn settles | A soft Christmas glow that stays all night: stalls low, chicks' lamp, a faint light in the cupola |
+| 12:00:00 AM | **Santa lands at the farm first** | The 35 seconds under "Santa's visit" below |
+| 12:00:31 AM | Gone. The animals settle | Cupola dark, stalls a low warm flicker |
+| 12:05:05 AM | Goodnight, with the rest of the village | A soft Christmas glow that stays all night: stalls low, chicks' lamp, a faint light in the cupola |
 
 ## Christmas Day
 
@@ -171,11 +171,18 @@ kids. This building's own story must not contradict these, and should build on t
 
 - Earlier that evening the farmer is at the church service, "and he never leaves his cows".
 
-**Proposed detail for when the visit is built (not agreed yet):** from the dark of the hush, the cupola comes
-up first and bright (Santa is on the roof; the barn has no chimney, so the cupola is its "he's here" light).
-The stalls come up in a warm flicker (the cows), then the coop jumps up red-orange and is quickly pulled back
-down (the General is told to hush). The cupola flares once as the sleigh leaves, then the barn settles to its
-Christmas glow. No red and gold inside: Santa doesn't go into the barn, he only feeds the reindeer.
+**The stop as scripted** (`story.yaml`, `santa: true` scenes, 12:00:00 to 12:00:35 AM, the farm's slot in the
+village timetable). Santa lands on the roof and never goes inside, so there is no red and gold in the barn:
+only the animals.
+
+| About | Lights | In the story |
+|---|---|---|
+| 0 s | Barn dark, then the cupola comes up bright gold | "Santa always lands at the farm first." He is on the roof |
+| 7 s | Stalls come up in a warm flicker; cupola eases back | "See the barn? That's the animals waking up." |
+| 14 s | The coop jumps bright red-orange | "The rooster wanted to crow..." |
+| 17 s | The coop drops straight back down | "...but the hen told him to hush." |
+| 26 s | The cupola flares white | "The reindeer get their snack, and Santa gets going." |
+| 31 s | Cupola dark, stalls a low warm flicker | The sleigh is on its way to the cottage |
 
 **What this story adds that the bedtime story could use:** the farmer is Silas Tuttle; the rooster is the
 General and the hen is Henrietta; the hay is by the barn doors, and it is gone on Christmas morning.
@@ -209,6 +216,6 @@ These are facts about the ceramic, so they wait until Colton looks at it. The st
 
 ## Timer budget
 
-`season.py farm --dry-run`: 143 of 250 presets, **64 of 64 timers**, catch-up every 90 minutes. The nights are
+`season.py farm --dry-run`: 147 of 250 presets, **64 of 64 timers**, catch-up every 90 minutes. The nights are
 long (sunset to almost 6 AM), which is what uses the timers; the compiler widened catch-up from 60 to 90
 minutes to fit. It is full: one more special date would push catch-up to every 2 hours.
