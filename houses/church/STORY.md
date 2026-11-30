@@ -1,6 +1,9 @@
 # The church: story
 
-**Draft, 2026-11-30, waiting on Colton's answers to "Questions for Colton" at the bottom.** `story.yaml` is
+**Draft, 2026-11-30, merged as a starting point (Colton, 2026-11-30). The "Questions for Colton" at the
+bottom are not answered yet: until they are, everything they cover is a marked placeholder.** Colton is
+building the lights one building at a time. When he gets to the church he will bring better photos,
+measurements and the lighting specs, and the zones, pixel counts and this story get finalized then. `story.yaml` is
 the same story as timed scenes, and `python scripts/season.py church` loads the whole season onto the board
 (preview any night with `python scripts/show.py story church --dry-run --date 12-24`). The pixel count and
 zones are proposed from a photo, not measured. Brightness and colors are guesses until the bench test.
@@ -182,7 +185,8 @@ If this building's story changes any of this, change its part in `VILLAGE_STORY.
 
 ## Questions for Colton
 
-Each has a suggested answer, which is what the draft above already does.
+Not answered yet (as of 2026-11-30). Each has a suggested answer, which is what the draft above already does
+as a placeholder. Questions 1 to 4 are settled by the photos and measurements when the church is built.
 
 1. **Zones.** Four zones, 7 pixels: door-level stained glass (3), round gable window (1), lower tower arches
    (2), top arch (1). Suggested: yes, and confirm when the church is measured.
