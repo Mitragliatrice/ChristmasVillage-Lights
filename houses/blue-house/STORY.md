@@ -23,8 +23,11 @@ chimney stands at the back right.
 The Marlowes, the youngest family in the village. This is their first Christmas in the blue house, and their
 first Christmas with a baby.
 
-- **Ben Marlowe**, a carpenter. Every evening in December he slips up to the little workshop at the top of the
-  tower. He is building a cradle, because June has outgrown her basket, and Clara is not supposed to know.
+- **Ben Marlowe**, a bookkeeper who rides the evening train home, which is why the hall lamp is lit for him at
+  dusk. He has never built anything in his life. Every evening in December he slips up to the little workshop at
+  the top of the tower to build a cradle, because June has outgrown her basket, and Clara is not supposed to
+  know. Otis Birdwell, the woodcarver at the cottage, is teaching him, and carved the headboard himself. That is
+  why it takes Ben the whole month.
 - **Clara Marlowe**, who plays the piano in the bay window after supper. She knows about the cradle.
 - **June**, the baby, born in June. She keeps her own hours, so the nursery lamp comes back on in the small
   hours when every other house is dark.
@@ -135,6 +138,8 @@ New parents trying to stay up until midnight.
 
 - **The Whitlocks (Victorian):** the Marlowes are the neighbors who visit on weekend nights, and their guests
   on Christmas Day. The times match the Victorian's story.
+- **The Birdwells (cottage):** Otis, the village's woodcarver, is teaching Ben and carved the cradle's
+  headboard. Ben is a beginner, not a second woodworker.
 - **The church:** the house is down to its hall lamp during the Christmas Eve service.
 - **Bedtime order on Christmas Eve:** the cottage goes dark first, then the blue house at 9:15 PM. The
   cottage's story needs to go dark before that.
@@ -177,7 +182,7 @@ If this building's story changes any of this, change its part in `VILLAGE_STORY.
 ## Open questions for Colton
 
 1. **Who lives here?** Suggested: the Marlowes as written (Ben, Clara and baby June, first Christmas in the
-   house). The baby is what makes this house's lights different: a lamp that comes back on after midnight.
+   house). Ben is a bookkeeper learning woodwork from Otis at the cottage. The baby is what makes this house's lights different: a lamp that comes back on after midnight.
 2. **Rooms.** Suggested: the seven in the table. Does the left wing have windows (the kitchen), and are there
    side or back windows the photo doesn't show? A photo of the left side and the back would settle it.
 3. **What did Santa leave by the door?** Suggested: a red sled for June, and the bedtime story keeps the
