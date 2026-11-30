@@ -207,6 +207,37 @@ Decided in the planning conversation on 2026-11-27. Each item says what we chose
   Stories never switch the board's master power off (WLED pauses playlists while it is off) and each night's
   first scene resets master brightness, so one odd night can't carry into the next. Turning a house off in the
   app pauses its story; choosing an effect or preset in the app stops it until the next catch-up timer.
+- **Santa's Christmas Eve visit is a whole-village story (decided 2026-11-29, Colton; not built yet).** It
+  replaces the flash sweep, which stays in `season.py` only until the visit is built. Shape: the church is the
+  heart of the evening, the village goes to bed early and hushes, then Santa goes building to building (about
+  a minute each) and the town tree is the finale. The toy shoppe is the showpiece: full color, pulsing,
+  "magic is happening". It runs two ways (Colton, 2026-11-29): by itself at midnight on Dec 24, lights only
+  (the real one), and on demand as a told story. The on-demand story is started from a phone and **advances
+  on a tap**, part by part; each part plays Colton's recorded voice, music and sound effects from the phone
+  (to a Bluetooth speaker behind the tree) while the village acts it out. The story page is meant to be
+  served from a village board along with the village app, and the whole event should be contained on the
+  boards so it works for other families. Voice: we write the script and Colton generates it with ElevenLabs
+  (his trained voice), one clip per part. **Each building carries its own chapter (agreed 2026-11-29):** a
+  board has 960 KB of file storage (WLED 16.0.1 `spiffs` partition) and serves files kept there, so each
+  building's board holds its own part's clip, shared parts and a music loop sit on the tree or church board,
+  and the page assembles the story from the buildings present; the phone plays the sound. Check on hardware:
+  free space after presets and how fast a board serves a clip. **Second phase:** a separate "village voice"
+  sound module (own amp and speaker, own firmware) that plays the same clips and month-long sounds without a
+  phone; the XIAO ESP32-C3 has Bluetooth LE only, so it cannot play to a Bluetooth speaker. There is no 9 PM
+  run. The village sits in clusters under the tree, not along a
+  street, so the visit follows an ordered **route** of buildings, not the left-to-right `show.x`. The visit is
+  defined once for the village as named beats with a default reaction for any building, and a building's
+  story may override its part, so it works for any set of buildings. The **town tree** (ceramic, plastic
+  bulbs lit by one light inside) is planned as its own building with a controller; it can only dim, brighten
+  and shimmer as a whole. Colton also wants a **bedtime story** to read to the kids while the village acts it
+  out (draft: "The Night Santa Came to the Village", one part per building, so parts can change as each
+  building's story is written). The shared story, route, parts and script are in `VILLAGE_STORY.md`, and
+  every building's STORY.md carries its own part in a "Santa's visit" section (folders for all eleven
+  buildings exist as placeholders in `houses/` and `village.yaml`). Colton's village: three houses (Victorian, blue house, cottage), school,
+  church, general store / post office, library, toy shoppe, train station, farm, town tree. The story gets
+  fleshed out as each building's own story is written. **Chimney lights (Colton, 2026-11-30; the ceramic chimneys are hollow):** one pixel shining up each chimney, shielded
+  from the rooms, as a shared lib part. Same rule as the tree: low or moderate all month, really bright only
+  during Santa's visit, so the bright moments mean something.
 - Back up each house's WLED config/presets into its folder so copies can be restored. WiFi passwords are
   believed to live in `wsec.json` (never commit it); `cfg.json` still holds the SSID, static IP and mDNS name,
   so strip those before committing. Verify on the pinned version.

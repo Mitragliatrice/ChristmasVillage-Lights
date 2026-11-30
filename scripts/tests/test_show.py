@@ -10,11 +10,12 @@ def _houses():
 def test_santa_sweeps_left_to_right_and_restores():
     tl = show.santa(_houses(), duration=10, flash=0.5)
     flashes = [e for e in tl.sorted() if e.label == "sleigh flash"]
-    assert [e.slug for e in flashes] == ["bakery", "victorian", "tree", "church", "bank"]
-    assert flashes[0].t == 1.0
+    assert [e.slug for e in flashes] == ["farm", "cottage", "victorian", "blue-house", "toy-shoppe", "school", "library", "general-store",
+                                        "train-station", "church", "tree"]
+    assert flashes[0].t == 0.5
     for f in flashes:
         assert any(e.slug == f.slug and e.payload == show.RESTORE and e.t == f.t + 0.5 for e in tl.events)
-    assert all(e.payload == show.CAPTURE for e in tl.sorted()[:5])
+    assert all(e.payload == show.CAPTURE for e in tl.sorted()[:11])
 
 
 def test_player_live_flash_then_restore_exact_state():
@@ -38,12 +39,12 @@ def test_player_live_flash_then_restore_exact_state():
 def test_player_skips_unreachable_house():
     houses = _houses()
     fakes = {h.slug: wled.FakeWLED() for h in houses}
-    fakes["bakery"].online = False
+    fakes["farm"].online = False
     clients = {s: wled.WLEDClient(s, f) for s, f in fakes.items()}
     logs = []
     player = show.Player(clients, sleep=lambda s: None, clock=lambda: 0.0, log=logs.append)
     assert player.play(show.santa(houses)) == 1
-    assert player.unreachable == {"bakery"}
+    assert player.unreachable == {"farm"}
     assert any(m == "POST" for m, path, p in fakes["victorian"].log)   # the rest of the village still flashed
     assert sum("FAILED" in line for line in logs) == 1
 

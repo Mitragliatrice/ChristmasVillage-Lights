@@ -133,10 +133,42 @@ New Year's scene too, the whole village lights up at once.
 
 - The turret lamp is the first light in the village at dusk and the last one out: the Victorian "opens" and
   "closes" the evening.
-- The Santa sweep should look like it's answering the turret's lamp. For now Santa is the simple village
-  sweep at midnight on Dec 24 (`village.yaml` `season.santa`). Colton wants Santa's visit designed as a whole
-  coordinated village event (2026-11-29); when that is settled, the Christmas Eve scenes around midnight here
-  change to fit it.
+- Santa's visit is now a whole-village story: see "Santa's visit" below and
+  [`VILLAGE_STORY.md`](../../VILLAGE_STORY.md).
+
+## Santa's visit (agreed, keep these)
+
+From the village story (Colton, 2026-11-29). This house is **stop 3 of 9**, after the farm and the cottage.
+The visit is not built yet, so the Christmas Eve table above still shows the old midnight sweep.
+
+**What the lights do:** the turret lamp brightens, the fireplace room (`family`) glows red and gold, then
+fades. A pause. Then the children's window (`bed_center`) flicks on, then off.
+
+**Chimney light (Colton, 2026-11-30; the chimney is hollow):** One chimney light. It lights as Santa arrives, answering the turret lamp, and flares as he leaves. Like every chimney light it stays low or
+moderate all month (a faint fire glow when a fire is lit) and goes really bright only during Santa's visit.
+
+**What the bedtime story says about this house:**
+
+- Earlier that evening the Whitlock kids hang their stockings so close to the fireplace that Grandmother has
+  to move them back.
+- At bedtime the oldest Whitlock leaves a lamp in the tower window, "just a little one, so Santa would know
+  the way". During the hush that lamp is one of only three lights left in the village (with the church bell
+  tower and the town tree).
+- Santa sees the lamp and smiles, "because somebody was thinking of him".
+- He fills every stocking, "and Grandmother's too".
+- The children hear something and peek from the middle upstairs window. They miss him, and get back to bed
+  quickly "before Mom and Dad find out".
+
+**To settle when this house's Christmas Eve is next touched:**
+
+- The village story has nearly everybody at the church service early in the evening, with houses dim until
+  people walk home. The Christmas Eve table above has a feast at 6:00 and carols by the fire at 7:00, with no
+  service. One of them has to move.
+- The village goes to bed early and hushes before Santa. Above, the parents fill the stockings at 11:00 PM,
+  which Santa now does himself in the story.
+- The children's peek moves from a fixed 12:05 AM to right after Santa leaves this house.
+
+If this house's story changes any of this, change its part in `VILLAGE_STORY.md` and the bedtime story too.
 
 ## Decisions (Colton, 2026-11-29)
 

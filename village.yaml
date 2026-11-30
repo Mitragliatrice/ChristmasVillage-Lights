@@ -69,57 +69,111 @@ houses:
     show:
       x: 0.30                # left-to-right position in the village, 0..1 (when Santa's sweep reaches it)
 
-  # PLACEHOLDER houses below: slugs, pixel counts, and positions are guesses so the show scripts have a
-  # full village to dry-run against. Replace each one when the real house is measured.
-  - slug: bakery
-    hostname: village-bakery
+  # PLACEHOLDER buildings below: these are the real buildings in Colton's village (VILLAGE_STORY.md), but
+  # pixel counts, segments and positions are guesses so the scripts have a full village to dry-run against.
+  # Replace each one when the real building is measured.
+  - slug: farm               # The farm
+    hostname: village-farm
+    status: planned
+    placeholder: true
+    pixel_count: 4           # PLACEHOLDER
+    abl_ma: 500
+    segments:
+      - {name: barn, start: 0, stop: 3}
+      - {name: silo, start: 3, stop: 4}
+    show: {x: 0.05}
+  - slug: cottage               # The cottage
+    hostname: village-cottage
+    extras: [chimney]        # a light shining up the chimney; not wired or placed yet
+    status: planned
+    placeholder: true
+    pixel_count: 4           # PLACEHOLDER
+    abl_ma: 500
+    segments:
+      - {name: main, start: 0, stop: 4}
+    show: {x: 0.15}
+  - slug: blue-house               # The blue house
+    hostname: village-blue-house
+    extras: [chimney]        # a light shining up the chimney; not wired or placed yet
     status: planned
     placeholder: true
     pixel_count: 6           # PLACEHOLDER
     abl_ma: 500
-    floors: 1
     segments:
-      - {name: shop, start: 0, stop: 3}
-      - {name: upstairs, start: 3, stop: 6}
-    show: {x: 0.10}
-
-  - slug: church
+      - {name: main, start: 0, stop: 6}
+    show: {x: 0.40}
+  - slug: toy-shoppe               # The toy shoppe
+    hostname: village-toy-shoppe
+    extras: [chimney]        # a light shining up the chimney; not wired or placed yet
+    status: planned
+    placeholder: true
+    pixel_count: 5           # PLACEHOLDER
+    abl_ma: 500
+    segments:
+      - {name: shop, start: 0, stop: 5}
+    show: {x: 0.50}
+  - slug: school               # The school
+    hostname: village-school
+    status: planned
+    placeholder: true
+    pixel_count: 3           # PLACEHOLDER
+    abl_ma: 500
+    segments:
+      - {name: main, start: 0, stop: 3}
+    show: {x: 0.60}
+  - slug: library               # The library
+    hostname: village-library
+    status: planned
+    placeholder: true
+    pixel_count: 3           # PLACEHOLDER
+    abl_ma: 500
+    segments:
+      - {name: main, start: 0, stop: 3}
+    show: {x: 0.70}
+  - slug: general-store               # The general store and post office
+    hostname: village-general-store
+    extras: [chimney]        # a light shining up the chimney; not wired or placed yet
+    status: planned
+    placeholder: true
+    pixel_count: 4           # PLACEHOLDER
+    abl_ma: 500
+    segments:
+      - {name: store, start: 0, stop: 4}
+    show: {x: 0.80}
+  - slug: train-station               # The train station
+    hostname: village-train-station
+    status: planned
+    placeholder: true
+    pixel_count: 3           # PLACEHOLDER
+    abl_ma: 500
+    segments:
+      - {name: main, start: 0, stop: 3}
+    show: {x: 0.90}
+  - slug: church               # The church
     hostname: village-church
     status: planned
     placeholder: true
     pixel_count: 4           # PLACEHOLDER
     abl_ma: 500
-    floors: 1
     segments:
       - {name: nave, start: 0, stop: 3}
-      - {name: steeple, start: 3, stop: 4}
-    show: {x: 0.55}
-
-  - slug: bank
-    hostname: village-bank
-    status: planned
-    placeholder: true
-    pixel_count: 3           # PLACEHOLDER
-    abl_ma: 400
-    floors: 1
-    segments:
-      - {name: lobby, start: 0, stop: 3}
-    show: {x: 0.80}
-
-  - slug: tree
+      - {name: tower, start: 3, stop: 4}
+    show: {x: 0.95}
+  - slug: tree               # The town tree
     hostname: village-tree
     status: planned
     placeholder: true
-    led_type: ws2812b-rgb    # RGB fairy wire on its own XIAO
-    color_order: GRB         # PLACEHOLDER: fairy wire is often RGB, verify
-    data_pin: D10
-    pixel_count: 20          # PLACEHOLDER
-    charger_port: null
+    pixel_count: 3           # PLACEHOLDER
     abl_ma: 600
+    led_type: ws2812b-rgb    # PLACEHOLDER: the real tree is ceramic, lit from inside; warm white is wanted,
+                             #   so this will probably become sk6812-rgbw when the tree is built
+    color_order: GRB         # PLACEHOLDER, verify
+    data_pin: D10
+    charger_port: null
     led_ma: 55
-    segments:
-      - {name: tree, start: 0, stop: 20}
     lib_version: null
-    show: {x: 0.45}
+    segments:
+      - {name: tree, start: 0, stop: 3}
+    show: {x: 1.00}
 
-# Add the other houses here as they get measured.
+# Add other buildings here as they get measured.
