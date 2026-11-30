@@ -203,5 +203,8 @@ Colton's answer to all seven draft questions was to follow the suggested answers
 
 ## Open
 
+- **Built later (Colton, 2026-11-30):** he builds the lights one building at a time. When he gets to the
+  cottage there will be better photos, measurements and the lighting specs, and the rooms, pixel counts and
+  brightness here get finalized then. Until that point they are placeholders.
 - The photo shows only the front. If measuring the cottage finds a window on an end wall or the back, it
   joins the room on that side.
