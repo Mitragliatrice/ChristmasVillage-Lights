@@ -17,6 +17,7 @@ WLED endpoints used (confirm on the pinned version, see scripts/FLASHING.md):
 from __future__ import annotations
 
 import copy
+import datetime
 import json
 import time
 import urllib.error
@@ -250,6 +251,8 @@ def diff_subset(expected, actual, path: str = "") -> list[str]:
             out += diff_subset(v, actual[i], f"{path}[{i}]")
     elif actual is _MISSING:
         out.append(f"{path}: missing (expected {expected!r})")
+    elif isinstance(expected, float) and isinstance(actual, (int, float)) and abs(actual - expected) < 1e-3:
+        pass  # the board stores 32-bit floats: 39.7 reads back as 39.70000076
     elif actual != expected:
         out.append(f"{path}: expected {expected!r}, got {actual!r}")
     return out
@@ -305,6 +308,7 @@ class FakeWLED:
                                "fx": 0, "col": [[255, 160, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0]]}]}
         self.presets = {"0": {}}
         self.files: dict[str, str] = {}
+        self.clock = datetime.datetime(2026, 12, 1, 15, 0, 0)  # what the board thinks the time is
 
     # transport interface
     def __call__(self, method, url, body, headers, timeout):
@@ -359,7 +363,8 @@ class FakeWLED:
 
     def _info(self):
         led = self.cfg["hw"]["led"]
-        return {"ver": self.version, "vid": 2605030, "release": self.release, "arch": "esp32-c3",
+        t = self.clock
+        return {"time": f"{t.year}-{t.month}-{t.day}, {t:%H:%M:%S}", "ver": self.version, "vid": 2605030, "release": self.release, "arch": "esp32-c3",
                 "name": self.cfg["id"]["name"], "mac": "a0b1c2d3e4f5", "ip": "192.168.1.50",
                 "leds": {"count": led["total"], "pwr": 0, "maxpwr": led["maxpwr"], "rgbw": True},
                 "wifi": {"rssi": -58, "signal": 84}}

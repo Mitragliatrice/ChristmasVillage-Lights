@@ -36,8 +36,8 @@ upstairs bedrooms are baffled from each other, with a floor shelf between the fl
 
 | Story time | Scene | What the windows show |
 |---|---|---|
-| 4:30 PM | Dusk. The watcher lights the turret lamp | Turret only, low warm lamp |
-| 5:00 PM | Everyone home | Family room warm |
+| Sunset | Dusk. The watcher lights the turret lamp | Turret only, low warm lamp |
+| 5:30 PM | Everyone home | Family room warm |
 | 5:45 PM | Christmas Eve supper | Dining room candle flicker, family room dims |
 | 6:45 PM | Supper's over, fire lit | Dining dark, family room fireplace flicker |
 | 7:30 PM | Children go up for a story | Children's room lamp |
@@ -55,8 +55,8 @@ Neighbors visit and everyone stays up about an hour later.
 
 | Story time | Scene | What the windows show |
 |---|---|---|
-| 4:30 PM | Turret lamp lit | Turret, low lamp |
-| 5:00 PM | Everyone home | Family room warm |
+| Sunset | Turret lamp lit | Turret, low lamp |
+| 5:30 PM | Everyone home | Family room warm |
 | 6:00 PM | A late, slow supper | Dining candle, family dims |
 | 7:00 PM | The neighbors come over | Family room bright, dining dark |
 | 9:00 PM | Children upstairs, late for once | Children's room lamp |
@@ -73,9 +73,9 @@ Everyone stays up later, and the children don't really sleep.
 
 | Story time | Scene | What the windows show |
 |---|---|---|
-| 4:30 PM | Turret lamp lit early | Turret lamp, full |
-| 5:00 PM | Everyone home, the tree is lit | Family room bright |
-| 5:30 PM | Christmas Eve feast | Dining room full candle, family dims |
+| Sunset | Turret lamp lit early | Turret lamp, full |
+| 5:30 PM | Everyone home, the tree is lit | Family room bright |
+| 6:00 PM | Christmas Eve feast | Dining room full candle, family dims |
 | 7:00 PM | Carols by the fire | Dining dark, family fireplace |
 | 8:30 PM | Children sent to bed | Children's room lamp |
 | 9:00 PM | Lights out, mostly | Children's nightlight |
@@ -114,8 +114,8 @@ out for fireworks instead of Santa.
 
 | Story time | Scene | What the windows show |
 |---|---|---|
-| 4:30 PM | Turret lamp lit | Turret lamp |
-| 5:00 PM | Getting ready for the party | Family room warm, parents' room lamp |
+| Sunset | Turret lamp lit | Turret lamp |
+| 5:30 PM | Getting ready for the party | Family room warm, parents' room lamp |
 | 6:00 PM | Guests arrive, candlelit buffet | Family room bright, dining full candle |
 | 8:30 PM | Dancing in the family room | Family bright, dining candle a little lower |
 | 10:00 PM | Grandmother turns in early | Her candle, out at 10:30 |

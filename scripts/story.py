@@ -31,6 +31,7 @@ from pathlib import Path
 import yaml
 
 import village as vlib
+import wled as wledlib
 
 # Named looks. `fx` is a WLED effect *name*; show.py turns it into the device's effect id
 # (GET /json/eff) and falls back to FX_FALLBACK_IDS in dry runs.
@@ -49,6 +50,10 @@ LOOKS: dict[str, dict] = {
 FX_FALLBACK_IDS = {"Solid": 0, "Fire Flicker": 45, "Candle": 88}
 
 DEFAULT_FADE = 4.0
+# Where an `at: sunset` scene sits on the story clock for previews and for ordering. On the board the
+# scene is started by a WLED sunset timer, at the real sunset for the board's location.
+SUNSET_NOMINAL = 16 * 60 + 30
+SUNSET_MAX_OFFSET = 120  # WLED clamps sunset timer offsets to +/-120 minutes
 
 
 class StoryError(ValueError):
@@ -62,6 +67,7 @@ class Scene:
     name: str
     fade: float
     rooms: dict[str, dict] = field(default_factory=dict)  # segment name -> resolved look
+    sunset: int | None = None  # `at: sunset` scenes: minutes after (+) or before (-) sunset
 
 
 @dataclass
@@ -86,6 +92,7 @@ class Story:
     dates: dict[str, Night] = field(default_factory=dict)
     path: Path | None = None
     weekend: Night | None = None
+    idle: dict[str, dict] | None = None  # rooms lit when no story is playing (story.yaml `idle:`)
 
     @property
     def scenes(self) -> list[Scene]:
@@ -127,6 +134,20 @@ def parse_clock(text) -> int:
     return h * 60 + m
 
 
+def parse_at(text) -> tuple[int, int | None]:
+    """A scene's `at`: "HH:MM", or "sunset", "sunset+10", "sunset-15". Returns (story minutes, sunset offset)."""
+    t = str(text).strip().lower().replace(" ", "")
+    if not t.startswith("sunset"):
+        return parse_clock(text), None
+    try:
+        offset = int(t[6:] or 0)
+    except ValueError:
+        raise StoryError(f"bad time {text!r}, expected sunset, sunset+10 or sunset-15 (minutes)") from None
+    if abs(offset) > SUNSET_MAX_OFFSET:
+        raise StoryError(f"bad time {text!r}: WLED allows at most {SUNSET_MAX_OFFSET} minutes either side of sunset")
+    return SUNSET_NOMINAL + offset, offset
+
+
 def format_clock(minutes: float) -> str:
     m = int(round(minutes))
     h = (m // 60) % 24
@@ -162,7 +183,9 @@ def _parse_scenes(house: vlib.House, raw_scenes, label: str) -> list[Scene]:
     for n, raw in enumerate(raw_scenes or []):
         name = raw.get("name") or f"scene {n + 1}"
         where = f"{house.slug} story, {label}, scene {name!r}"
-        minutes = parse_clock(raw.get("at"))
+        minutes, sunset = parse_at(raw.get("at"))
+        if sunset is not None and n:
+            raise StoryError(f"{where}: only a night's first scene can be `at: sunset`")
         if minutes < last:
             raise StoryError(f"{where}: at {raw.get('at')} is earlier than the scene before it")
         last = minutes
@@ -174,7 +197,7 @@ def _parse_scenes(house: vlib.House, raw_scenes, label: str) -> list[Scene]:
                 if t not in seg_names:
                     raise StoryError(f"{where}: no segment {t!r} in village.yaml (have {', '.join(seg_names)})")
                 rooms[t] = look
-        scenes.append(Scene(str(raw.get("at")), minutes, name, float(raw.get("fade", DEFAULT_FADE)), rooms))
+        scenes.append(Scene(str(raw.get("at")), minutes, name, float(raw.get("fade", DEFAULT_FADE)), rooms, sunset))
     if not scenes:
         raise StoryError(f"{house.slug} story, {label}: no scenes")
     if scenes[0].minutes >= 24 * 60:
@@ -202,7 +225,27 @@ def load_story(house: vlib.House, path: Path | None = None) -> Story | None:
         if isinstance(raw, list):
             raw = {"scenes": raw}
         dates[mmdd] = Night(mmdd, str(raw.get("name") or mmdd), _parse_scenes(house, raw.get("scenes"), mmdd))
-    return Story(house.slug, nightly, dates, path, weekend)
+    idle = None
+    if data.get("idle"):
+        idle = _parse_scenes(house, [{"at": "00:00", "name": "idle", "rooms": data["idle"]}], "idle")[0].rooms
+    return Story(house.slug, nightly, dates, path, weekend, idle)
+
+
+def idle_rooms(house: vlib.House, story: Story) -> dict[str, dict]:
+    """What the house shows when no story is playing: after a reboot, in the daytime, outside the season.
+
+    story.yaml `idle:` if given. Otherwise how a weeknight ends (the overnight look), so a reboot in the
+    small hours changes nothing. If that is a completely dark house, one dim nightlight in the first room,
+    so a board that just powered up still shows it is alive.
+    """
+    seg_names = [s.name for s in house.segments] or [house.slug]
+    dark = {n: dict(LOOKS["off"], _look="off") for n in seg_names}
+    if story.idle is not None:
+        return {**dark, **story.idle}
+    rooms = room_states(house, story.nightly.scenes, story.nightly.end)
+    if any(look.get("on") for look in rooms.values()):
+        return rooms
+    return {**dark, seg_names[0]: dict(LOOKS["nightlight"], _look="nightlight")}
 
 
 def room_states(house: vlib.House, scenes: list[Scene], minutes: float) -> dict[str, dict]:
@@ -217,15 +260,33 @@ def room_states(house: vlib.House, scenes: list[Scene], minutes: float) -> dict[
 
 
 def full_payload(house: vlib.House, rooms: dict[str, dict], fade: float = 1.0) -> dict:
-    """Payload that sets every room explicitly (used to restore after Santa)."""
+    """Payload that sets every room explicitly and puts master brightness back (used after Santa).
+
+    Master stays ON even when every room is dark: WLED pauses a running playlist while the light is off
+    (playlist.cpp: `if (bri == 0) return`), which would freeze the rest of the night's story.
+    """
     sc = Scene("", 0, "", fade, rooms)
-    return scene_payload(house, sc)
+    return dict(scene_payload(house, sc), on=True, bri=house.default_bri)
+
+
+RGB_WARM = (255, 160, 60)  # what the warm-white chip is approximated by on RGB-only strips (the tree)
+
+
+def _color_for(house: vlib.House, col: list[int]) -> list[int]:
+    """Looks are written as [r, g, b, w]. RGB-only strips have no white chip, so fold W into warm RGB."""
+    col = (list(col) + [0, 0, 0, 0])[:4]
+    if house.led_type in wledlib.RGBW_TYPES:
+        return col
+    w = col[3]
+    return [min(255, col[i] + w * RGB_WARM[i] // 255) for i in range(3)]
 
 
 def scene_payload(house: vlib.House, scene: Scene, first: bool = False) -> dict:
     """POST /json/state body for one scene. `fx` stays a name until the player resolves it.
 
-    The first scene also turns off every room it doesn't mention, so the story starts from a dark house.
+    The first scene of a night also turns off every room it doesn't mention and resets master brightness,
+    so each night starts from a known state whatever happened the night before. Master is never turned
+    off here: rooms go dark by segment, because WLED pauses playlists while the light is off.
     """
     seg_names = [s.name for s in house.segments] or [house.slug]
     segs = [{"id": i, "on": False} for i, n in enumerate(seg_names) if first and n not in scene.rooms]
@@ -233,11 +294,17 @@ def scene_payload(house: vlib.House, scene: Scene, first: bool = False) -> dict:
         seg = {"id": seg_names.index(room)}
         seg.update({k: v for k, v in look.items() if not k.startswith("_")})
         if "col" in seg:
-            seg["col"] = [seg["col"]]
+            # secondary color black: Candle blends between secondary and primary
+            seg["col"] = [_color_for(house, seg["col"]), [0, 0, 0, 0]]
+        if "fx" in seg:
+            seg["pal"] = 0  # default palette, so effects use the look's color
         segs.append(seg)
     segs.sort(key=lambda s: s["id"])
     payload = {"tt": max(0, round(scene.fade * 10)), "seg": segs}
-    if any(look.get("on") for look in scene.rooms.values()):
+    if first:
+        payload["on"] = True
+        payload["bri"] = house.default_bri
+    elif any(look.get("on") for look in scene.rooms.values()):
         payload["on"] = True  # master on if any room lights up
     return payload
 

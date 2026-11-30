@@ -6,7 +6,10 @@
 #
 # `placeholder: true` marks a house whose numbers are guesses (not measured / not wired yet).
 # provision.py refuses to push a placeholder house unless you pass --allow-placeholder.
-# show.py and the other scripts still use placeholders, so --dry-run works before anything is built.
+# The other scripts still use placeholders, so --dry-run works before anything is built.
+#
+# village.local.yaml (gitignored, next to this file) can override anything under `season:` for one
+# copy of the village: its time zone and where it is. Example:  season: {timezone: US-CST, city: Chicago, latitude: 41.9, longitude: -87.6}
 
 wled:
   version: "16.0.1"          # pinned for the whole village. Verify on the first-house bench test.
@@ -19,6 +22,13 @@ season:
   start: "11-25"             # first night stories run (the village goes up around Dec 1)
   end: "01-06"               # last night
   timezone: US-MST           # WLED time zone (Mountain, with daylight saving); boards get time over WiFi (NTP)
+  # Where this copy of the village is, for `at: sunset` scenes. A copy in another city sets its own
+  # timezone, city, latitude and longitude in village.local.yaml (one decimal is plenty).
+  city: Eagle Mountain, Utah # a label only; the board uses the two numbers below
+  latitude: 40.3
+  longitude: -112.0
+  catch_up_minutes: auto     # how often a board that rebooted rejoins its story: auto = as often as its
+                             #   64 timers allow (60, 90, 120...), a number of minutes, or 0 for never
   weekend_nights: [fri, sat] # nights that play a house's `weekend` story (a night belongs to the day it starts)
   santa:                     # the village-wide sweep, compiled into every house's story for that night
     date: "12-24"            # night it happens (a night belongs to the date it starts on)
@@ -57,11 +67,7 @@ houses:
     extras: [turret]         # names only; positions live in house.scad
     lib_version: null
     show:
-      x: 0.30                # left-to-right position in the village, 0..1 (Santa sweep order)
-      bedtime_rank: 3        # lower goes to bed earlier
-      wake_rank: 3           # lower wakes earlier
-      # segment order for bedtime (upstairs first, family room last); default is the reverse of `segments`
-      bedtime_segments: [bed_left, bed_center, bed_right, turret, dining, family]
+      x: 0.30                # left-to-right position in the village, 0..1 (when Santa's sweep reaches it)
 
   # PLACEHOLDER houses below: slugs, pixel counts, and positions are guesses so the show scripts have a
   # full village to dry-run against. Replace each one when the real house is measured.
@@ -75,7 +81,7 @@ houses:
     segments:
       - {name: shop, start: 0, stop: 3}
       - {name: upstairs, start: 3, stop: 6}
-    show: {x: 0.10, bedtime_rank: 1, wake_rank: 0}   # bakery goes to bed first, wakes first
+    show: {x: 0.10}
 
   - slug: church
     hostname: village-church
@@ -87,7 +93,7 @@ houses:
     segments:
       - {name: nave, start: 0, stop: 3}
       - {name: steeple, start: 3, stop: 4}
-    show: {x: 0.55, bedtime: stay_lit, wake_rank: 2}   # own schedule: stays lit through bedtime
+    show: {x: 0.55}
 
   - slug: bank
     hostname: village-bank
@@ -98,7 +104,7 @@ houses:
     floors: 1
     segments:
       - {name: lobby, start: 0, stop: 3}
-    show: {x: 0.80, bedtime_rank: 0, wake_rank: 4}    # bank closes early, opens late
+    show: {x: 0.80}
 
   - slug: tree
     hostname: village-tree
@@ -114,6 +120,6 @@ houses:
     segments:
       - {name: tree, start: 0, stop: 20}
     lib_version: null
-    show: {x: 0.45, bedtime: stay_lit, wake_rank: 1}
+    show: {x: 0.45}
 
 # Add the other houses here as they get measured.

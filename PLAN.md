@@ -164,8 +164,10 @@ Decided in the planning conversation on 2026-11-27. Each item says what we chose
 
 - WLED on every board. Name everything by the house slug.
 - Each house's rooms are WLED segments (contiguous pixel ranges).
-- Village "story" via a Python script over each house's WLED JSON API (and maybe an MCP later):
-  bedtime room by room, bakery wakes first, church/bank on their own schedules, Santa flyover sweep.
+- Village "story": each house tells its own storyline (below), plus a Santa flyover sweep across the village.
+  The village-wide live shows (evening, bedtime room by room, morning with the bakery first) were retired
+  2026-11-28 (Colton): the houses' own stories cover them. Bakery-first and church/bank-on-their-own-schedule
+  now belong in those houses' stories.
 - **Every house has a storyline (decided 2026-11-28).** Written with Colton as each house is built and saved
   in the house folder: `STORY.md` (the story in words) and `story.yaml` (the same story as timed scenes on a
   story clock, per room, using named looks like candle, fireplace, nightlight). `show.py story` plays every
@@ -179,7 +181,19 @@ Decided in the planning conversation on 2026-11-27. Each item says what we chose
   its `show.x`. Why on the boards: no computer has to stay on all month, and each house keeps its story through
   power blips (modular, like the rest of the design). Limits (checked in the WLED v16.0.1 source): 64 timers
   on ESP32-C3, date ranges may wrap past New Year, presets 1-250, 100 playlist entries. Weeknight/weekend uses
-  weekday-masked timers (two per run of regular nights); the Victorian's whole season uses 9. If a board reboots mid-evening it shows its boot preset until the next evening's timer.
+  weekday-masked timers (two per run of regular nights); the Victorian's whole season uses 9. **Sunset start (2026-11-28, Colton):** a night's first
+  scene can be `at: sunset`, run by a WLED sunset timer from the board's latitude/longitude
+  (`season.latitude/longitude`); all later scenes stay on the clock. **Catch-up (2026-11-28, Colton):** each
+  night also gets a timer every hour (`season.catch_up_minutes: auto`, wider if 64 timers run short) that
+  sets every room to where the story is and plays on, so a rebooted or fiddled-with board rejoins within the
+  hour. Regular nights use season-long timers; special dates are listed after them and win on their date
+  (WLED applies the last matching timer in a minute), which keeps the Victorian at 60 timers with hourly
+  catch-up. **Idle look (2026-11-28, Colton):** boot preset 1 is a dim nightlight (the story's `idle:`, else
+  how a weeknight ends), not every room on. **Other locations:** a copy of the village overrides time zone
+  and location in a gitignored `village.local.yaml`.
+  Stories never switch the board's master power off (WLED pauses playlists while it is off) and each night's
+  first scene resets master brightness, so one odd night can't carry into the next. Turning a house off in the
+  app pauses its story; choosing an effect or preset in the app stops it until the next catch-up timer.
 - Back up each house's WLED config/presets into its folder so copies can be restored. WiFi passwords are
   believed to live in `wsec.json` (never commit it); `cfg.json` still holds the SSID, static IP and mDNS name,
   so strip those before committing. Verify on the pinned version.
@@ -198,10 +212,9 @@ Decided in the planning conversation on 2026-11-27. Each item says what we chose
   0 to 2), so values copy straight into WLED.
 - **Scripts (decided 2026-11-28):** `scripts/provision.py` pushes each house's config from village.yaml over
   `/json/cfg` and saves its segments as **boot preset 1**; `backup.py` uses `/json/cfg` + `/presets.json` and
-  never downloads `wsec.json`; `show.py` (evening, bedtime, morning, santa) builds a timeline first so
+  never downloads `wsec.json`; `show.py` (story preview, santa) builds a timeline first so
   `--dry-run` needs no hardware; `ota.py` updates one house at a time and stops at the first failure. Every
-  script takes `--dry-run`. Per-house show settings (`x`, `bedtime_rank`, `wake_rank`, `bedtime_segments`,
-  `bedtime: stay_lit`) live in a `show:` block in village.yaml. The IP override file is `hosts.local.yaml`
+  script takes `--dry-run`. A house's left-to-right position for Santa (`x`) lives in a `show:` block in village.yaml. The IP override file is `hosts.local.yaml`
   (gitignored). Houses not yet measured are marked `placeholder: true` and provision.py refuses them
   without `--allow-placeholder`.
 - **Lib versioning:** tag lib releases (`lib-v1`, ...). Each house records the lib tag, OpenSCAD version and
@@ -214,6 +227,12 @@ Decided in the planning conversation on 2026-11-27. Each item says what we chose
 2. Follow its BUILD.md (pixel map, wire lengths, pins).
 3. Flash WLED, restore that house's cfg/presets, set their WiFi.
 4. Run the same scripts with their hostnames. Adjust fit clearance if their casting differs.
+
+- **Later, not designed yet (Colton, 2026-11-28):** a family who is gifted a village should be able to set it
+  up, manage all their buildings as one village, and add new buildings easily, without Python or YAML.
+  Until that is designed, keep things compatible with it: per-copy settings in one place
+  (`village.local.yaml`, `hosts.local.yaml`), each house self-contained in `houses/<slug>/`, boards that run
+  with no computer, and scripts a future app could call.
 
 ## Level shifter (standard on every house)
 

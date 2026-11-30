@@ -108,5 +108,14 @@ scripts or this guide if any are wrong:
       their date ranges and weekdays (a weekend timer has only Fri and Sat checked). These were checked against
       the v16.0.1 source (`POST /upload`, `timers.ins` keys, 64 timers, wrapping date ranges, `dow` bit 0 =
       Monday, NTP zone 6 = US Mountain, Candle = effect 88, Fire Flicker = 45), so this confirms the real board.
+- [ ] Config → Time & Macros shows today's sunset within a couple of minutes of what `season.py --dry-run`
+      prints, and the sunset timers are listed as sunset (not as a clock time).
+- [ ] **Two timers in one minute:** on a special date (or with the clock set to Dec 25, 6 PM) the special
+      night's preset is the one that ends up playing. The season relies on WLED applying the last matching
+      timer in its list (read from `ntp.cpp checkTimers` in v16.0.1, never seen on a board).
+- [ ] Pull the power mid-evening: the house comes back in its idle look and rejoins the story at the next
+      hour.
+- [ ] The Victorian's presets.json is about 40 KB with 150+ presets. Check scenes still change promptly
+      late in the file (the last presets are the slowest to load).
 - [ ] Set the board's clock a minute before a scene (or edit a timer to fire in 2 minutes) and watch the playlist
       step through scenes.

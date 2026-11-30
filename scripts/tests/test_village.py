@@ -67,3 +67,29 @@ def test_unknown_house(village_file):
     v = vlib.load_village(village_file(MINIMAL))
     with pytest.raises(vlib.VillageError, match="unknown house"):
         v.select(["nope"])
+
+
+def _args(houses, dry_run=False):
+    import argparse
+    return argparse.Namespace(houses=houses, village=str(vlib.DEFAULT_VILLAGE), hosts=None, dry_run=dry_run)
+
+
+def test_village_wide_run_skips_houses_not_built_yet():
+    said = []
+    _, houses = vlib.houses_from_args(_args([]), log=said.append)
+    assert houses == [] and "victorian" in said[0]      # everything is still `planned`
+    _, houses = vlib.houses_from_args(_args(["victorian"]), log=said.append)
+    assert [h.slug for h in houses] == ["victorian"]    # naming a house includes it
+    _, houses = vlib.houses_from_args(_args([], dry_run=True), log=said.append)
+    assert len(houses) == 5                             # dry runs still see the whole village
+
+
+def test_village_local_yaml_overrides_the_season_for_one_copy(tmp_path):
+    (tmp_path / "village.yaml").write_text(vlib.DEFAULT_VILLAGE.read_text())
+    (tmp_path / "village.local.yaml").write_text("season: {timezone: US-CST, latitude: 41.9, longitude: -87.6}\n")
+    s = vlib.load_village(tmp_path / "village.yaml").season
+    assert (s["timezone"], s["latitude"], s["longitude"]) == ("US-CST", 41.9, -87.6)
+    assert s["start"] == "11-25" and s["santa"]["date"] == "12-24"     # the rest still comes from village.yaml
+    (tmp_path / "village.local.yaml").write_text("houses: []\n")
+    with pytest.raises(vlib.VillageError, match="season"):
+        vlib.load_village(tmp_path / "village.yaml")
