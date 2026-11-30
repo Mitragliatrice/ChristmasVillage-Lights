@@ -196,5 +196,8 @@ If this building's story changes any of this, change its part in `VILLAGE_STORY.
 
 ## Still open
 
+- **Zones and pixel counts are provisional.** Colton is building the lights one building at a time
+  (2026-11-30). When he gets to the station, this story gets better photos, measurements and the lighting
+  specs, and the zones, pixel counts and brightness are finalized then.
 - Check on the real station: do the dormer windows let a pixel shine through, and is there a chimney?
 - Ben Marlowe's 5:40 (see "Ties to the rest of the village").
