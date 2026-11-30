@@ -142,7 +142,7 @@ dates:
           nave: warm
           rose: warm
       - at: "17:30"
-        name: the service begins, every pew is full
+        name: the service begins with the children's pageant, every pew is full
         rooms:
           tower: off
           nave: bright
@@ -293,7 +293,7 @@ dates:
           tower: lamp
           belfry: {look: lamp, bri: 255}
       - at: "24:00"
-        name: the bell rings in the New Year
+        name: the bell rings in the New Year, the school bell answers
         fade: 0
         rooms:
           all: bright

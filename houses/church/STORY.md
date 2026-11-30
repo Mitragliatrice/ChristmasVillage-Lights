@@ -26,7 +26,8 @@ on the snow in front. No chimney.
   choir.
 - **The choir, who are also the village carolers** (the figures in front of the church). They practice here
   on weeknights and go caroling round the village on Friday and Saturday.
-- **Everybody, on Christmas Eve.** Even the farmer.
+- **Everybody, on Christmas Eve.** Even the farmer. The schoolchildren give their Christmas pageant here,
+  led by their teacher, Miss Bell.
 
 ## Zones
 
@@ -79,7 +80,7 @@ The one night the whole village is in this building. The service is early so the
 | Story time | Scene | What the windows show |
 |---|---|---|
 | Sunset (about 5:05 PM) | The bell calls the whole village to church | Tower, belfry, windows and round window all lit |
-| 5:30 PM | The service begins, every pew is full | Windows and round window at their brightest all season |
+| 5:30 PM | The service begins with the children's Christmas pageant, led by Miss Bell the schoolteacher. Every pew is full | Windows and round window at their brightest all season |
 | 6:15 PM | The last carol, by candlelight | Slow fade to full candle flicker |
 | 6:30 PM | The doors open and everyone walks home through the snow | Warm and steady |
 | 7:00 PM | The church is empty | Dim |
@@ -119,7 +120,7 @@ A watch night service, and the bell rings in the New Year.
 | 10:30 PM | The doors open for the watch night service | Windows and round window warm |
 | 11:00 PM | Watch night, by candlelight | Full candle flicker |
 | 11:55 PM | Finch climbs to the bell | Stairs lit, belfry full |
-| 12:00 AM | **The bell rings in the New Year** | Everything blazes for two minutes, the same minute as the Victorian |
+| 12:00 AM | **The bell rings in the New Year**, and the school bell next door answers | Everything blazes for two minutes, the same minute as the Victorian and the school |
 | 12:02 AM | The last hymn | Windows warm, belfry lamp |
 | 12:30 AM | Everyone walks home | Windows dim |
 | 1:00 AM | Doors locked | Only the vigil candle; belfry low |
@@ -136,6 +137,9 @@ A watch night service, and the bell rings in the New Year.
   draft has a feast at 6:00 and carols at 7:00, so its feast would move to about 6:45.
 - **Christmas morning.** The Victorian goes to daylight at 9:30 AM, which is when the Christmas service
   starts: the family has left for church.
+- **The school** (its draft story, PR #15). The village children, led by Miss Bell, give their Christmas
+  pageant here at the start of the Christmas Eve service (5:30 PM). On New Year's Eve the school bell rings
+  at midnight along with the church bell.
 - **The carolers** pass every house between 7:15 and 8:45 PM on Fridays and Saturdays, if a house wants to
   react.
 
