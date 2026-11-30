@@ -25,6 +25,18 @@ def _compiled(**kw):
     return season.compile_house(house, storylib.load_story(house), _season(**kw))
 
 
+def _story_without_own_santa(house, path=None):
+    """The Victorian's story with its scripted Santa scenes unmarked, as a house with no visit of its own."""
+    st = _real_load_story(house, path)
+    for night in st.nights():
+        for sc in night.scenes:
+            sc.santa = False
+    return st
+
+
+_real_load_story = storylib.load_story
+
+
 def test_story_has_nightly_and_christmas_nights():
     st = storylib.load_story(_vic())
     assert st.night_for(None) is st.nightly
@@ -200,7 +212,8 @@ def test_playlist_timing_matches_story():
 
 
 def test_santa_flash_only_on_christmas_eve_and_offset_by_position():
-    c = _compiled()
+    house = _vic()
+    c = season.compile_house(house, _story_without_own_santa(house), _season())
     eve = c.presets[str(c.playlists["12-24"])]["playlist"]
     names = [c.presets[str(p)].get("n", "") for p in eve["ps"]]
     assert any("santa flash" in n for n in names)
@@ -349,12 +362,13 @@ def test_push_to_fake_board():
 def test_cli_dry_run(capsys, tmp_path):
     assert season.main(["victorian", "--dry-run", "--out", str(tmp_path)]) == 0
     out = capsys.readouterr().out
-    assert "Christmas Eve" in out and "Santa passes" in out
+    assert "Christmas Eve" in out and "Santa's visit on 12-24 is scripted" in out
     assert json.loads((tmp_path / "presets.json").read_text())
     assert json.loads((tmp_path / "timers.json").read_text())["timers"]["ins"]
 
 
-def test_show_preview_christmas_eve_includes_santa():
+def test_show_preview_christmas_eve_includes_santa(monkeypatch):
+    monkeypatch.setattr(storylib, "load_story", _story_without_own_santa)
     houses = [_vic()]
     tl = show.story_show(houses, date="12-24", season=_season(), log=lambda m: None)
     labels = [e.label for e in tl.sorted()]
@@ -366,10 +380,56 @@ def test_show_preview_christmas_eve_includes_santa():
 
 def test_wall_clock_after_midnight_uses_previous_nights_story():
     houses = [_vic()]
-    # 12:30 AM: still the previous night; with date given explicitly, Christmas Eve's 12:15 scene is past
-    tl = show.story_show(houses, clock="wall", now_minutes=30, date="12-24", season=_season(), log=lambda m: None)
+    # 12:30 AM: still the previous night; with date given explicitly, New Year's Eve's 12:02 scene is past
+    tl = show.story_show(houses, clock="wall", now_minutes=30, date="12-31", season=_season(), log=lambda m: None)
     future = [e for e in tl.sorted() if e.t > 0]
     assert future and "1:00 AM" in future[0].label
+
+
+def test_victorian_scripts_its_own_santa_visit_so_no_flash():
+    c = _compiled()
+    eve = c.presets[str(c.playlists["12-24"])]["playlist"]
+    names = [c.presets[str(p)].get("n", "") for p in eve["ps"]]
+    assert not any("santa flash" in n for n in names)
+    # seconds on the story clock: the chimney flare comes 23 s after Santa is seen (12:01:15 -> 12:01:38)
+    i, j = (next(k for k, n in enumerate(names) if w in n) for w in ("Santa sees", "up the chimney"))
+    assert sum(eve["dur"][i:j]) == 230
+    tl = show.story_show([_vic()], date="12-24", season=_season(), log=lambda m: None)
+    assert not any("Santa passes" in e.label for e in tl.events)
+    assert len(c.timers) <= season.MAX_TIMERS
+
+
+def test_chimney_is_bright_only_while_santa_is_there():
+    house = _vic()
+    st = storylib.load_story(house)
+    bright = [(n.key, sc.name) for n in st.nights() for sc in n.scenes
+              if sc.rooms.get("chimney", {}).get("bri", 0) > storylib.CHIMNEY_MAX_BRI and sc.rooms["chimney"]["on"]]
+    assert bright and all(key == "12-24" for key, _ in bright)
+    # the hush: just before Santa, only the turret is lit, low, and the chimney is dark
+    hush = storylib.room_states(house, st.dates["12-24"].scenes, 24 * 60)
+    assert [r for r, look in hush.items() if look["on"]] == ["turret"] and hush["turret"]["bri"] <= 60
+    # every night ends with the chimney out, except the all-night Christmas glow, where it is out too
+    for night in st.nights():
+        assert not storylib.room_states(house, night.scenes, night.end)["chimney"]["on"], night.key
+
+
+def test_chimney_rules(tmp_path):
+    def load(body):
+        p = tmp_path / "story.yaml"
+        p.write_text("house: victorian\nnightly:\n" + body)
+        return storylib.load_story(_vic(), p)
+    with pytest.raises(storylib.StoryError, match="chimney"):
+        load('  - {at: "17:00", rooms: {chimney: bright}}\n')
+    st = load('  - {at: "17:00", rooms: {chimney: {look: fireplace, bri: 90}}}\n'
+              '  - {at: "18:00", rooms: {all: bright}}\n'
+              '  - {at: "19:00:30", santa: true, rooms: {chimney: bright}}\n'
+              '  - {at: "20:00", rooms: {all: off}}\n')
+    assert "chimney" not in st.scenes[1].rooms          # `all` never lights a chimney
+    assert st.scenes[2].minutes == 19 * 60 + 0.5 and st.scenes[2].santa
+    assert st.scenes[3].rooms["chimney"]["on"] is False  # `all: off` does put it out
+    assert storylib.format_clock(st.scenes[2].minutes) == "7:00:30 PM"
+    with pytest.raises(storylib.StoryError, match="whole minute"):
+        load('  - {at: "17:00:30", rooms: {family: warm}}\n')
 
 
 def test_show_preview_weekend():

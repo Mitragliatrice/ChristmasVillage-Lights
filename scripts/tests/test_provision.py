@@ -24,7 +24,7 @@ def test_cfg_patch_matches_standards():
     assert bus["order"] == 0          # GRB
     assert bus["rgbwm"] == 0 and led["rgbwm"] == 0   # auto-white None
     assert bus["ledma"] == 80 and led["maxpwr"] == 1000 == bus["maxpwr"]
-    assert led["total"] == bus["len"] == 17
+    assert led["total"] == bus["len"] == 18
     assert patch["def"]["ps"] == wled.BOOT_PRESET_ID
 
 
@@ -43,7 +43,7 @@ def test_provision_end_to_end_on_fake_device():
     assert fake.cfg["hw"]["led"]["ins"][0]["pin"] == [10]
     assert [(s["n"], s["start"], s["stop"]) for s in fake.state["seg"]] == [
         ("family", 0, 5), ("dining", 5, 8), ("bed_right", 8, 11), ("bed_center", 11, 13),
-        ("bed_left", 13, 15), ("turret", 15, 17)]
+        ("bed_left", 13, 15), ("turret", 15, 17), ("chimney", 17, 18)]
     assert fake.presets["1"]["n"] == "village-default"
     assert ("POST", "/json/state", {"rb": True}) in fake.log
     # reboot happens after config and before segments
