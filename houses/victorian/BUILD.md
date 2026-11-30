@@ -138,7 +138,10 @@ roughly 165 x 105 (estimate from the rim widths). With ~25 mm open at the front 
 the real house, glue 2 mm black craft foam to the shelf's front and side edges and the baffles' front and
 top edges (~20 mm, trimmed to fit), and note it here.
 
-## Pixel map (from the fit card, 17 pixels)
+## Pixel map (from the fit card, 17 pixels, plus the chimney pixel)
+
+**Chimney pixel (Colton, 2026-11-30):** pixel 17, the last in the chain after the turret pixels, on a clip-on
+shielded part aimed up the hollow chimney (being designed; position not set yet). WLED segment `chimney`.
 
 ![panel layout](layout.svg)
 
