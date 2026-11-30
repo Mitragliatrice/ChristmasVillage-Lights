@@ -87,10 +87,13 @@ houses:
     extras: [chimney]        # a light shining up the chimney; not wired or placed yet
     status: planned
     placeholder: true
-    pixel_count: 4           # PLACEHOLDER
+    pixel_count: 6           # PLACEHOLDER: rooms proposed from a photo (houses/cottage/STORY.md), not measured
     abl_ma: 500
-    segments:
-      - {name: main, start: 0, stop: 4}
+    segments:                # provisional; stop is exclusive
+      - {name: parlor, start: 0, stop: 2}           # left front window and the door: the front room with the hearth
+      - {name: kitchen, start: 2, stop: 4}          # right front window: Clara's kitchen and cookstove
+      - {name: chimney_parlor, start: 4, stop: 5}   # one pixel up the left chimney (the right one for Santa)
+      - {name: chimney_kitchen, start: 5, stop: 6}  # one pixel up the right chimney (the wrong one)
     show: {x: 0.15}
   - slug: blue-house               # The blue house
     hostname: village-blue-house

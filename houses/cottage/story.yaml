@@ -1,48 +1,324 @@
-# Timed scenes for this house's STORY.md.
-# Loaded onto the board for the season: python scripts/season.py <slug>
-# Preview without lights:            python scripts/show.py story <slug> --dry-run [--date 12-24]
+# Timed scenes for STORY.md. Loaded onto the board for the season by: python scripts/season.py cottage
+# Preview: python scripts/show.py story cottage --dry-run [--date 12-24 | --date weekend]
+# DRAFT 1 (2026-11-30): Amos and Clara Birdwell, the village baker and her woodcarver husband.
+# Rooms and pixel counts are proposed from a photo and are placeholders until the cottage is measured.
+# See houses/_template/story.yaml for the format.
 #
-# nightly: the scenes for every night of the season (village.yaml season.start..end)
-# weekend: optional, replaces nightly on weekend nights (village.yaml season.weekend_nights, default Fri + Sat)
-# dates:   MM-DD -> {name, scenes} replacing the nightly scenes that night (Christmas Eve, Christmas Day).
-#          A night belongs to the date it starts on. Santa's sweep (village.yaml season.santa) is added
-#          automatically on its night.
-#
-# idle:    optional, rooms -> looks shown when no story is playing (after a power-up, in the daytime).
-#          Default: how a weeknight ends, or a one-pixel nightlight if that is a dark house.
-#
-# at:    story clock, HH:MM. Past midnight keep counting ("24:30" = 12:30 AM). Scenes must be in order.
-#        A night's first scene can be `sunset` (or sunset+10, sunset-15 in minutes): the board works out
-#        the real sunset for its location (village.yaml season.latitude/longitude). Every other scene is a
-#        clock time, so bedtimes stay put while dusk moves through the season.
-# rooms: WLED segment name from village.yaml (or "all") -> a look, or {look: ..., bri: 0-255, color: [r,g,b,w]}
-#        Rooms a scene doesn't mention keep doing what they were doing.
-# fade:  seconds to fade into the scene (default 4)
-#
-# Looks (scripts/story.py): off, warm, dim, nightlight, lamp, candle, fireplace, moonlight, bright
+# Chimney lights (chimney_parlor, chimney_kitchen) follow the village rule: a faint fire glow only while
+# that fire is lit, never above bri 90 here. They go bright only in Santa's visit, which is not in this file.
 
-# PLACEHOLDER: this is the template story, not this building's story. Write STORY.md with Colton first,
-# then replace these scenes. Santa's part is in STORY.md "Santa's visit" and ../../VILLAGE_STORY.md.
 house: cottage
+
+# When no story is playing (just powered up, daytime, outside the season): the small lamp Clara leaves in
+# the kitchen window, one pixel.
+idle:
+  kitchen: nightlight
+
+# Weeknights (Sun-Thu) of the season, except the dates below. Early to bed, and up before dawn to bake.
 nightly:
   - at: sunset
-    name: dusk
+    name: dusk, Clara starts supper
+    fade: 8
     rooms:
-      all: warm
-  - at: "22:00"
-    name: lights out
+      kitchen: warm
+      chimney_kitchen: {look: fireplace, bri: 60}
+
+  - at: "17:30"
+    name: Amos brings in wood and lights the parlor fire
+    fade: 8
     rooms:
-      all: off
+      parlor: {look: fireplace, bri: 170}
+      chimney_parlor: {look: fireplace, bri: 60}
+
+  - at: "18:00"
+    name: supper at the kitchen table
+    fade: 6
+    rooms:
+      kitchen: candle
+      parlor: {look: fireplace, bri: 110}   # the fire burns by itself while they eat
+
+  - at: "18:45"
+    name: tomorrow's dough set to rise by the stove
+    fade: 8
+    rooms:
+      kitchen: dim
+      chimney_kitchen: {look: fireplace, bri: 35}   # the stove is banked, just warm enough for the dough
+
+  - at: "19:00"
+    name: whittling and knitting by the fire
+    fade: 6
+    rooms:
+      parlor: lamp
+      chimney_parlor: {look: fireplace, bri: 75}
+
+  - at: "20:15"
+    name: Clara checks the dough and turns down the kitchen lamp
+    fade: 10
+    rooms:
+      kitchen: off
+      chimney_kitchen: off
+
+  - at: "20:30"
+    name: lamp out, the fire burns down
+    fade: 15
+    rooms:
+      parlor: {look: fireplace, bri: 70}
+      chimney_parlor: {look: fireplace, bri: 40}
+
+  - at: "21:00"
+    name: bakers go to bed early
+    fade: 20
+    rooms:
+      parlor: off
+      chimney_parlor: off
+
+  # The cottage is the first house up in the village.
+  - at: "29:00"
+    name: Clara lights the stove (5 AM)
+    fade: 6
+    rooms:
+      kitchen: lamp
+      chimney_kitchen: {look: fireplace, bri: 60}
+
+  - at: "29:20"
+    name: bread in the oven
+    fade: 10
+    rooms:
+      kitchen: warm
+      chimney_kitchen: {look: fireplace, bri: 90}
+
+  - at: "29:55"
+    name: bread's out, Clara carries it to the general store
+    fade: 20
+    rooms:
+      kitchen: off
+      chimney_kitchen: off
+
+# Friday and Saturday nights (village.yaml season.weekend_nights): Clara baked double in the afternoon,
+# so they stay up for checkers and pie, and nobody gets up at 5.
+weekend:
+  - at: sunset
+    name: dusk, the last of the double baking
+    fade: 8
+    rooms:
+      kitchen: warm
+      chimney_kitchen: {look: fireplace, bri: 85}
+  - at: "17:30"
+    name: Amos lights the parlor fire
+    fade: 8
+    rooms:
+      parlor: {look: fireplace, bri: 170}
+      chimney_parlor: {look: fireplace, bri: 60}
+  - at: "18:15"
+    name: a slow supper
+    fade: 6
+    rooms:
+      kitchen: candle
+      parlor: {look: fireplace, bri: 110}
+      chimney_kitchen: {look: fireplace, bri: 45}
+  - at: "19:15"
+    name: checkers by the fire
+    fade: 6
+    rooms:
+      parlor: warm
+      kitchen: dim
+      chimney_parlor: {look: fireplace, bri: 80}
+  - at: "20:30"
+    name: pie, and a rematch
+    fade: 6
+    rooms:
+      kitchen: warm
+  - at: "21:00"
+    name: the stove goes cold
+    fade: 10
+    rooms:
+      kitchen: off
+      chimney_kitchen: off
+      parlor: lamp
+  - at: "22:15"
+    name: lamp out, the fire burns down
+    fade: 15
+    rooms:
+      parlor: {look: fireplace, bri: 70}
+      chimney_parlor: {look: fireplace, bri: 40}
+  - at: "22:45"
+    name: late for the Birdwells
+    fade: 20
+    rooms:
+      parlor: off
+      chimney_parlor: off
 
 dates:
+  # Fits VILLAGE_STORY.md: church first (houses dim), walk home, early bed, dark for the hush.
+  # ASSUMED: the service runs about 6 to 7 PM (the village story has not set the time yet).
   "12-24":
     name: Christmas Eve
     scenes:
       - at: sunset
-        name: dusk
+        name: the last Christmas baking, for the whole village
+        fade: 8
         rooms:
-          all: warm
-      - at: "24:30"
-        name: lights out after Santa
+          kitchen: bright
+          chimney_kitchen: {look: fireplace, bri: 90}
+      - at: "17:40"
+        name: off to church, one lamp left in the kitchen window
+        fade: 10
+        rooms:
+          kitchen: nightlight
+          chimney_kitchen: {look: fireplace, bri: 35}
+      - at: "19:15"
+        name: home through the snow, Amos lights the parlor fire
+        fade: 8
+        rooms:
+          parlor: {look: fireplace, bri: 190}
+          chimney_parlor: {look: fireplace, bri: 75}
+          kitchen: warm
+      - at: "19:45"
+        name: gingerbread on the parlor mantel and a candle in the window
+        fade: 6
+        rooms:
+          parlor: candle
+          kitchen: dim
+      - at: "20:30"
+        name: Clara lets the kitchen stove go stone cold, on purpose
+        fade: 15
+        rooms:
+          kitchen: off
+          chimney_kitchen: off
+      - at: "20:45"
+        name: candle out, the fire burns down
+        fade: 15
+        rooms:
+          parlor: {look: fireplace, bri: 60}
+          chimney_parlor: {look: fireplace, bri: 35}
+      - at: "21:00"
+        name: there goes the cottage, first house dark
+        fade: 20
+        rooms:
+          parlor: off
+          chimney_parlor: off
+      # Dark through the hush. Santa's visit runs at midnight (stop 2; see STORY.md "Santa's visit").
+      - at: "24:10"
+        name: a soft Christmas glow for the rest of the night
+        fade: 20
+        rooms:
+          parlor: {look: fireplace, bri: 60}
+          chimney_parlor: {look: fireplace, bri: 30}
+
+  "12-25":
+    name: Christmas Day
+    scenes:
+      - at: "06:30"
+        name: Clara is up, cinnamon rolls instead of bread
+        fade: 6
+        rooms:
+          parlor: off
+          chimney_parlor: off
+          kitchen: warm
+          chimney_kitchen: {look: fireplace, bri: 70}
+      - at: "07:00"
+        name: the plate on the mantel is empty, and something is left beside it
+        fade: 4
+        rooms:
+          parlor: bright
+          chimney_parlor: {look: fireplace, bri: 60}
+      - at: "09:30"
+        name: daylight
+        fade: 30
+        rooms:
+          all: off
+      - at: "16:30"
+        name: dusk, the grandchildren come up from the afternoon train
+        fade: 8
+        rooms:
+          parlor: bright
+          kitchen: warm
+          chimney_parlor: {look: fireplace, bri: 80}
+          chimney_kitchen: {look: fireplace, bri: 80}
+      - at: "17:30"
+        name: Christmas dinner, the kitchen table pulled out long
+        fade: 6
+        rooms:
+          kitchen: {look: candle, bri: 255}
+          parlor: dim
+      - at: "19:00"
+        name: Amos tells stories by the fire
+        fade: 8
+        rooms:
+          parlor: fireplace
+          kitchen: dim
+          chimney_kitchen: off
+      - at: "20:30"
+        name: grandchildren asleep on quilts by the fire
+        fade: 15
+        rooms:
+          parlor: nightlight
+          kitchen: off
+          chimney_parlor: {look: fireplace, bri: 40}
+      - at: "21:30"
+        name: everyone asleep
+        fade: 20
+        rooms:
+          parlor: off
+          chimney_parlor: off
+
+  # They mean to stay up. They don't. The village wakes them at midnight (the same minute as the
+  # Victorian's "Happy New Year"), and the bread is late on New Year's morning.
+  "12-31":
+    name: New Year's Eve
+    scenes:
+      - at: sunset
+        name: dusk, a New Year's cake in the oven
+        fade: 8
+        rooms:
+          kitchen: warm
+          chimney_kitchen: {look: fireplace, bri: 70}
+      - at: "17:30"
+        name: Amos lights the parlor fire
+        fade: 8
+        rooms:
+          parlor: {look: fireplace, bri: 170}
+          chimney_parlor: {look: fireplace, bri: 60}
+      - at: "18:00"
+        name: supper at the kitchen table
+        fade: 6
+        rooms:
+          kitchen: candle
+      - at: "19:00"
+        name: this year we are staying up
+        fade: 6
+        rooms:
+          parlor: warm
+          kitchen: dim
+          chimney_kitchen: off
+          chimney_parlor: {look: fireplace, bri: 80}
+      - at: "21:30"
+        name: both asleep in their chairs
+        fade: 20
+        rooms:
+          kitchen: off
+          parlor: {look: fireplace, bri: 70}
+          chimney_parlor: {look: fireplace, bri: 40}
+      - at: "23:00"
+        name: the fire burns out on its own
+        fade: 30
+        rooms:
+          parlor: off
+          chimney_parlor: off
+      - at: "24:00"
+        name: Happy New Year! the noise wakes them and they run to the windows
+        fade: 1
+        rooms:
+          parlor: bright
+          kitchen: bright
+      - at: "24:02"
+        name: Clara bangs a pot on the step
+        fade: 3
+        rooms:
+          parlor: warm
+          kitchen: warm
+      - at: "24:15"
+        name: back to bed
+        fade: 15
         rooms:
           all: off
