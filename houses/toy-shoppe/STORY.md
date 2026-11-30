@@ -213,9 +213,8 @@ Suggested answers are what the draft already does.
 
 ## Notes for the build
 
-- "The brightest point of the show" needs the whole board at full brightness for those seconds. Scenes cannot
-  change board brightness today, so the magic runs at the board's normal level (about 35%). Worth adding to
-  the shared scripts before Christmas Eve.
+- During the `santa: true` scenes the whole board runs at full brightness (the shared scripts do this), and
+  the soft glow at 12:03:24 puts it back to normal. That is what makes this the brightest point of the show.
 - Seven RGBW pixels at full color can ask for more than the placeholder 500 mA limit. Set it when the charger
   is chosen.
 - The magic looks use the WLED effects Colorloop, Rainbow and Colortwinkles (names and ids checked against the
