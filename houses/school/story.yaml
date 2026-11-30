@@ -169,15 +169,52 @@ dates:
     name: Christmas Eve
     scenes:
       # Dark all evening: school is out and the children are giving their pageant at the church
-      # (service 5:30 to 6:30 PM). Nothing here may be lit during the hush. Santa's visit is added by the
-      # village (midnight).
+      # (service 5:30 to 6:30 PM). Nothing here may be lit during the hush.
       - at: sunset+5
         name: school is out, everyone is at the church
         rooms:
           all: off
-      - at: "24:15"
-        name: after Santa, a soft Christmas glow
-        fade: 20
+      - at: "23:30"
+        name: the hush, the schoolhouse is dark
+        rooms:
+          all: off
+      # Village story part 9, the school's share: 12:03:25 to 12:03:38 AM (the library follows at 12:03:38).
+      # The school has no chimney, so Santa comes down the bell rope.
+      - at: "24:03:25"
+        name: Santa at the bell cupola
+        santa: true
+        fade: 1
+        rooms:
+          chimney_bell: {look: santa_gold, bri: 255}
+      - at: "24:03:28"
+        name: down the bell rope, his bag opens by Miss Bell's desk
+        santa: true
+        fade: 1
+        rooms:
+          desk: santa_red
+          chimney_bell: {look: santa_gold, bri: 120}
+      - at: "24:03:31"
+        name: new chalk for the teacher
+        santa: true
+        fade: 2
+        rooms:
+          desk: santa_gold
+      - at: "24:03:34"
+        name: up the rope, he almost rings the bell
+        santa: true
+        fade: 1
+        rooms:
+          desk: off
+          chimney_bell: {look: bright, bri: 255}   # the flare as he leaves
+      - at: "24:03:37"
+        name: gone                              # not a santa scene: master brightness goes back to normal
+        fade: 1
+        rooms:
+          chimney_bell: off
+      # Village story part 12, "Goodnight": every building in a soft glow that stays until morning.
+      - at: "24:05:05"
+        name: goodnight, a soft Christmas glow
+        fade: 15
         rooms:
           class: {look: dim, bri: 60}
 

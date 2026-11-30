@@ -88,9 +88,9 @@ ready.
 | Story time | Scene | What the windows show |
 |---|---|---|
 | All evening | School is out. The children give their pageant at the church (service 5:30 to 6:30 PM) | Dark |
-| The hush | | Dark |
-| Midnight | **Santa's visit** (see below) | The village event |
-| 12:15 AM | After Santa | A soft glow in the schoolroom for the rest of the night |
+| 11:30 PM | The hush | Dark |
+| 12:03:25 AM | **Santa's visit**, 13 seconds (see below) | Cupola gold, back windows red and gold, cupola flares |
+| 12:05:05 AM | Goodnight | A soft glow in the schoolroom for the rest of the night |
 
 ## Christmas Day
 
@@ -155,11 +155,16 @@ kids. This building's own story must not contradict these, and should build on t
   he arrives, the back windows (`desk`) glow red and gold while he sets the chalk on her desk, the cupola
   flares as he leaves, dark again.
 - Its slot in the midnight visit is **12:03:25 to 12:03:38 AM** (the library follows at 12:03:38, the store at
-  12:03:49). Planned: 12:03:25 cupola lights, 12:03:28 desk red then gold, 12:03:34 cupola flares, 12:03:38
-  dark. These become `santa: true` scenes in `story.yaml` once the shared script change (PR #17) is merged;
-  until then Christmas Eve here still gets the old flash.
-- A line the bedtime story could use: "The school has no chimney, so Santa slides down the bell rope. Careful.
-  Careful! He almost rang it."
+  12:03:49). It is written as `santa: true` scenes in `story.yaml`:
+
+  | Time | Scene | What the lights do |
+  |---|---|---|
+  | 12:03:25 | Santa at the bell cupola | Cupola lights gold, bright |
+  | 12:03:28 | Down the bell rope, his bag opens by the desk | Back windows red, cupola lower |
+  | 12:03:31 | New chalk for the teacher | Back windows gold |
+  | 12:03:34 | Up the rope, he almost rings the bell | Back windows dark, cupola flares white |
+  | 12:03:37 | Gone | Dark by 12:03:38 |
+  | 12:05:05 | Goodnight | The soft glow, with the rest of the village |
 
 `VILLAGE_STORY.md` is not changed by this draft. If Colton takes these, its part 9 and the school row change
 with it.
@@ -168,7 +173,7 @@ If this building's story changes any of this, change its part in `VILLAGE_STORY.
 
 ## The board
 
-`python scripts/season.py school --dry-run` (2026-11-30): 53 of 64 timers with hourly catch-up, 85 presets.
+`python scripts/season.py school --dry-run` (2026-11-30): 54 of 64 timers with hourly catch-up, 91 presets.
 The Christmas break as a date range would take about 9 more timers.
 
 ## Open questions for Colton (suggested answers in bold)
