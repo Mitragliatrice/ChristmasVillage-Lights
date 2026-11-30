@@ -46,6 +46,11 @@ The route is an ordered list, and Colton may reorder it to match how the village
 
 - On Christmas Eve nearly everybody is at the **church** first. Houses are dim during the service and warm up
   when people walk home. Even the farmer goes.
+- **Christmas Eve service time (proposed 2026-11-30 in `houses/church/STORY.md`, not yet confirmed by Colton):**
+  the church bell calls everyone at sunset (about 5:05 PM), the service runs **5:30 to 6:30 PM**, and everyone
+  walks home at 6:30. Houses are dim from sunset to 6:30 PM and warm up after. The church locks at 8:30 PM and
+  shows its hush look (belfry only, low) from 10:40 PM, so no building should be brighter than a nightlight
+  after that. On Christmas Day the morning service is 9:30 to 10:45 AM.
 - The **toy shoppe** and the **general store** stay open late for last-minute shoppers, then close.
 - Bedtime is early. The houses go dark one at a time (the cottage, then the blue house) until only
   nightlights are left.
@@ -77,7 +82,7 @@ Twelve parts, about 8 minutes told aloud. Times are estimates until the script i
 | 7 | The blue house | blue-house | Quick glow | 20 |
 | 8 | The toy shoppe | toy-shoppe | Full color, pulsing and sparkling, the brightest point of the show, then a soft glow | 60 |
 | 9 | School, library, general store | school, library, general-store | Three quick glows in a row; red and green twinkle at the store | 40 |
-| 10 | The train station | train-station | One lantern glow that stays on | 30 |
+| 10 | The train station | train-station | One lantern glow that stays on (the late train comes in quietly afterward, at 12:40 AM) | 30 |
 | 11 | He was here | church, tree | Bell tower brightens, the tree swells to full and shimmers | 30 |
 | 12 | Goodnight | all | Every building in a soft Christmas glow | 25 |
 
@@ -177,14 +182,14 @@ And the general store, which is also the post office. That's where the village k
 Santa checks that he didn't miss any. Nope. Got them all.
 
 **10. The train station.** Last stop, the train station. The stationmaster is the only grown-up in the village
-who is still awake. He sees Santa every single year, and he has never told anyone. He just tips his cap and
+who is still awake. He's waiting for the last train. It's late tonight, because of the snow. He sees Santa every single year, and he has never told anyone. He just tips his cap and
 leaves his lantern on.
 
 **11. He was here.** Then Santa climbs back in the sleigh, and up they go. The church bell rings, just once,
 very soft.
 
 And the town tree... there it goes. That's how the village knows he came. The tree only shines like that one
-night a year.
+night a year. Nobody turns it up. Not even Walt, and he's the one who looks after it. It just knows.
 
 **12. Goodnight.** Now he's off to the next town. And do you know whose town is on his list? Ours.
 
@@ -196,6 +201,8 @@ Goodnight, village. Goodnight, you.
 
 - The details invented for draft 1 (the toymaker as Santa's old friend, the stationmaster who never tells, the
   one new library book, Santa landing at the farm first, the wrong chimney) are Colton's to keep, change or cut.
-- The church service time, and how each house's Christmas Eve evening fits around it.
+- The church service time, and how each house's Christmas Eve evening fits around it. Proposed in
+  `houses/church/STORY.md` (2026-11-30, not yet confirmed by Colton): bell at sunset, service 5:30 to 6:30 PM,
+  everyone walking home at 6:30; the church locks at 8:30 and its hush look (belfry only, low) starts at 10:40 PM.
 - What Santa left by the blue house's door.
 - Check on hardware: free file space on a board after presets, and how fast a board serves an audio clip.
