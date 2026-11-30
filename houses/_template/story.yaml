@@ -6,20 +6,28 @@
 # weekend: optional, replaces nightly on weekend nights (village.yaml season.weekend_nights, default Fri + Sat)
 # dates:   MM-DD -> {name, scenes} replacing the nightly scenes that night (Christmas Eve, Christmas Day).
 #          A night belongs to the date it starts on. Santa's sweep (village.yaml season.santa) is added
-#          automatically on its night.
+#          automatically on its night, unless that night has scenes marked `santa: true`.
 #
 # idle:    optional, rooms -> looks shown when no story is playing (after a power-up, in the daytime).
 #          Default: how a weeknight ends, or a one-pixel nightlight if that is a dark house.
 #
 # at:    story clock, HH:MM. Past midnight keep counting ("24:30" = 12:30 AM). Scenes must be in order.
+#        HH:MM:SS is allowed after a night's first two scenes (Santa's visit runs in seconds).
 #        A night's first scene can be `sunset` (or sunset+10, sunset-15 in minutes): the board works out
 #        the real sunset for its location (village.yaml season.latitude/longitude). Every other scene is a
 #        clock time, so bedtimes stay put while dusk moves through the season.
 # rooms: WLED segment name from village.yaml (or "all") -> a look, or {look: ..., bri: 0-255, color: [r,g,b,w]}
 #        Rooms a scene doesn't mention keep doing what they were doing.
 # fade:  seconds to fade into the scene (default 4)
+# santa: true on the scenes where Santa is at this building (times from VILLAGE_STORY.md "The midnight
+#        timetable"). Only these scenes may take a chimney light above 120.
 #
-# Looks (scripts/story.py): off, warm, dim, nightlight, lamp, candle, fireplace, moonlight, bright
+# Chimney lights: a segment named chimney (or chimney_left, ...) is a light up the chimney, not a room.
+#        Give it a faint glow while a fire is lit, e.g. chimney: {look: fireplace, bri: 90}. `all` skips it,
+#        except `all: off`.
+#
+# Looks (scripts/story.py): off, warm, dim, nightlight, lamp, candle, fireplace, moonlight, bright,
+#        santa_red, santa_gold (Santa is inside: fade from one to the other)
 
 house: <slug>
 nightly:
