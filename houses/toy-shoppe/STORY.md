@@ -204,7 +204,10 @@ night of the year ("I wonder why"), and part 8 opens with the answer.
    dark by 10:30, before the hush at 10:40.
 7. **The stove going out** is part of the bedtime story.
 
-Still to find out when the building is measured: whether it has a back or left side window for the workshop.
+**When the lights are built (Colton, 2026-11-30):** he is building the lights one building at a time. When he
+gets to the toy shoppe he will bring better photos, measurements and the lighting specs, and the zones and
+pixel counts here get finalized then. Until then they are placeholders. One thing to find out at that point:
+whether the building has a back or left side window for the workshop.
 
 ## Notes for the build
 
