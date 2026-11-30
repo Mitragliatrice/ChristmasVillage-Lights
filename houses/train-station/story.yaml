@@ -1,6 +1,6 @@
 # Timed scenes for STORY.md. Loaded onto the board for the season by: python scripts/season.py train-station
 # Preview: python scripts/show.py story train-station --dry-run [--date 12-24]
-# DRAFT 2026-11-30, waiting on Colton's answers to the questions in STORY.md. Segment names match village.yaml
+# Agreed with Colton 2026-11-30 (Mr. Elias Pike, the stationmaster). Segment names match village.yaml
 # (placeholder zones: the station is not measured yet). See houses/_template/story.yaml for the format.
 #
 # The station runs on its timetable. Every train is the same four beats:

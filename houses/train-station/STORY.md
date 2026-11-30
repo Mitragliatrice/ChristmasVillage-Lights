@@ -1,9 +1,9 @@
 # The train station: story
 
-**Draft, 2026-11-30. Waiting on Colton's answers to the numbered questions at the bottom.** `story.yaml` is the
+**Agreed with Colton 2026-11-30.** `story.yaml` is the
 same story as timed scenes, and `python scripts/season.py train-station` loads the whole December season onto
 the board (preview any night with `python scripts/show.py story train-station --dry-run --date 12-24`).
-The station is not measured yet, so the rooms and pixel counts are proposals, and brightness and colors are
+The station is not measured yet, so the rooms and pixel counts are still proposals, and brightness and colors are
 guesses until the first-house bench test.
 
 The season runs from Nov 25 to Jan 6 (`village.yaml` `season:`). One timetable repeats on weeknights (Sunday to
@@ -19,8 +19,8 @@ the track in front, and a conductor figure in a blue uniform stands beside it ch
 ## Who works here
 
 - **The stationmaster.** He runs the station alone: sells the tickets, works the telegraph, keeps the stove going
-  and meets every train with his lantern. He lives in the room under the dormer. He is the last grown-up in the
-  village to go to bed every night, because there is always one more train. (Name: question 1.)
+  and meets every train with his lantern. He lives in the room under the dormer. His name is **Mr. Elias Pike**. He is the last
+  grown-up in the village to go to bed every night, because there is always one more train.
 - **The conductor** (the figure by the train). He rides in with every train, checks his watch, calls "all
   aboard" and rides out again. He is why the trains are on time.
 
@@ -48,7 +48,7 @@ Six pixels in four zones. Segment names are the WLED segments in `village.yaml`.
 | `lantern` | 4 | The stationmaster's lantern | One pixel at the door (and the small window left of it). Amber, steady. On all night; also what the station shows when no story is playing. |
 | `signal` | 5 | The dormer | His room upstairs, and the signal lamp he keeps in its window: green when a train is due, warm when he goes up to bed. |
 
-The station has no chimney light in this draft (question 4).
+The station has no chimney light; the lantern does that job (decision 4).
 
 ## Weeknights (Sunday to Thursday)
 
@@ -167,34 +167,32 @@ kids. This building's own story must not contradict these, and should build on t
 - The stationmaster is the only grown-up in the village who is still awake.
 - He sees Santa every single year and has never told anyone. He just tips his cap and leaves his lantern on.
 
-**What this story adds (proposed, not in the village story yet, question 3):**
+**What this story adds (agreed 2026-11-30, now in the village story and part 10 of the bedtime story):**
 
 - He is awake because the last train is late, held up by snow on the pass. It comes in after Santa has gone,
   under the lantern he left on.
 
 If this building's story changes any of this, change its part in `VILLAGE_STORY.md` and the bedtime story too.
 
-## Open questions for Colton
+## Decisions (Colton, 2026-11-30)
 
-Each has a suggested answer; "yes to all" works.
+1. **The stationmaster** is Mr. Elias Pike. The conductor figure is just "the conductor".
+2. **Zones:** four zones on six pixels: waiting room (2), ticket office bay (2), lantern at the door (1), dormer
+   (1). Counts get adjusted when the station is measured.
+3. **Christmas Eve's late train:** the train is still out during the hush, he waits in the dark, Santa comes, and
+   the train arrives quietly at 12:40 AM. Part 10 of the bedtime story gains: "He's waiting for the last train.
+   It's late tonight, because of the snow."
+4. **No chimney light.** If the station turns out to have a hollow chimney, it gets one pixel under the village
+   chimney rule.
+5. **The green signal lamp** in the dormer stays.
+6. **Train times:** 5:40, 7:10 and 9:30 PM on weeknights, plus 11:15 PM on Fridays and Saturdays, about eight
+   minutes a stop.
+7. **The lantern** is on low all night, every night, and is the look when no story is playing.
+8. **No light for the ceramic train** for now; revisit when the station is built.
 
-1. **The stationmaster's name?** Suggested: Mr. Elias Pike. (The conductor figure stays just "the conductor".)
-2. **Zones.** Four zones on six pixels: waiting room (2), ticket office bay (2), lantern at the door (1), dormer
-   (1). Suggested: yes, and adjust counts when the station is measured. Does the dormer have open windows a
-   pixel can shine through?
-3. **Christmas Eve's late train.** Suggested: keep it as written (the train is still out during the hush, he
-   waits in the dark, Santa comes, the train arrives quietly at 12:40 AM), and add one line to part 10 of the
-   bedtime story: "He's waiting for the last train. It's late tonight, because of the snow." The other choice:
-   the late train comes in at 10:15 PM, before the hush, and nothing happens after Santa.
-4. **Chimney.** I can't see a chimney in the photo (the top of the roof is cut off). Suggested: no chimney
-   light here; the lantern does that job. If the station does have a hollow chimney, I'll add one pixel:
-   a low stove glow all month, bright only in Santa's visit.
-5. **Green signal lamp in the dormer.** It is the only non-warm color on an ordinary night anywhere in the
-   village so far. Suggested: keep it, it is what makes the station read as a station. The other choice: a warm
-   lamp that just brightens.
-6. **Train times.** 5:40, 7:10 and 9:30 PM on weeknights, plus 11:15 PM on Fridays and Saturdays, each stop about
-   eight minutes. Suggested: keep. Say if you want trains at times the kids are watching (for example one
-   right at their bedtime).
-7. **Lantern all night.** Suggested: yes, low, every night, and as the look when no story is playing.
-8. **A light for the train itself?** A pixel behind or under the ceramic engine (a headlamp glow when a train
-   is "in") would need a wire run outside the station. Suggested: not now; revisit when the station is built.
+## Still open
+
+- Check on the real station: do the dormer windows let a pixel shine through, and is there a chimney?
+- Santa's stop becomes timed `santa: true` scenes (12:04:05 to 12:04:35 AM) once the shared script changes in
+  PR #17 are merged; until then the 12:05 AM lantern scene stands in.
+- Ben Marlowe's 5:40 (see "Ties to the rest of the village").
