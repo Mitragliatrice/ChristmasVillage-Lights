@@ -1,48 +1,230 @@
-# Timed scenes for this house's STORY.md.
-# Loaded onto the board for the season: python scripts/season.py <slug>
-# Preview without lights:            python scripts/show.py story <slug> --dry-run [--date 12-24]
+# Timed scenes for STORY.md. Loaded onto the board for the season by: python scripts/season.py tree
+# Preview: python scripts/show.py story tree --dry-run [--date 12-24]
+# Draft 2026-11-30, waiting on Colton's answers (STORY.md "Open questions"). See houses/_template/story.yaml
+# for the format.
 #
-# nightly: the scenes for every night of the season (village.yaml season.start..end)
-# weekend: optional, replaces nightly on weekend nights (village.yaml season.weekend_nights, default Fri + Sat)
-# dates:   MM-DD -> {name, scenes} replacing the nightly scenes that night (Christmas Eve, Christmas Day).
-#          A night belongs to the date it starts on. Santa's sweep (village.yaml season.santa) is added
-#          automatically on its night.
-#
-# idle:    optional, rooms -> looks shown when no story is playing (after a power-up, in the daytime).
-#          Default: how a weeknight ends, or a one-pixel nightlight if that is a dark house.
-#
-# at:    story clock, HH:MM. Past midnight keep counting ("24:30" = 12:30 AM). Scenes must be in order.
-#        A night's first scene can be `sunset` (or sunset+10, sunset-15 in minutes): the board works out
-#        the real sunset for its location (village.yaml season.latitude/longitude). Every other scene is a
-#        clock time, so bedtimes stay put while dusk moves through the season.
-# rooms: WLED segment name from village.yaml (or "all") -> a look, or {look: ..., bri: 0-255, color: [r,g,b,w]}
-#        Rooms a scene doesn't mention keep doing what they were doing.
-# fade:  seconds to fade into the scene (default 4)
-#
-# Looks (scripts/story.py): off, warm, dim, nightlight, lamp, candle, fireplace, moonlight, bright
+# The tree is one light behind colored pegs, so the whole story is told with level and shimmer:
+#   watch light  one pixel, all night (also the idle look)
+#   turned down  warm, bri 55
+#   glow         warm, bri 90        the ordinary evening level
+#   shimmer      Candle effect in warm white, low depth, the whole tree breathing together
+#   full         bri 255             ONLY after Santa on Christmas Eve (VILLAGE_STORY.md)
+# Ceiling for every other night: bri 180 (New Year's midnight). Ordinary nights stay at 140 or under.
 
-# PLACEHOLDER: this is the template story, not this building's story. Write STORY.md with Colton first,
-# then replace these scenes. Santa's part is in STORY.md "Santa's visit" and ../../VILLAGE_STORY.md.
 house: tree
+
+# When no story is playing (just powered up, daytime, lost): the watch light. The tree is never dark in season.
+idle:
+  tree: nightlight
+
+# Weeknights (Sun-Thu) of the season, except the dates below.
 nightly:
   - at: sunset
-    name: dusk
+    name: dusk, the Pruitts light the tree
+    fade: 20
     rooms:
-      all: warm
-  - at: "22:00"
-    name: lights out
+      tree: {look: warm, bri: 90}
+
+  - at: "18:00"
+    name: the carolers practice by the tree
+    fade: 10
     rooms:
-      all: off
+      tree: {look: candle, bri: 120, color: [40, 15, 0, 255], ix: 70, sx: 60}
+
+  - at: "19:00"
+    name: carolers head home, the square is quiet
+    fade: 10
+    rooms:
+      tree: {look: warm, bri: 90}
+
+  - at: "21:00"
+    name: Walt turns the tree down for the night
+    fade: 20
+    rooms:
+      tree: {look: warm, bri: 55}
+
+  - at: "23:00"
+    name: the watch light, all night
+    fade: 20
+    rooms:
+      tree: nightlight
+
+# Friday and Saturday nights: the whole village comes out to the square.
+weekend:
+  - at: sunset
+    name: dusk, the Pruitts light the tree
+    fade: 20
+    rooms:
+      tree: {look: warm, bri: 90}
+
+  - at: "18:00"
+    name: the square fills up, sleigh rides and snowmen
+    fade: 10
+    rooms:
+      tree: {look: warm, bri: 110}
+
+  - at: "19:00"
+    name: the village carol sing
+    fade: 10
+    rooms:
+      tree: {look: candle, bri: 140, color: [40, 15, 0, 255], ix: 90, sx: 70}
+
+  - at: "20:30"
+    name: the crowd thins out
+    fade: 15
+    rooms:
+      tree: {look: warm, bri: 90}
+
+  - at: "22:30"
+    name: Walt turns the tree down, late
+    fade: 20
+    rooms:
+      tree: {look: warm, bri: 55}
+
+  - at: "24:00"
+    name: the watch light, all night
+    fade: 20
+    rooms:
+      tree: nightlight
 
 dates:
   "12-24":
     name: Christmas Eve
     scenes:
       - at: sunset
-        name: dusk
+        name: dusk, the Pruitts light the tree as always
+        fade: 20
         rooms:
-          all: warm
-      - at: "24:30"
-        name: lights out after Santa
+          tree: {look: warm, bri: 90}
+
+      - at: "18:00"
+        name: everybody is at church, the tree waits alone
+        fade: 20
         rooms:
-          all: off
+          tree: {look: warm, bri: 55}
+
+      - at: "19:15"
+        name: walking home, one last carol at the tree
+        fade: 10
+        rooms:
+          tree: {look: candle, bri: 130, color: [40, 15, 0, 255], ix: 80, sx: 60}
+
+      - at: "20:00"
+        name: early bedtime, Walt turns it down
+        fade: 20
+        rooms:
+          tree: {look: warm, bri: 55}
+
+      - at: "21:30"
+        name: the hush, turned way down low
+        fade: 30
+        rooms:
+          tree: nightlight
+
+      # Santa's visit runs at midnight (village.yaml season.santa; today still the old sweep, which flashes
+      # the tree for a moment). The visit takes about 8 minutes and the tree is its last beat.
+      - at: "24:08"
+        name: he was here, the tree swells to full and shimmers
+        fade: 25
+        rooms:
+          tree: {look: candle, bri: 255, color: [255, 170, 80, 255], ix: 120, sx: 110}
+
+      - at: "24:12"
+        name: shining at full, all night
+        fade: 15
+        rooms:
+          tree: bright
+
+      - at: "29:30"
+        name: still shining before dawn
+        rooms:
+          tree: bright
+
+  "12-25":
+    name: Christmas Day
+    scenes:
+      - at: "06:00"
+        name: Christmas morning, the village wakes to the shining tree
+        rooms:
+          tree: bright
+
+      - at: "09:30"
+        name: daylight, the tree settles
+        fade: 30
+        rooms:
+          tree: {look: warm, bri: 90}
+
+      - at: "17:00"
+        name: dusk, a soft Christmas glow
+        fade: 20
+        rooms:
+          tree: {look: candle, bri: 150, color: [40, 15, 0, 255], ix: 70, sx: 50}
+
+      - at: "21:00"
+        name: Walt turns the tree down
+        fade: 20
+        rooms:
+          tree: {look: warm, bri: 55}
+
+      - at: "23:00"
+        name: the watch light, all night
+        fade: 20
+        rooms:
+          tree: nightlight
+
+  "12-31":
+    name: New Year's Eve
+    scenes:
+      - at: sunset
+        name: dusk, the Pruitts light the tree
+        fade: 20
+        rooms:
+          tree: {look: warm, bri: 90}
+
+      - at: "18:00"
+        name: the carolers sing the old year out
+        fade: 10
+        rooms:
+          tree: {look: candle, bri: 120, color: [40, 15, 0, 255], ix: 70, sx: 60}
+
+      - at: "19:00"
+        name: everyone is at parties, the square is quiet
+        fade: 10
+        rooms:
+          tree: {look: warm, bri: 90}
+
+      - at: "23:30"
+        name: the village gathers in the square
+        fade: 15
+        rooms:
+          tree: {look: warm, bri: 110}
+
+      - at: "23:55"
+        name: the countdown
+        fade: 20
+        rooms:
+          tree: {look: candle, bri: 140, color: [40, 15, 0, 255], ix: 110, sx: 120}
+
+      - at: "24:00"
+        name: Happy New Year! bright, but not Christmas bright
+        fade: 0
+        rooms:
+          tree: {look: candle, bri: 180, color: [255, 170, 80, 255], ix: 140, sx: 150}
+
+      - at: "24:02"
+        name: back to a glow while everyone says goodnight
+        fade: 10
+        rooms:
+          tree: {look: warm, bri: 110}
+
+      - at: "24:45"
+        name: Walt turns the tree down
+        fade: 20
+        rooms:
+          tree: {look: warm, bri: 55}
+
+      - at: "25:30"
+        name: the watch light, all night
+        fade: 20
+        rooms:
+          tree: nightlight
