@@ -81,7 +81,7 @@ The whole village comes out to the square.
 ## Christmas Eve
 
 Fits the village's Christmas Eve in `VILLAGE_STORY.md`: church, everyone home, early bedtime, the hush, Santa.
-The church's story sets the service at 5:30 to 6:30 PM, and the church bell and the tree share the 12:08 AM finale.
+The church's story sets the service at 5:30 to 6:30 PM, and the finale times come from the midnight timetable there (the church bell and the tree share 12:04:35 AM).
 
 | Story time | Scene | What the tree does |
 |---|---|---|
@@ -90,9 +90,9 @@ The church's story sets the service at 5:30 to 6:30 PM, and the church bell and 
 | 6:35 PM | Walking home, the village stops for one last carol | Shimmer |
 | 7:30 PM | Early bedtime. Walt turns it down, and Ada looks back at it twice | Turned down |
 | 9:30 PM | The hush | Way down low: the watch light only |
-| 12:00 AM | **Santa's visit begins** (about 8 minutes, building by building) | Stays low |
-| 12:08 AM | **He was here** | Swells to full over 25 seconds, shimmering |
-| 12:12 AM | Shining | Steady at full, all night |
+| 12:00 AM | **Santa's visit begins** (about 5 minutes, building by building) | Stays low |
+| 12:04:35 AM | **He was here.** The church bell rings once | Swells to full over 25 seconds, shimmering |
+| 12:05:05 AM | Goodnight. Every other building settles to a soft glow | Steady at full, all night |
 
 ## Christmas Day
 
@@ -155,10 +155,13 @@ If this building's story changes any of this, change its part in `VILLAGE_STORY.
 - Part 11 of the bedtime story says so: "Nobody turns it up. Not even Walt, and he's the one who looks after
   it. It just knows."
 
-**Not built yet:** the visit itself. Until it is, the old midnight sweep still flashes the tree for a second
-and a half at 12:00, and "full" is the tree segment at 100% under the board's normal master level. When the
-visit is built, the finale should also lift the master level, and the 12:08 scene should move to wherever
-part 11 really lands.
+**How full is full:** stories normally run with the board's master level at about a third. The finale scenes
+are marked `santa: true`, which lifts the master level to full, so the tree after Santa is about three times
+brighter than its segment level alone could make it. That holds until 9:30 AM on Christmas morning. The
+percentages in the levels table are of the ordinary master level, so the real gap is bigger than it reads.
+
+**Not built yet:** the visit as one shared route. Until it is, the finale times here are copied from the
+midnight timetable and have to move by hand if the route or a part's length changes.
 
 ## Ideas, not decided
 

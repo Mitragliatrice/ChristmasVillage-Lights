@@ -7,7 +7,7 @@
 #   turned down  warm, bri 55
 #   glow         warm, bri 90        the ordinary evening level
 #   shimmer      Candle effect in warm white, low depth, the whole tree breathing together
-#   full         bri 255             ONLY after Santa on Christmas Eve (VILLAGE_STORY.md)
+#   full         bri 255, `santa: true` (master level at full too): ONLY after Santa on Christmas Eve
 # Ceiling for every other night: bri 180 (New Year's midnight). Ordinary nights stay at 140 or under.
 
 house: tree
@@ -120,22 +120,29 @@ dates:
         rooms:
           tree: nightlight
 
-      # Santa's visit runs at midnight (village.yaml season.santa; today still the old sweep, which flashes
-      # the tree for a moment). The visit takes about 8 minutes and the tree is its last beat.
-      - at: "24:08"
+      # Village story part 11, "He was here": 12:04:35 AM on the midnight timetable (VILLAGE_STORY.md), the
+      # same moment the church bell rings. The tree is not a stop, but its finale is marked `santa: true` so
+      # the board's master level goes to full: this is the only time all season the tree is truly at 100%.
+      # Every scene from here to Christmas morning stays `santa: true`, because the first scene without it
+      # puts the master level back to normal.
+      - at: "24:04:35"
         name: he was here, the tree swells to full and shimmers
+        santa: true
         fade: 25
         rooms:
           tree: {look: candle, bri: 255, color: [255, 170, 80, 255], ix: 120, sx: 110}
 
-      - at: "24:12"
+      # Part 12, "Goodnight": 12:05:05 AM. Every other building settles to a soft glow; the tree stays at full.
+      - at: "24:05:05"
         name: shining at full, all night
+        santa: true
         fade: 15
         rooms:
           tree: bright
 
       - at: "29:30"
         name: still shining before dawn
+        santa: true
         rooms:
           tree: bright
 
@@ -144,6 +151,7 @@ dates:
     scenes:
       - at: "06:00"
         name: Christmas morning, the village wakes to the shining tree
+        santa: true            # keeps the master level at full until the 9:30 scene puts it back
         rooms:
           tree: bright
 
