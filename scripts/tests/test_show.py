@@ -84,7 +84,8 @@ def test_template_story_is_valid_for_a_house(tmp_path):
     p = tmp_path / "story.yaml"
     p.write_text(text)
     st = storylib.load_story(_vic(), p)
-    assert set(st.scenes[0].rooms) == {s.name for s in _vic().segments}   # "all" expands
+    # "all" expands to every room, but never lights a chimney
+    assert set(st.scenes[0].rooms) == {s.name for s in _vic().segments} - {"chimney"}
 
 
 def _story(tmp_path, body):

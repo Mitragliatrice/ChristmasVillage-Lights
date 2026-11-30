@@ -237,7 +237,14 @@ Decided in the planning conversation on 2026-11-27. Each item says what we chose
   church, general store / post office, library, toy shoppe, train station, farm, town tree. The story gets
   fleshed out as each building's own story is written. **Chimney lights (Colton, 2026-11-30; the ceramic chimneys are hollow):** one pixel shining up each chimney, shielded
   from the rooms, as a shared lib part. Same rule as the tree: low or moderate all month, really bright only
-  during Santa's visit, so the bright moments mean something.
+  during Santa's visit, so the bright moments mean something. **In the scripts (2026-11-30):** a chimney light is
+  a WLED segment whose name starts with `chimney`, wired last in the chain. `story.py` refuses a chimney above
+  120 of 255 outside a scene marked `santa: true`, and `all` never lights one. Until the shared visit is built,
+  a building writes its own stop as `santa: true` scenes at the times in `VILLAGE_STORY.md` "The midnight
+  timetable" (scene times may carry seconds, `24:01:15`); `season.py` drops the flash sweep for that building. `santa: true` scenes raise the board's master brightness
+  from `default_bri` (90) to 255 and the next scene puts it back, so Santa's moments (the toy shoppe, the tree's
+  finale) are the only time anything runs at full power; rooms a Santa scene doesn't mention are turned down by
+  the same factor so they don't jump, and catch-up snapshots carry the same levels.
 - Back up each house's WLED config/presets into its folder so copies can be restored. WiFi passwords are
   believed to live in `wsec.json` (never commit it); `cfg.json` still holds the SSID, static IP and mDNS name,
   so strip those before committing. Verify on the pinned version.
