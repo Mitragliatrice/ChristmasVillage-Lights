@@ -123,6 +123,9 @@ Bedtime comes early on Christmas Eve. One by one, the lights go out. There goes 
 blue house. But the oldest Whitlock left a lamp in the tower window. Just a little one. So Santa would know
 the way.
 
+At the toy shoppe, old Mr. Gimble does a funny thing. He lets his stove go out. On the coldest night of the
+year! I wonder why.
+
 **3. The hush.** Now the whole village is asleep. Shh. Listen to how quiet it is.
 
 And then, far away, so quiet you might miss it... sleigh bells.
@@ -155,10 +158,10 @@ Nope. Missed him. Back to bed, quick, before Mom and Dad find out.
 **7. The blue house.** The blue house. In and out. Santa's getting fast now. He left something by the door
 there too, but I'm not telling you what.
 
-**8. The toy shoppe.** Now. This is the part I wanted you to see.
+**8. The toy shoppe.** Now. This is the part I wanted you to see. Remember the cold stove? Here's why.
 
-Santa doesn't leave presents at the toy shoppe. That's where he stops for help. Here's a secret: the toymaker
-in our village is one of Santa's oldest friends. Every Christmas Eve, Santa lands on the roof by the big red
+Santa doesn't leave presents at the toy shoppe. That's where he stops for help. Here's a secret: Mr. Gimble,
+the toymaker in our village, is one of Santa's oldest friends. Every Christmas Eve, Santa lands on the roof by the big red
 chimney, and the two of them get to work.
 
 Watch. Watch!

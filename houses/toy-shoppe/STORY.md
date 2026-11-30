@@ -1,7 +1,6 @@
 # The toy shoppe: story
 
-**Draft for Colton, 2026-11-30.** Only the "Santa's visit" section is agreed (2026-11-29). Everything else here
-is a proposal, with the questions at the bottom. `story.yaml` is the same story as timed scenes, and
+**Agreed with Colton 2026-11-30** (decisions at the bottom). `story.yaml` is the same story as timed scenes, and
 `python scripts/season.py toy-shoppe` loads the whole season onto the board (preview any night with
 `python scripts/show.py story toy-shoppe --dry-run --date 12-24`). The zones and pixel counts are guesses until
 the building is measured, and brightness and colors are guesses until the bench test. When the story changes,
@@ -32,7 +31,7 @@ Two things about him that the village does not know:
 
 ## Rooms
 
-Proposed zones (WLED segments in `village.yaml`). Nothing is measured yet, so the pixel counts are placeholders.
+The zones (WLED segments in `village.yaml`). Nothing is measured yet, so the pixel counts are placeholders.
 
 | Room (segment) | Pixels | What it is | Notes for lighting |
 |---|---|---|---|
@@ -170,7 +169,7 @@ moderate all month (a faint fire glow when a fire is lit) and goes really bright
 
 If this building's story changes any of this, change its part in `VILLAGE_STORY.md` and the bedtime story too.
 
-### The visit, second by second (proposed)
+### The visit, second by second
 
 Sixty seconds, from 12:02:25 AM. It starts from a completely dark shop. Sixty seconds is enough for the build
 and the peak; no extra time is needed.
@@ -187,29 +186,25 @@ and the peak; no extra time is needed.
 | 03:19 | Up the chimney | Windows drop to a soft glow, the chimney flares |
 | 03:24 | He is gone | Soft red-gold glow in the windows, a low glow in the chimney, all night |
 
-### Proposed additions to the bedtime story (not yet in `VILLAGE_STORY.md`)
+### In the bedtime story
 
-- Part 2, as the village goes to bed: "At the toy shoppe, old Mr. Gimble does a funny thing. He lets his
-  stove go out. On the coldest night of the year! I wonder why."
-- Part 8, first line: "Remember the cold stove? Here's why."
+Added to `VILLAGE_STORY.md` (Colton, 2026-11-30): in part 2, Mr. Gimble lets his stove go out on the coldest
+night of the year ("I wonder why"), and part 8 opens with the answer.
 
-## Open questions for Colton
+## Decisions (Colton, 2026-11-30)
 
-Suggested answers are what the draft already does.
+1. **The toymaker:** Mr. Gimble, living alone in the back room behind the shop.
+2. **Zones:** four. Display window, shop floor, back workshop, chimney (about 7 pixels until measured). If
+   there is no window for the workshop, it simply glows out the back.
+3. **Store hours:** 6:00 PM weeknights, 7:30 PM Friday and Saturday, 8:30 PM Christmas Eve, closed Christmas
+   Day.
+4. **The toys' minute:** every night at 8:00 PM, dim. It is the only color outside Santa's visit.
+5. **Overnight:** one pixel in the display window stays on all night, all season, and is the fallback look.
+6. **Christmas Eve:** closed for the church service (5:30 to 6:30 PM), open again from 6:30 until 8:30, fully
+   dark by 10:30, before the hush at 10:40.
+7. **The stove going out** is part of the bedtime story.
 
-1. **The toymaker.** Is "Mr. Gimble", living alone in the back room, right? *Suggested: yes.*
-2. **Zones.** Four zones: display window, shop floor, back workshop, chimney (about 7 pixels). Does the
-   building have a back or left side window that a back room could show through? *Suggested: keep four; if
-   there is no window for it, the workshop simply glows out the back.*
-3. **Store hours.** 6:00 PM weeknights, 7:30 PM Friday and Saturday, 8:30 PM Christmas Eve, closed Christmas
-   Day. *Suggested: keep.*
-4. **The toys' minute at 8:00 PM.** A faint colored twinkle in the display window every night, as something
-   for the kids to watch for. Or save every bit of color for Santa? *Suggested: keep it, dim.*
-5. **Overnight.** One pixel in the display window stays on all night, all season (and is the fallback look).
-   *Suggested: yes. The alternative is fully dark after the stove burns out.*
-6. **Christmas Eve.** He closes for the church service (5:30 to 6:30 PM), reopens from 6:30 until 8:30, and
-   the shop is fully dark by 10:30, before the hush at 10:40. *Suggested: keep.*
-7. **The stove going out.** Add the two lines above to the bedtime story? *Suggested: yes.*
+Still to find out when the building is measured: whether it has a back or left side window for the workshop.
 
 ## Notes for the build
 
