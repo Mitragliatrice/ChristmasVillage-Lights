@@ -204,5 +204,6 @@ Goodnight, village. Goodnight, you.
 - The church service time, and how each house's Christmas Eve evening fits around it. Proposed in
   `houses/church/STORY.md` (2026-11-30, not yet confirmed by Colton): bell at sunset, service 5:30 to 6:30 PM,
   everyone walking home at 6:30; the church locks at 8:30 and its hush look (belfry only, low) starts at 10:40 PM.
-- What Santa left by the blue house's door.
+- What Santa left by the blue house's door is decided (Colton, 2026-11-30): a red sled for baby June. The
+  bedtime story keeps it a secret. See `houses/blue-house/STORY.md`.
 - Check on hardware: free file space on a board after presets, and how fast a board serves an audio clip.
