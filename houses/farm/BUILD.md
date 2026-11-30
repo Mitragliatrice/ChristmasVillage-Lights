@@ -12,7 +12,12 @@
 
 | Pixel # (0-based) | Location | WLED segment |
 |---|---|---|
-| 0 | | |
+| 0-1 | Left front window (proposed) | `stalls` |
+| 2-3 | Right front window (proposed) | `coop` |
+| 4 | Up into the cupola, shielded (proposed) | `loft` |
+| 5 | Up the silo to its window (proposed) | `silo` |
+
+Proposed from `photos/front.jpg` for the story (STORY.md "Rooms"). Not measured.
 
 ## Wiring
 
