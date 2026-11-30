@@ -161,30 +161,27 @@ dates:
   "12-24":
     name: Christmas Eve
     scenes:
+      # The village's Christmas Eve service is 5:30 to 6:30 PM (the church's story sets it).
       - at: sunset
-        name: dusk, hall lamp lit, an early supper
+        name: dusk, hall lamp lit, dressing for church, June in her Christmas bonnet
         fade: 8
         rooms:
-          kitchen: warm
           hall: {look: lamp, bri: 110}
-      - at: "17:30"
-        name: dressing for church, June in her Christmas bonnet
-        rooms:
-          kitchen: off
           bedroom: lamp
           nursery: lamp
-      - at: "17:50"
+      - at: "17:20"
         name: everyone at the church service, the house waits
         fade: 10
         rooms:
           bedroom: off
           nursery: off
           hall: {look: lamp, bri: 70}
-      - at: "19:15"
-        name: home through the snow, fire lit
+      - at: "18:45"
+        name: home through the snow, fire lit, a late supper
         fade: 6
         rooms:
           hall: lamp
+          kitchen: warm
           parlor: fireplace
           chimney: {look: fireplace, bri: 70}
       - at: "19:35"
@@ -192,6 +189,7 @@ dates:
         fade: 6
         rooms:
           parlor: bright
+          kitchen: off
           hall: {look: lamp, bri: 90}
       - at: "20:15"
         name: June to bed

@@ -82,15 +82,14 @@ blue house empties just before 7 and fills again just after 11.
 ## Christmas Eve
 
 Fits the village's Christmas Eve in `VILLAGE_STORY.md`: church, home, early bed, the hush, then Santa. The
-service time is not set for the village yet; this assumes about 6:00 to 7:00 PM.
+village's service runs 5:30 to 6:30 PM (set by the church's story).
 
 | Story time | Scene | What the windows show |
 |---|---|---|
-| Sunset | Hall lamp lit, an early supper | Kitchen warm, hall lamp low |
-| 5:30 PM | Dressing for church, June in her Christmas bonnet | Kitchen dark, bedroom and nursery lamps |
-| 5:50 PM | Everyone at the church service | Only the hall lamp, low |
-| 7:15 PM | Home through the snow, fire lit | Hall lamp, parlor fire, chimney glow |
-| 7:35 PM | June's first stocking is hung, Clara plays one carol | Parlor bright |
+| Sunset | Hall lamp lit, dressing for church, June in her Christmas bonnet | Hall lamp low, bedroom and nursery lamps |
+| 5:20 PM | Everyone at the church service (5:30 to 6:30) | Only the hall lamp, low |
+| 6:45 PM | Home through the snow, fire lit, a late supper | Hall lamp, kitchen warm, parlor fire, chimney glow |
+| 7:35 PM | June's first stocking is hung, Clara plays one carol | Parlor bright, kitchen dark |
 | 8:15 PM | June to bed | Nursery lamp, parlor fire |
 | 8:30 PM | June asleep. Ben ties the bow on the cradle | Nursery nightlight, attic lamp |
 | 9:00 PM | The cradle is carried down and set by the tree | Attic dark, parlor steady lamp |
@@ -188,8 +187,8 @@ If this building's story changes any of this, change its part in `VILLAGE_STORY.
    90 minutes.
 5. **Weekends at the Whitlocks.** Suggested: yes, the blue house is down to its hall lamp from 6:55 to
    11:05 PM on Fridays and Saturdays. The other choice is a weekend at home.
-6. **Christmas Eve church time.** Suggested: the service runs about 6:00 to 7:00 PM for the whole village, and
-   the blue house goes dark at 9:15 PM, after the cottage.
+6. **Christmas Eve bedtime.** The service is 5:30 to 6:30 PM (from the church's story). Suggested: the blue
+   house goes dark at 9:15 PM, after the cottage.
 7. **Idle look** (just powered up, daytime, lost): suggested June's one-pixel nightlight in the tower window.
 
 ## Timers
