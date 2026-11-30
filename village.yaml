@@ -130,10 +130,14 @@ houses:
     hostname: village-library
     status: planned
     placeholder: true
-    pixel_count: 3           # PLACEHOLDER
+    pixel_count: 6           # PLACEHOLDER: zones proposed from the photo (houses/library/STORY.md), not measured
     abl_ma: 500
-    segments:
-      - {name: main, start: 0, stop: 3}
+    floors: 2
+    segments:                # provisional; stop is exclusive
+      - {name: children, start: 0, stop: 1}   # front-left window: the children's corner
+      - {name: desk, start: 1, stop: 2}       # fanlight over the door: the librarian's desk lamp
+      - {name: reading, start: 2, stop: 3}    # front-right window: the reading room
+      - {name: upstairs, start: 3, stop: 6}   # big window over the door + the high side windows: Miss Pennyfeather's rooms
     show: {x: 0.70}
   - slug: general-store               # The general store and post office
     hostname: village-general-store
@@ -158,11 +162,13 @@ houses:
     hostname: village-church
     status: planned
     placeholder: true
-    pixel_count: 4           # PLACEHOLDER
+    pixel_count: 7           # PLACEHOLDER (zones proposed from the photo, see houses/church/STORY.md)
     abl_ma: 500
-    segments:
-      - {name: nave, start: 0, stop: 3}
-      - {name: tower, start: 3, stop: 4}
+    segments:                # no chimney on the church, so no chimney light
+      - {name: nave, start: 0, stop: 3}     # the two stained glass windows by the door (and any side windows)
+      - {name: rose, start: 3, stop: 4}     # the round stained glass window in the front gable
+      - {name: tower, start: 4, stop: 6}    # the two lower tower openings (the stairs)
+      - {name: belfry, start: 6, stop: 7}   # the top tower opening, where the bell and the lantern are
     show: {x: 0.95}
   - slug: tree               # The town tree
     hostname: village-tree
