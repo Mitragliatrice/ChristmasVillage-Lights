@@ -175,5 +175,6 @@ Goodnight, village. Goodnight, you.
 - The details invented for draft 1 (the toymaker as Santa's old friend, the stationmaster who never tells, the
   one new library book, Santa landing at the farm first, the wrong chimney) are Colton's to keep, change or cut.
 - The church service time, and how each house's Christmas Eve evening fits around it.
-- What Santa left by the blue house's door.
+- What Santa left by the blue house's door is decided (Colton, 2026-11-30): a red sled for baby June. The
+  bedtime story keeps it a secret. See `houses/blue-house/STORY.md`.
 - Check on hardware: free file space on a board after presets, and how fast a board serves an audio clip.

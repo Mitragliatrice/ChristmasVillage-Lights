@@ -1,6 +1,6 @@
 # Timed scenes for STORY.md. Loaded onto the board for the season by: python scripts/season.py blue-house
 # Preview: python scripts/show.py story blue-house --dry-run [--date 12-24 | --date weekend]
-# DRAFT for Colton (2026-11-30): the Marlowe family. Room names match village.yaml; pixel counts there are
+# Agreed with Colton 2026-11-30: the Marlowe family. Room names match village.yaml; pixel counts there are
 # placeholders until the house is measured. See houses/_template/story.yaml for the format.
 #
 # Chimney rule (VILLAGE_STORY.md): the `chimney` pixel only ever shows a low fire glow here (bri 70 or less).

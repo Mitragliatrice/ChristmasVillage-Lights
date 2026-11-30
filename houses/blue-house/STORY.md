@@ -1,11 +1,9 @@
 # The blue house: story
 
-**Draft for Colton, 2026-11-30.** Written from the village photo with the Victorian as the worked example.
-Nothing here is agreed yet except the "Santa's visit" section; the open questions are at the bottom, each with
-a suggested answer. `story.yaml` is the same story as timed scenes, and `python scripts/season.py blue-house`
-loads the whole season onto the board (preview any night with
-`python scripts/show.py story blue-house --dry-run --date 12-24`). Rooms and pixel counts are proposed from the
-photo, not measured. Brightness and colors are guesses until the bench test.
+**Agreed with Colton 2026-11-30** (see "Decisions" at the bottom). `story.yaml` is the same story as timed
+scenes, and `python scripts/season.py blue-house` loads the whole season onto the board (preview any night with
+`python scripts/show.py story blue-house --dry-run --date 12-24`). The rooms and pixel counts are proposed from
+one photo and are not measured yet. Brightness and colors are guesses until the bench test.
 
 The season runs from Nov 25 to Jan 6 (`village.yaml` `season:`). One story repeats on weeknights (Sunday to
 Thursday), another on weekend nights (Friday and Saturday), and Christmas Eve, Christmas Day and New Year's Eve
@@ -167,7 +165,7 @@ moderate all month (a faint fire glow when a fire is lit) and goes really bright
 
 - Goes dark right after the cottage at bedtime on Christmas Eve ("There goes the blue house").
 
-**What this house's story adds (proposed, not agreed):**
+**What this house's story adds (Colton, 2026-11-30):**
 
 - Why he is fast here: there is a baby asleep upstairs, and Santa does not wake babies.
 - The quick glow is in the `parlor`, and the `hall` lamp is left on very low afterward, because what he left
@@ -179,22 +177,27 @@ The visit is not built yet, so Christmas Eve above still gets the old midnight s
 
 If this building's story changes any of this, change its part in `VILLAGE_STORY.md` and the bedtime story too.
 
-## Open questions for Colton
+## Decisions (Colton, 2026-11-30)
 
-1. **Who lives here?** Suggested: the Marlowes as written (Ben, Clara and baby June, first Christmas in the
-   house). Ben is a bookkeeper learning woodwork from Otis at the cottage. The baby is what makes this house's lights different: a lamp that comes back on after midnight.
-2. **Rooms.** Suggested: the seven in the table. Does the left wing have windows (the kitchen), and are there
-   side or back windows the photo doesn't show? A photo of the left side and the back would settle it.
-3. **What did Santa leave by the door?** Suggested: a red sled for June, and the bedtime story keeps the
+1. **Who lives here:** the Marlowes. Ben, Clara and baby June, on their first Christmas in the house. Ben is a
+   bookkeeper and a beginner at woodwork, building a cradle for June with lessons from Otis Birdwell at the
+   cottage. Otis stays the village's only woodworker.
+2. **Rooms:** the seven in the table, until the house is measured.
+3. **What Santa left by the door:** a red sled for June, too long for the chimney. The bedtime story keeps the
    secret.
-4. **The night feeding.** Suggested: 12:30 AM on weeknights, none on weekends, 2:00 AM on Christmas Eve. A
-   2 AM feeding every night also fits the board, but catch-up after a power blip would go from hourly to every
-   90 minutes.
-5. **Weekends at the Whitlocks.** Suggested: yes, the blue house is down to its hall lamp from 6:55 to
-   11:05 PM on Fridays and Saturdays. The other choice is a weekend at home.
-6. **Christmas Eve bedtime.** The service is 5:30 to 6:30 PM (from the church's story). Suggested: the blue
-   house goes dark at 9:15 PM, after the cottage.
-7. **Idle look** (just powered up, daytime, lost): suggested June's one-pixel nightlight in the tower window.
+4. **Night feeding:** 12:30 AM on weeknights, none on weekends, 2:00 AM on Christmas Eve.
+5. **Weekends:** the Marlowes visit the Whitlocks, and the blue house waits with its hall lamp from 6:55 to
+   11:05 PM. They are also the Whitlocks' Christmas Day guests.
+6. **Christmas Eve:** the service is 5:30 to 6:30 PM (from the church's story), and the blue house goes dark
+   at 9:15 PM, after the cottage at 9:00.
+7. **When no story is playing** (just powered up, daytime, lost): June's one-pixel nightlight in the tower
+   window.
+
+## Open
+
+- Whether the left wing has windows (the `kitchen`), and what the sides and back look like. A photo of the
+  left side and the back settles it. Until then the kitchen is a guess.
+- Santa's own scenes at 12:02:05 AM are added once the shared script changes for the village visit are merged.
 
 ## Timers
 
