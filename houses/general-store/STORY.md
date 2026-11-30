@@ -106,7 +106,10 @@ Amos's hand on the church steps.
 
 ## Christmas Day
 
-The one day of the year the shop is shut.
+The one day of the year the shop is shut, and the one night the rooms over it are full. Hattie and Amos host
+Christmas dinner for the village's single folks: **Silas Tuttle** from the farm, **Elias Pike** from the
+station, **Mr. Finch** from the church and **Mr. Gimble** the toymaker (Colton, 2026-11-30). The Whitlocks host the
+families. Hattie knows every gift in the village, so her table is where the secrets finally come out.
 
 | Story time | Scene | What the windows show |
 |---|---|---|
@@ -114,8 +117,12 @@ The one day of the year the shop is shut.
 | 7:30 AM | Amos finds a thank-you note from Santa in the mail slot | Post office lamp |
 | 8:00 AM | Christmas breakfast upstairs | Post office dark |
 | 9:30 AM | Daylight | Everything fades out |
-| 4:00 PM | Window lamp lit, off to Christmas dinner at the Whitlocks' | Only the one window lamp |
-| 8:30 PM | Home again | Upstairs warm, stove glow |
+| 4:00 PM | Window lamp lit, Hattie is cooking for six | Window lamp; upstairs warm, stove glow |
+| 5:00 PM | Silas, Elias, Mr. Finch and Mr. Gimble come in through the shop and up the stairs | Store dim, upstairs bright |
+| 5:30 PM | Christmas dinner by candlelight | Upstairs full candle; store back to the window lamp |
+| 7:00 PM | The secrets come out: Hattie finally tells who bought what for whom | Upstairs bright, stove glow a little stronger |
+| 8:30 PM | The guests head home through the shop | Store dim, upstairs warm |
+| 8:45 PM | Just the two of them, and the dishes | Window lamp; upstairs lamp |
 | 9:30 PM | A candle to bed | Upstairs candle |
 | 10:00 PM | Asleep. The shop opens again in the morning | Window lamp only |
 
@@ -145,7 +152,9 @@ A short day. They try to stay awake, and come down to the shop door at midnight.
   dawn (the cottage's story, PR #13), and Silas Tuttle's milk cans arrive from the farm (the farm's story,
   PR #11). This building has no morning scene for it: Hattie's window lamp is still burning, which is how
   they find the door in the dark.
-- **Christmas dinner** is at the Whitlocks' (the Victorian's Christmas Day has guests arriving at 4:00 PM).
+- **Christmas dinner** for the village's single folks is here, above the store: Silas Tuttle (farm), Elias
+  Pike (train station), Mr. Finch (church) and Mr. Gimble (toy shoppe). Their own buildings should be quiet from about
+  5:00 to 8:30 PM on Christmas Day. The Whitlocks host the families.
 - **New Year's midnight** fires at the same minute as the Victorian's.
 - **The chimney** follows the village rule: a faint stove flicker all month, bright only in Santa's scenes.
 
@@ -199,8 +208,7 @@ Each has a suggested answer; "yes to all" keeps the draft as written.
    10:30 PM (the hush is 10:40). Suggested: keep.
 6. **The window lamp.** One pixel in the shop window on all night, every night but Christmas Eve, and as the
    powered-up look. Suggested: keep. The other choice is a fully dark building overnight.
-7. **Christmas dinner at the Whitlocks'.** It ties this building to the Victorian, whose guest list does not
-   name the Calloways yet. Still open: if yes, the Victorian's story adds them; if no, the Calloways spend
-   Christmas evening at home.
+7. **Christmas dinner.** Answered (Colton, 2026-11-30): the Calloways host the village's single folks above
+   the store; they do not go to the Whitlocks'.
 8. **Santa's thank-you note** in the mail slot on Christmas morning, and the twinkle sitting in the post
    office side. Suggested: keep both, and add a line to the bedtime story when the visit is built.
