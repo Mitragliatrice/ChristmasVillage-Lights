@@ -141,7 +141,7 @@ midnight timetable in `VILLAGE_STORY.md`: 12:02:25 to 12:03:25 AM. The old flash
   so it reads as a hint and does not spend the magic early.
 - On Christmas Eve he is at the church with everyone else. The service is 5:30 to 6:30 PM and the hush begins
   at 10:40 PM (proposed in the church's story); the shop is dark ten minutes before that.
-- The cottage's draft story has Walter Birdwell carving toys for the shop. Not written into this story yet;
+- The cottage's draft story has Otis Birdwell carving toys for the shop. Not written into this story yet;
   it fits if Colton keeps it there.
 
 ## Santa's visit (agreed, keep these)
