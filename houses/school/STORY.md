@@ -40,7 +40,7 @@ measured. Segment names are the WLED segments in `village.yaml`.
 | `class` | 0-3 | The pupils' benches: the front and middle windows on both sides | The big light. Warm for lessons, bright for a full house, blue moonlight when the room is empty. |
 | `desk` | 4-5 | Miss Bell's desk at the back: the back pair of windows | Her lamp. When only this is lit the other windows glow a little, which is right for one lamp in one room. It is also the "stage" for the run-through. When no story is playing, one pixel here stays on low. |
 | `stove` | 6 | The potbelly stove in the middle of the room, aimed low | A fire flicker that colors the whole room orange when the lamps are down. Lit, lower, embers, out. |
-| `bell` | 7 | Shines up into the open bell cupola | The school's version of a chimney light. A low glow for a few minutes when the bell is rung, moderate at New Year, and really bright only for Santa. |
+| `chimney_bell` | 7 | Shines up into the open bell cupola | The school's version of a chimney light, named so the shared chimney rules apply to it (never above 120 of 255 outside Santa's visit). A low glow for a few minutes when the bell is rung, moderate at New Year, and really bright only for Santa. |
 
 ## Weeknights (Sunday to Thursday)
 
@@ -177,7 +177,7 @@ The Christmas break as a date range would take about 9 more timers.
    long wall have three windows too, is there a window in the back wall, and is the cupola open to the inside
    so a light can shine up it?
 3. **A light in the bell cupola**, treated like a chimney light (low when the bell rings, bright only for
-   Santa). **Suggested: yes, if the cupola is open to the inside.** If it is not, drop the `bell` zone and the
+   Santa). **Suggested: yes, if the cupola is open to the inside.** If it is not, drop the `chimney_bell` zone and the
    story still works.
 4. **The teacher's name: Miss Bell.** **Suggested: keep it.** The kids will remember it.
 5. **Santa comes down the bell rope**, and the line for the bedtime story above. **Suggested: yes.**

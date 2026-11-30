@@ -22,7 +22,7 @@ order; the wiring route is decided when the school is measured.
 | 4 | Right wall, back window | `desk` |
 | 5 | Left wall, back window | `desk` |
 | 6 | Middle of the room, low (the stove) | `stove` |
-| 7 | Under the bell cupola, shining up | `bell` |
+| 7 | Under the bell cupola, shining up, last in the chain | `chimney_bell` |
 
 To check on the ceramic: three windows on the right wall too? A window in the back wall? Is the cupola open
 to the inside?

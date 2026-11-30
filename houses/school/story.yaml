@@ -4,7 +4,7 @@
 # village.yaml; the pixel counts there are proposed from a photo, not measured.
 # See houses/_template/story.yaml for the format.
 #
-# The bell light follows the chimney rule: never above bri 130 here. Bright is for Santa's visit only.
+# `chimney_bell` is the light up the bell cupola (the school has no chimney). It follows the chimney rule: never above bri 120 here. Bright is for Santa's visit only.
 
 house: school
 
@@ -27,14 +27,14 @@ nightly:
     name: Miss Bell rings the children home
     fade: 2
     rooms:
-      bell: {look: lamp, bri: 70}
+      chimney_bell: {look: lamp, bri: 70}
       class: dim
 
   - at: "17:28"
     name: the bell is still
     fade: 8
     rooms:
-      bell: off
+      chimney_bell: off
 
   - at: "17:40"
     name: marking papers by the desk lamp
@@ -139,13 +139,13 @@ dates:
         name: school's out! Miss Bell rings and rings
         fade: 1
         rooms:
-          bell: {look: lamp, bri: 110}
+          chimney_bell: {look: lamp, bri: 110}
           class: warm
       - at: "17:30"
         name: the bell is still, the children are gone
         fade: 8
         rooms:
-          bell: off
+          chimney_bell: off
           class: dim
       - at: "17:45"
         name: a Christmas card for every pupil, by the desk lamp
@@ -218,14 +218,14 @@ dates:
         fade: 10
         rooms:
           class: warm
-          bell: {look: lamp, bri: 60}
+          chimney_bell: {look: lamp, bri: 60}
       - at: "24:00"
         name: Happy New Year! the school bell rings and rings
         fade: 0
         rooms:
           class: bright
           desk: bright
-          bell: {look: lamp, bri: 130}   # the bell light stays moderate: bright is for Santa only
+          chimney_bell: {look: lamp, bri: 120}   # the bell light stays moderate: bright is for Santa only
       - at: "24:02"
         name: the last echoes
         fade: 6
@@ -233,7 +233,7 @@ dates:
           class: warm
           desk: lamp
           stove: off
-          bell: off
+          chimney_bell: off
       - at: "24:20"
         name: lamp out, everyone home to bed
         fade: 10

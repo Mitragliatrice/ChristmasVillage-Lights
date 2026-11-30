@@ -123,7 +123,7 @@ houses:
       - {name: class, start: 0, stop: 4}   # the pupils' benches: front and middle windows, both sides
       - {name: desk, start: 4, stop: 6}    # the teacher's end: the back pair of windows
       - {name: stove, start: 6, stop: 7}   # the potbelly stove, one pixel low in the middle
-      - {name: bell, start: 7, stop: 8}    # up the bell cupola; low all month, bright only for Santa
+      - {name: chimney_bell, start: 7, stop: 8}   # up the bell cupola, wired last; a chimney light by name, so the chimney rules apply
     show: {x: 0.60}
   - slug: library               # The library
     hostname: village-library
