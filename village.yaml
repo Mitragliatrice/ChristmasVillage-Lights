@@ -159,11 +159,13 @@ houses:
     hostname: village-church
     status: planned
     placeholder: true
-    pixel_count: 4           # PLACEHOLDER
+    pixel_count: 7           # PLACEHOLDER (zones proposed from the photo, see houses/church/STORY.md)
     abl_ma: 500
-    segments:
-      - {name: nave, start: 0, stop: 3}
-      - {name: tower, start: 3, stop: 4}
+    segments:                # no chimney on the church, so no chimney light
+      - {name: nave, start: 0, stop: 3}     # the two stained glass windows by the door (and any side windows)
+      - {name: rose, start: 3, stop: 4}     # the round stained glass window in the front gable
+      - {name: tower, start: 4, stop: 6}    # the two lower tower openings (the stairs)
+      - {name: belfry, start: 6, stop: 7}   # the top tower opening, where the bell and the lantern are
     show: {x: 0.95}
   - slug: tree               # The town tree
     hostname: village-tree
