@@ -1,35 +1,148 @@
 # The toy shoppe: story
 
-**Not written yet.** Only the "Santa's visit" section below is agreed (Colton, 2026-11-29). The rest of this
-building's story is written with Colton when the building is built; `story.yaml` next to this file is still
-the template placeholder. When the story changes, change both.
+**Agreed with Colton 2026-11-30** (decisions at the bottom). `story.yaml` is the same story as timed scenes, and
+`python scripts/season.py toy-shoppe` loads the whole season onto the board (preview any night with
+`python scripts/show.py story toy-shoppe --dry-run --date 12-24`). The zones and pixel counts are guesses until
+the building is measured, and brightness and colors are guesses until the bench test. When the story changes,
+change both files.
+
+The season runs from Nov 25 to Jan 6. One story repeats on weeknights (Sunday to Thursday), a later one on
+weekend nights (Friday and Saturday), and Christmas Eve, Christmas Day and New Year's Eve have their own. The
+board uses 51 of its 64 timers, with hourly catch-up.
 
 ## What it looks like
 
-Blue shop with a big red brick chimney, a bay display window and a "Toy Shoppe" sign over double doors.
+A blue one-story shop under a steep snowy roof, with a big red brick chimney, a bay display window on the left
+of the front, a "Toy Shoppe" sign over brown double doors, and a yellow-shuttered window on the right side.
 
-## Who lives or works here
+## Who lives and works here
 
-(To write with Colton.)
+**Mr. Gimble, the toymaker.** He has kept the shop longer than anyone in the village can remember, and he
+lives in the back room behind it: a workbench, a cot, and an iron stove whose pipe runs up the big red chimney.
+He sells toys in the front all day and builds them in the back all evening.
+
+Two things about him that the village does not know:
+
+- **He is one of Santa's oldest friends.** Every Christmas Eve Santa lands on the roof by the big red chimney
+  and the two of them get to work (the agreed part, below).
+- **His toys are not quite ordinary.** Every night at eight o'clock on the dot, while his back is turned at the
+  bench, the toys in the display window wake up for one minute. A faint twinkle of color in the bay window, and
+  then they hold still again. It is a small taste, all month, of what happens on Christmas Eve.
 
 ## Rooms
 
-| Room (WLED segment) | Whose / what it is | Notes for lighting |
-|---|---|---|
-| `shop` | | Placeholder segment, not measured |
+The zones (WLED segments in `village.yaml`). Nothing is measured yet, so the pixel counts are placeholders.
+
+| Room (segment) | Pixels | What it is | Notes for lighting |
+|---|---|---|---|
+| `display` | 0-2 | The bay display window | The face of the shop and the most visible window. Bright in store hours, a soft lamp after closing, one pixel as a nightlight overnight. The toys' eight o'clock minute happens here. |
+| `shop` | 3-4 | The shop floor | Shows through the double doors and the right side window. Lit only while the shop is open. |
+| `workshop` | 5 | The toymaker's back room | Workbench, cot and stove. Lit in the evening while he works. Needs a baffle from the front, or it just glows out the back, which is fine. |
+| `chimney` | 6 | One pixel up the big red chimney | The stove's glow: low or moderate all month, never more. Really bright only during Santa's visit, when color pours out of it. |
+
+## Store hours
+
+| Night | Open until |
+|---|---|
+| Sunday to Thursday | 6:00 PM |
+| Friday and Saturday | 7:30 PM |
+| Christmas Eve | 8:30 PM, with a break for the church service |
+| Christmas Day | Closed |
+| New Year's Eve | 7:00 PM |
+
+The shop is already open when the lamps come on at sunset.
 
 ## Weeknights (Sunday to Thursday)
 
-(To write.)
+| Story time | Scene | What the windows show |
+|---|---|---|
+| Sunset | The shop lamps are lit. Open | Display window bright, shop warm, a lamp in the back, a low stove glow in the chimney |
+| 6:00 PM | Closing time, he sweeps up | Shop dims, display window drops to a soft lamp |
+| 6:15 PM | Closed. Supper by the stove | Shop dark, candle flicker in the back, chimney glows a little more |
+| 7:00 PM | Back to the bench | Back room bright |
+| 8:00 PM | **The toys wake up** | Faint colored twinkle in the display window for one minute |
+| 8:01 PM | They hold still again | Display window back to the soft lamp |
+| 9:30 PM | He puts down his tools | Back room low |
+| 9:45 PM | The toymaker goes to bed | Back room dark |
+| 10:30 PM | The stove burns out | Chimney dark. One pixel left in the display window as a nightlight, all night |
 
 ## Weekend nights (Friday and Saturday)
 
-(To write, or leave out to use the weeknight story.)
+Families come after supper, so the shop stays open late, and he makes up the lost bench time afterward.
 
-## Christmas Eve and Christmas Day
+| Story time | Scene | What the windows show |
+|---|---|---|
+| Sunset | Open late tonight | Display and shop bright, stove stoked |
+| 7:30 PM | The last family leaves | Shop dims, display window soft |
+| 7:45 PM | Closed. A late supper | Shop dark, candle in the back |
+| 8:00 PM | **The toys wake up** | One minute of faint color in the display window |
+| 8:30 PM | A long night at the bench | Back room bright |
+| 11:00 PM | He puts down his tools | Back room low |
+| 11:15 PM | Bed | Back room dark |
+| 12:00 AM | The stove burns out | Chimney dark, window nightlight |
 
-(To write. It has to fit the village's Christmas Eve in `VILLAGE_STORY.md`: the church service, everyone home,
-early bedtime, the hush, then Santa's visit.)
+## Christmas Eve
+
+The busiest day of the year, and the one night the toymaker does not go to bed.
+
+| Story time | Scene | What the windows show |
+|---|---|---|
+| Sunset | The busiest day of the year | Everything bright, stove stoked |
+| 5:20 PM | "Back after the carols." He walks to the church with everyone else (the service is 5:30 to 6:30) | Shop very dim, back room dark, display window soft |
+| 6:30 PM | Open again for the last-minute shoppers walking home | Everything bright |
+| 8:30 PM | The last customer. The door is locked | Shop dark, display window soft |
+| 8:45 PM | He clears the bench and lays out tools for two | Back room bright |
+| 9:30 PM | He lets the stove go out, the one night of the year he does | Chimney fades to dark, back room low |
+| 10:00 PM | Lamp out. He waits in the dark | Back room dark, window nightlight |
+| 10:30 PM | Ready for the hush (it begins at 10:40) | The shop is completely dark, nightlight too |
+| 12:02:25 AM | **Santa's visit** (below) | Dark, then the brightest minute of the year, then a soft glow |
+| After | A soft Christmas glow | Display window and shop in soft red-gold all night, a low glow in the chimney |
+
+The eight o'clock minute does not happen tonight. The toys are saving it.
+
+Santa's visit is written as real scenes in `story.yaml`, marked `santa: true`, in this shop's slot of the
+midnight timetable in `VILLAGE_STORY.md`: 12:02:25 to 12:03:25 AM. The old flash sweep is left out here.
+
+## Christmas Day
+
+| Story time | Scene | What the windows show |
+|---|---|---|
+| 6:00 AM | Closed. The toymaker sleeps in while the houses wake up | Only the soft glow in the display window |
+| 8:30 AM | He wakes at last and lights the stove | Back room lamp, chimney glow |
+| 9:30 AM | Daylight | Everything fades out |
+| 4:45 PM | Dusk. Closed. He has gone out to Christmas dinner | Display window soft, nothing else |
+| 8:00 PM | **The toys left in the window have a party** | Two minutes of color, a little brighter than usual |
+| 8:30 PM | Home again, a fire in the stove | Candle in the back, chimney glow |
+| 9:30 PM | An early night. He has earned it | Back room dark |
+| 10:30 PM | The stove burns out | Window nightlight |
+
+## New Year's Eve (Dec 31)
+
+| Story time | Scene | What the windows show |
+|---|---|---|
+| Sunset | Party hats and noisemakers in the window | Everything bright |
+| 7:00 PM | Sold out of noisemakers. Closing time | Shop dims, then dark; display window soft |
+| 7:15 PM | Supper by the stove | Candle in the back |
+| 8:00 PM | **The toys wake up** | One minute of faint color |
+| 8:30 PM | He starts on next Christmas already | Back room bright |
+| 11:55 PM | He comes to the shop door for the countdown | Shop warm |
+| 12:00 AM | **Happy New Year!** | Shop and back room blaze for two minutes, the toys twinkle along (same minute as the Victorian) |
+| 12:02 AM | Back inside | Shop dark, display soft, back room low |
+| 12:30 AM | Bed | Back room dark |
+| 1:00 AM | The stove burns out | Window nightlight |
+
+## Ties to the rest of the village
+
+- The display window is never fully dark in the season except during the Christmas Eve hush. Its nightlight is
+  also what the board shows when no story is playing.
+- The chimney is the tell. All month it shows only a low stove glow, and it goes dark on Christmas Eve at 9:30
+  because Santa is coming down it. So when it lights at midnight, it means something.
+- Color belongs to Santa's visit. The only color on other nights is the toys' faint minute at eight, kept dim
+  so it reads as a hint and does not spend the magic early.
+- On Christmas Eve he is at the church with everyone else. The service is 5:30 to 6:30 PM and the hush begins
+  at 10:40 PM (proposed in the church's story); the shop is dark ten minutes before that.
+- The cottage's draft story has Otis Birdwell carving toys for the shop. Not written into this story yet;
+  it fits if Colton keeps it there.
 
 ## Santa's visit (agreed, keep these)
 
@@ -56,11 +169,51 @@ moderate all month (a faint fire glow when a fire is lit) and goes really bright
 
 If this building's story changes any of this, change its part in `VILLAGE_STORY.md` and the bedtime story too.
 
-## Ideas, not decided
+### The visit, second by second
 
-- The bay window is the display window: on ordinary nights it could stay softly lit after closing.
-- The toymaker may work late in December (a lamp at the back).
+Sixty seconds, from 12:02:25 AM. It starts from a completely dark shop. Sixty seconds is enough for the build
+and the peak; no extra time is needed.
 
-## Open questions
+| Time (12:..) | What happens | What the lights do |
+|---|---|---|
+| 02:25 | Santa lands by the big red chimney | The chimney lights gold. Nothing else |
+| 02:30 | Down he goes. His bag opens in the workshop | Back room red |
+| 02:35 | The two of them get to work | Back room starts pulsing through colors, the chimney follows |
+| 02:45 | The magic spills into the shop | Shop pulses, the toys in the window start to twinkle |
+| 02:55 | Wheels on trains, bows tying themselves | Fast colored sparkle everywhere |
+| 03:06 | Every color there is | Racing rainbow in every window, color pouring out of the chimney. The brightest moment of the show |
+| 03:15 | The bag is full | Everything swells to gold |
+| 03:19 | Up the chimney | Windows drop to a soft glow, the chimney flares |
+| 03:24 | He is gone | Soft red-gold glow in the windows, a low glow in the chimney, all night |
 
-- Everything above "Santa's visit": who is here, the rooms, the ordinary nights.
+### In the bedtime story
+
+Added to `VILLAGE_STORY.md` (Colton, 2026-11-30): in part 2, Mr. Gimble lets his stove go out on the coldest
+night of the year ("I wonder why"), and part 8 opens with the answer.
+
+## Decisions (Colton, 2026-11-30)
+
+1. **The toymaker:** Mr. Gimble, living alone in the back room behind the shop.
+2. **Zones:** four. Display window, shop floor, back workshop, chimney (about 7 pixels until measured). If
+   there is no window for the workshop, it simply glows out the back.
+3. **Store hours:** 6:00 PM weeknights, 7:30 PM Friday and Saturday, 8:30 PM Christmas Eve, closed Christmas
+   Day.
+4. **The toys' minute:** every night at 8:00 PM, dim. It is the only color outside Santa's visit.
+5. **Overnight:** one pixel in the display window stays on all night, all season, and is the fallback look.
+6. **Christmas Eve:** closed for the church service (5:30 to 6:30 PM), open again from 6:30 until 8:30, fully
+   dark by 10:30, before the hush at 10:40.
+7. **The stove going out** is part of the bedtime story.
+
+**When the lights are built (Colton, 2026-11-30):** he is building the lights one building at a time. When he
+gets to the toy shoppe he will bring better photos, measurements and the lighting specs, and the zones and
+pixel counts here get finalized then. Until then they are placeholders. One thing to find out at that point:
+whether the building has a back or left side window for the workshop.
+
+## Notes for the build
+
+- During the `santa: true` scenes the whole board runs at full brightness (the shared scripts do this), and
+  the soft glow at 12:03:24 puts it back to normal. That is what makes this the brightest point of the show.
+- Seven RGBW pixels at full color can ask for more than the placeholder 500 mA limit. Set it when the charger
+  is chosen.
+- The magic looks use the WLED effects Colorloop, Rainbow and Colortwinkles (names and ids checked against the
+  16.0.1 source). How they read on three pixels behind ceramic is a bench-test question.

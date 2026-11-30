@@ -78,21 +78,27 @@ houses:
     hostname: village-farm
     status: planned
     placeholder: true
-    pixel_count: 4           # PLACEHOLDER
+    pixel_count: 6           # PLACEHOLDER
     abl_ma: 500
-    segments:
-      - {name: barn, start: 0, stop: 3}
-      - {name: silo, start: 3, stop: 4}
+    segments:                # proposed from the photo (houses/farm/STORY.md "Rooms"), not measured
+      - {name: stalls, start: 0, stop: 2}   # left front window: the cows and the horse
+      - {name: coop, start: 2, stop: 4}     # right front window: the hens' corner, the brooder lamp
+      - {name: silo, start: 4, stop: 5}     # silo window: the owl
+      - {name: chimney_cupola, start: 5, stop: 6}   # cupola: the hayloft lantern. The barn has no chimney, so
+                                            #   this is its chimney light (last in the chain, capped outside Santa)
     show: {x: 0.05}
   - slug: cottage               # The cottage
     hostname: village-cottage
     extras: [chimney]        # a light shining up the chimney; not wired or placed yet
     status: planned
     placeholder: true
-    pixel_count: 4           # PLACEHOLDER
+    pixel_count: 6           # PLACEHOLDER: rooms proposed from a photo (houses/cottage/STORY.md), not measured
     abl_ma: 500
-    segments:
-      - {name: main, start: 0, stop: 4}
+    segments:                # provisional; stop is exclusive
+      - {name: parlor, start: 0, stop: 2}           # left front window and the door: the front room with the hearth
+      - {name: kitchen, start: 2, stop: 4}          # right front window: Clara's kitchen and cookstove
+      - {name: chimney_parlor, start: 4, stop: 5}   # one pixel up the left chimney (the right one for Santa)
+      - {name: chimney_kitchen, start: 5, stop: 6}  # one pixel up the right chimney (the wrong one)
     show: {x: 0.15}
   - slug: blue-house               # The blue house (the Marlowes)
     hostname: village-blue-house
@@ -115,19 +121,26 @@ houses:
     extras: [chimney]        # a light shining up the chimney; not wired or placed yet
     status: planned
     placeholder: true
-    pixel_count: 5           # PLACEHOLDER
-    abl_ma: 500
-    segments:
-      - {name: shop, start: 0, stop: 5}
+    pixel_count: 7           # PLACEHOLDER
+    abl_ma: 500              # PLACEHOLDER: 7 RGBW pixels at full color can ask for more; set when the charger is chosen
+    segments:                # proposed zones (houses/toy-shoppe/STORY.md "Rooms"), not measured
+      - {name: display, start: 0, stop: 3}     # the bay display window
+      - {name: shop, start: 3, stop: 5}        # shop floor: the double doors and the side window
+      - {name: workshop, start: 5, stop: 6}    # the toymaker's back room
+      - {name: chimney, start: 6, stop: 7}     # one pixel shining up the big red chimney
     show: {x: 0.50}
   - slug: school               # The school
     hostname: village-school
+    extras: [bell]           # a light shining up the open bell cupola (the school has no chimney); not placed yet
     status: planned
     placeholder: true
-    pixel_count: 3           # PLACEHOLDER
+    pixel_count: 8           # PLACEHOLDER: proposed from the photo (houses/school/STORY.md "Rooms"), not measured
     abl_ma: 500
-    segments:
-      - {name: main, start: 0, stop: 3}
+    segments:                # one room, lit as zones; stop is exclusive
+      - {name: class, start: 0, stop: 4}   # the pupils' benches: front and middle windows, both sides
+      - {name: desk, start: 4, stop: 6}    # the teacher's end: the back pair of windows
+      - {name: stove, start: 6, stop: 7}   # the potbelly stove, one pixel low in the middle
+      - {name: chimney_bell, start: 7, stop: 8}   # up the bell cupola, wired last; a chimney light by name, so the chimney rules apply
     show: {x: 0.60}
   - slug: library               # The library
     hostname: village-library
