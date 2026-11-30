@@ -248,7 +248,7 @@ def _compile(house, story, season, fx_ids, year, every: int) -> Compiled:
         night = nights[key]
         ev = []
         for n, sc in enumerate(night.scenes):
-            payload = storylib.scene_payload(house, sc, first=(n == 0))
+            payload = storylib.night_scene_payload(house, night.scenes, n)
             payload["n"] = f"{key} {sc.at} {sc.name}"[:48]
             ev.append((float(sc.minutes), add(payload), payload["tt"]))
         if key == santa.get("date") and night.has_santa:
@@ -281,8 +281,8 @@ def _compile(house, story, season, fx_ids, year, every: int) -> Compiled:
         if (key, m) in resumes:
             return resumes[key, m]
         here = [sc for sc in night.scenes if sc.minutes == m]
-        snap = storylib.full_payload(house, storylib.room_states(house, night.scenes, m),
-                                     fade=here[0].fade if here else 2.0)
+        rooms, master = storylib.board_states(house, night.scenes, m)
+        snap = storylib.full_payload(house, rooms, fade=here[0].fade if here else 2.0, master=master)
         body = json.dumps(_resolve_fx(snap, fx_ids), sort_keys=True)
         if body not in snapshots:
             snap["n"] = f"{key} as of {storylib.format_clock(m)}"[:48]

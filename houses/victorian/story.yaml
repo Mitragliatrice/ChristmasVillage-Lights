@@ -162,8 +162,8 @@ weekend:
 dates:
   # Christmas Eve follows the village story (VILLAGE_STORY.md): church, home, early bedtime, the hush, then
   # Santa's visit at midnight. This house is stop 3; its seconds come from the midnight timetable there.
-  # Scenes marked `santa: true` are Santa at this house: the chimney may go bright, and season.py leaves out
-  # the old flash sweep.
+  # Scenes marked `santa: true` are Santa at this house: they run at full master brightness, the chimney may
+  # go bright, and season.py leaves out the old flash sweep.
   "12-24":
     name: Christmas Eve
     scenes:
@@ -260,8 +260,7 @@ dates:
           family: off
           chimney: {look: bright, bri: 255}       # the flare as he leaves
       - at: "24:01:43"
-        name: gone
-        santa: true
+        name: gone                              # not a santa scene: master brightness goes back to normal
         fade: 3
         rooms:
           chimney: off
@@ -311,7 +310,7 @@ dates:
         rooms:
           all: off
       - at: "16:00"
-        name: dusk, guests arrive
+        name: dusk, guests arrive (the Marlowes; Miss Pennyfeather about 5:15)
         fade: 8
         rooms:
           family: bright

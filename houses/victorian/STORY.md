@@ -46,7 +46,8 @@ Added 2026-11-30 (Colton). The chimney belongs to the family room fireplace, so 
 | A big fire (New Year's countdown) | The most it ever shows on an ordinary night | 110 |
 | **Santa** (Christmas Eve only) | Bright gold as he arrives, white flare as he leaves | 255 |
 
-The scripts enforce the rule: a chimney above 120 is refused unless the scene is marked as Santa's
+Santa's scenes also run the whole board at full power (everything else all season runs at about a third), so
+Santa's 255 is nearly three times brighter than 255 would be on any other night. The scripts enforce the rule: a chimney above 120 is refused unless the scene is marked as Santa's
 (`santa: true`), and "every window" scenes (`all`) never light it. Levels are guesses until the bench test.
 
 ## Weeknights (Sunday to Thursday)
@@ -124,7 +125,7 @@ The one day the house lights up in the morning.
 | 6:10 AM | Everyone down to the tree, a morning fire | Family room bright, turret lamp, chimney glow |
 | 8:00 AM | Christmas breakfast | Dining warm |
 | 9:30 AM | Daylight | Everything fades out |
-| 4:00 PM | Dusk, guests arrive | Family bright, turret lamp, guest room (grandmother's) dim |
+| 4:00 PM | Dusk, the first guests arrive (the Marlowes from the blue house; Miss Pennyfeather from the library comes about 5:15) | Family bright, turret lamp, guest room (grandmother's) dim |
 | 5:00 PM | Christmas dinner | Dining full candle |
 | 7:00 PM | Games by the fire | Family fireplace, chimney glow |
 | 8:30 PM | Tired children to bed | Children's nightlight |
