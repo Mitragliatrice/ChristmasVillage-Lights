@@ -84,6 +84,7 @@ houses:
     show: {x: 0.05}
   - slug: cottage               # The cottage
     hostname: village-cottage
+    extras: [chimney]        # a light shining up the chimney; not wired or placed yet
     status: planned
     placeholder: true
     pixel_count: 4           # PLACEHOLDER
@@ -93,6 +94,7 @@ houses:
     show: {x: 0.15}
   - slug: blue-house               # The blue house
     hostname: village-blue-house
+    extras: [chimney]        # a light shining up the chimney; not wired or placed yet
     status: planned
     placeholder: true
     pixel_count: 6           # PLACEHOLDER
@@ -102,6 +104,7 @@ houses:
     show: {x: 0.40}
   - slug: toy-shoppe               # The toy shoppe
     hostname: village-toy-shoppe
+    extras: [chimney]        # a light shining up the chimney; not wired or placed yet
     status: planned
     placeholder: true
     pixel_count: 5           # PLACEHOLDER
@@ -129,6 +132,7 @@ houses:
     show: {x: 0.70}
   - slug: general-store               # The general store and post office
     hostname: village-general-store
+    extras: [chimney]        # a light shining up the chimney; not wired or placed yet
     status: planned
     placeholder: true
     pixel_count: 4           # PLACEHOLDER

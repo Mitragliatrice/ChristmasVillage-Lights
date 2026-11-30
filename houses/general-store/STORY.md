@@ -40,6 +40,9 @@ kids. This building's own story must not contradict these, and should build on t
 
 **What the lights do:** A quick glow with a red and green twinkle.
 
+**Chimney light (Colton, 2026-11-30; the chimney is hollow):** One chimney light. A quick red and green flare. Like every chimney light it stays low or
+moderate all month (a faint fire glow when a fire is lit) and goes really bright only during Santa's visit.
+
 **What the bedtime story says about it:**
 
 - It is also the post office, where the village kids mailed their letters to Santa.

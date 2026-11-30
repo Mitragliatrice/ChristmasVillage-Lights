@@ -55,8 +55,8 @@ The route is an ordered list, and Colton may reorder it to match how the village
 - The **town tree** shines at full brightness only after Santa has come. It must never reach full on any
   other night.
 - After the finale every building settles into a soft Christmas glow that stays all night.
-- **Chimney lights (Colton, 2026-11-30; waiting on a check that each chimney is open into its building):**
-  every building with a chimney gets one light shining up it. They follow the same rule as the tree: low or
+- **Chimney lights (Colton, 2026-11-30; he checked, the chimneys are hollow):** every building with a chimney
+  gets a light shining up it (cottage has two; Victorian, blue house, toy shoppe and general store one each). They follow the same rule as the tree: low or
   moderate all month (a faint fire glow when a fire is lit), and really bright only during Santa's visit, to
   draw the eye to where he is. A chimney lights as he arrives and flares as he leaves. At the cottage the wrong
   chimney lights first; at the toy shoppe color pours out of the big red chimney.

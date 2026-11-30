@@ -235,8 +235,7 @@ Decided in the planning conversation on 2026-11-27. Each item says what we chose
   every building's STORY.md carries its own part in a "Santa's visit" section (folders for all eleven
   buildings exist as placeholders in `houses/` and `village.yaml`). Colton's village: three houses (Victorian, blue house, cottage), school,
   church, general store / post office, library, toy shoppe, train station, farm, town tree. The story gets
-  fleshed out as each building's own story is written. **Chimney lights (Colton, 2026-11-30, pending a
-  check that the ceramic chimneys are open into the buildings):** one pixel shining up each chimney, shielded
+  fleshed out as each building's own story is written. **Chimney lights (Colton, 2026-11-30; the ceramic chimneys are hollow):** one pixel shining up each chimney, shielded
   from the rooms, as a shared lib part. Same rule as the tree: low or moderate all month, really bright only
   during Santa's visit, so the bright moments mean something.
 - Back up each house's WLED config/presets into its folder so copies can be restored. WiFi passwords are

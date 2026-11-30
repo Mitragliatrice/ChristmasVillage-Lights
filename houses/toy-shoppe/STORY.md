@@ -40,6 +40,9 @@ kids. This building's own story must not contradict these, and should build on t
 
 **What the lights do:** Every color, pulsing and sparkling, building to the brightest point of the show, then settling to a soft glow. Colton: "I want it to look like magic is happening. Colors, pulsing, the whole shebang." It is the only building that goes bright.
 
+**Chimney light (Colton, 2026-11-30; the chimney is hollow):** One chimney light in the big red chimney. Color pours out of it while the magic is happening inside, the brightest chimney of the night. Like every chimney light it stays low or
+moderate all month (a faint fire glow when a fire is lit) and goes really bright only during Santa's visit.
+
 **What the bedtime story says about it:**
 
 - Santa does not leave presents here. This is where he stops for help.

@@ -40,6 +40,9 @@ kids. This building's own story must not contradict these, and should build on t
 
 **What the lights do:** A glow arrives up high, then the front room turns red and gold, then fades.
 
+**Chimney light (Colton, 2026-11-30; the chimney is hollow):** Two chimney lights, one per chimney. The wrong chimney lights first, goes out, then the right one lights. Like every chimney light it stays low or
+moderate all month (a faint fire glow when a fire is lit) and goes really bright only during Santa's visit.
+
 **What the bedtime story says about it:**
 
 - It has two chimneys, so Santa has to remember which one. He picked wrong once. He doesn't like to talk about it.

@@ -144,6 +144,9 @@ The visit is not built yet, so the Christmas Eve table above still shows the old
 **What the lights do:** the turret lamp brightens, the fireplace room (`family`) glows red and gold, then
 fades. A pause. Then the children's window (`bed_center`) flicks on, then off.
 
+**Chimney light (Colton, 2026-11-30; the chimney is hollow):** One chimney light. It lights as Santa arrives, answering the turret lamp, and flares as he leaves. Like every chimney light it stays low or
+moderate all month (a faint fire glow when a fire is lit) and goes really bright only during Santa's visit.
+
 **What the bedtime story says about this house:**
 
 - Earlier that evening the Whitlock kids hang their stockings so close to the fireplace that Grandmother has

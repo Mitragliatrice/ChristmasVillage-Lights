@@ -40,6 +40,9 @@ kids. This building's own story must not contradict these, and should build on t
 
 **What the lights do:** A quick glow, in and out.
 
+**Chimney light (Colton, 2026-11-30; the chimney is hollow):** One chimney light. A quick flash down and up: he is fast here. Like every chimney light it stays low or
+moderate all month (a faint fire glow when a fire is lit) and goes really bright only during Santa's visit.
+
 **What the bedtime story says about it:**
 
 - Santa is getting fast by now: in and out.
