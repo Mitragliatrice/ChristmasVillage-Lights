@@ -78,11 +78,14 @@ houses:
     hostname: village-farm
     status: planned
     placeholder: true
-    pixel_count: 4           # PLACEHOLDER
+    pixel_count: 6           # PLACEHOLDER
     abl_ma: 500
-    segments:
-      - {name: barn, start: 0, stop: 3}
-      - {name: silo, start: 3, stop: 4}
+    segments:                # proposed from the photo (houses/farm/STORY.md "Rooms"), not measured
+      - {name: stalls, start: 0, stop: 2}   # left front window: the cows and the horse
+      - {name: coop, start: 2, stop: 4}     # right front window: the hens' corner, the brooder lamp
+      - {name: silo, start: 4, stop: 5}     # silo window: the owl
+      - {name: chimney_cupola, start: 5, stop: 6}   # cupola: the hayloft lantern. The barn has no chimney, so
+                                            #   this is its chimney light (last in the chain, capped outside Santa)
     show: {x: 0.05}
   - slug: cottage               # The cottage
     hostname: village-cottage
