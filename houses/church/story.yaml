@@ -190,14 +190,16 @@ dates:
           tower: off
           belfry: {look: lamp, bri: 60}
       # Santa's visit starts at midnight (village.yaml season.santa; today still the old flash sweep).
-      # The two scenes below are the finale. Their times are placeholders until the visit is built:
-      # they belong to the visit's "He was here" and "Goodnight" parts.
-      - at: "24:08"
+      # The two scenes below are the finale, timed to the village's midnight timetable (PR #17,
+      # VILLAGE_STORY.md): "He was here" at 12:04:35 and "Goodnight" at 12:05:05. Scene times here are whole
+      # minutes until PR #17 merges; then these become "24:04:35" and "24:05:05" with `santa: true`, which
+      # also drops the old flash sweep for the church.
+      - at: "24:04"
         name: the bell rings, just once, very soft
         fade: 1
         rooms:
           belfry: {look: lamp, bri: 255}
-      - at: "24:09"
+      - at: "24:05"
         name: the soft Christmas glow, all night
         fade: 25
         rooms:
