@@ -1,48 +1,346 @@
-# Timed scenes for this house's STORY.md.
-# Loaded onto the board for the season: python scripts/season.py <slug>
-# Preview without lights:            python scripts/show.py story <slug> --dry-run [--date 12-24]
+# Timed scenes for STORY.md. Loaded onto the board for the season by: python scripts/season.py general-store
+# Preview: python scripts/show.py story general-store --dry-run [--date 12-24]
+# DRAFT 1 (2026-11-30), not yet agreed with Colton: see "Open questions" in STORY.md.
+# Segment names match village.yaml (placeholder pixel counts). See houses/_template/story.yaml for the format.
 #
-# nightly: the scenes for every night of the season (village.yaml season.start..end)
-# weekend: optional, replaces nightly on weekend nights (village.yaml season.weekend_nights, default Fri + Sat)
-# dates:   MM-DD -> {name, scenes} replacing the nightly scenes that night (Christmas Eve, Christmas Day).
-#          A night belongs to the date it starts on. Santa's sweep (village.yaml season.santa) is added
-#          automatically on its night.
-#
-# idle:    optional, rooms -> looks shown when no story is playing (after a power-up, in the daytime).
-#          Default: how a weeknight ends, or a one-pixel nightlight if that is a dark house.
-#
-# at:    story clock, HH:MM. Past midnight keep counting ("24:30" = 12:30 AM). Scenes must be in order.
-#        A night's first scene can be `sunset` (or sunset+10, sunset-15 in minutes): the board works out
-#        the real sunset for its location (village.yaml season.latitude/longitude). Every other scene is a
-#        clock time, so bedtimes stay put while dusk moves through the season.
-# rooms: WLED segment name from village.yaml (or "all") -> a look, or {look: ..., bri: 0-255, color: [r,g,b,w]}
-#        Rooms a scene doesn't mention keep doing what they were doing.
-# fade:  seconds to fade into the scene (default 4)
-#
-# Looks (scripts/story.py): off, warm, dim, nightlight, lamp, candle, fireplace, moonlight, bright
+# Chimney rule (VILLAGE_STORY.md, enforced by scripts/story.py): the chimney pixel stays low all month
+# (a faint stove glow, 45 to 70 here) and is only bright in the `santa: true` scenes on Christmas Eve.
 
-# PLACEHOLDER: this is the template story, not this building's story. Write STORY.md with Colton first,
-# then replace these scenes. Santa's part is in STORY.md "Santa's visit" and ../../VILLAGE_STORY.md.
 house: general-store
+
+# When no story is playing (just powered up, daytime, outside the season): the lamp Hattie leaves in the
+# shop window, one pixel.
+idle:
+  store: nightlight
+
+# Weeknights (Sun-Thu) of the season, except the dates below.
 nightly:
   - at: sunset
-    name: dusk
+    name: dusk, the lamps are lit and the shop is busy
+    fade: 8
     rooms:
-      all: warm
-  - at: "22:00"
-    name: lights out
+      store: warm
+      post_office: warm
+      chimney: {look: fireplace, bri: 45}   # the potbelly stove
+
+  - at: "18:00"
+    name: the post office window closes, Amos sorts the letters to Santa
+    fade: 6
     rooms:
-      all: off
+      post_office: {look: lamp, bri: 120}
+
+  - at: "18:45"
+    name: the Santa letters are bagged, post office dark
+    fade: 6
+    rooms:
+      post_office: off
+
+  - at: "19:00"
+    name: closing time, Hattie counts the till
+    fade: 8
+    rooms:
+      store: dim
+
+  - at: "19:15"
+    name: shop shut, one lamp left in the window, supper upstairs
+    fade: 6
+    rooms:
+      store: nightlight
+      upstairs: warm
+
+  - at: "20:15"
+    name: Amos reads the paper aloud by the lamp
+    fade: 8
+    rooms:
+      upstairs: {look: lamp, bri: 150}
+
+  - at: "21:30"
+    name: a candle to bed, shopkeepers rise early
+    fade: 6
+    rooms:
+      upstairs: {look: candle, bri: 120}
+
+  - at: "21:45"
+    name: asleep, the stove banked, the window lamp stays lit all night
+    fade: 15
+    rooms:
+      upstairs: off
+      chimney: off
+
+# Friday and Saturday nights (village.yaml season.weekend_nights): the whole village comes to town.
+weekend:
+  - at: sunset
+    name: dusk, the busiest evenings of the week
+    fade: 8
+    rooms:
+      store: bright
+      post_office: warm
+      chimney: {look: fireplace, bri: 45}
+
+  - at: "18:00"
+    name: mail window closes, the barber chair is full before Sunday
+    fade: 4
+    rooms:
+      post_office: bright
+
+  - at: "19:30"
+    name: last shave, Amos sorts the letters to Santa
+    fade: 6
+    rooms:
+      post_office: {look: lamp, bri: 120}
+
+  - at: "20:00"
+    name: checkers by the stove, the shoppers thin out
+    fade: 8
+    rooms:
+      post_office: off
+      store: warm
+      chimney: {look: fireplace, bri: 70}   # stove stoked for the checkers game; still only moderate
+
+  - at: "21:00"
+    name: closing time, Hattie counts a heavy till
+    fade: 8
+    rooms:
+      store: dim
+      chimney: {look: fireplace, bri: 45}
+
+  - at: "21:15"
+    name: shop shut, window lamp left on, a late supper upstairs
+    fade: 6
+    rooms:
+      store: nightlight
+      upstairs: warm
+
+  - at: "22:15"
+    name: feet up by the lamp
+    fade: 8
+    rooms:
+      upstairs: {look: lamp, bri: 150}
+
+  - at: "23:00"
+    name: a candle to bed
+    fade: 6
+    rooms:
+      upstairs: {look: candle, bri: 120}
+
+  - at: "23:15"
+    name: asleep, the window lamp stays lit all night
+    fade: 15
+    rooms:
+      upstairs: off
+      chimney: off
 
 dates:
   "12-24":
     name: Christmas Eve
+    # The church service is 5:30 to 6:30 PM and the hush begins at 10:40 PM (houses/church/STORY.md).
     scenes:
       - at: sunset
-        name: dusk
+        name: dusk, the busiest day of the year
+        fade: 8
         rooms:
-          all: warm
-      - at: "24:30"
-        name: lights out after Santa
+          store: bright
+          post_office: bright
+          chimney: {look: fireplace, bri: 60}
+      - at: "17:30"
+        name: Amos locks the post office and walks to church, Hattie minds a quiet shop
+        fade: 8
+        rooms:
+          post_office: off
+          store: {look: warm, bri: 140}
+      - at: "18:30"
+        name: church lets out, last-minute shoppers pour in, Amos stamps the very last letters to Santa
+        fade: 4
+        rooms:
+          store: bright
+          post_office: {look: lamp, bri: 120}
+      - at: "19:15"
+        name: the Santa bag is sealed, post office dark
+        fade: 6
+        rooms:
+          post_office: off
+      - at: "20:30"
+        name: the last shopper leaves, closing time
+        fade: 8
+        rooms:
+          store: dim
+      - at: "20:45"
+        name: shop shut, supper upstairs, one small present wrapped
+        fade: 6
+        rooms:
+          store: nightlight
+          upstairs: warm
+      - at: "21:30"
+        name: a candle to bed
+        fade: 6
+        rooms:
+          upstairs: {look: candle, bri: 120}
+      - at: "22:00"
+        name: asleep, the stove is let go cold for Santa
+        fade: 15
+        rooms:
+          upstairs: off
+          chimney: off
+      - at: "22:30"
+        name: Hattie's window lamp is out for the one night of the year, dark before the hush
+        fade: 20
+        rooms:
+          store: off
+      # Village story part 9, the store's share of the quick stops: 12:03:49 to 12:04:05 AM
+      # (school 12:03:25, library 12:03:38, then here). A quick glow, a red and green twinkle where the
+      # letters were, and a red and green flare up the chimney.
+      - at: "24:03:49"
+        name: Santa is in the post office, checking for letters he missed
+        santa: true
+        fade: 1
+        rooms:
+          store: {look: santa_gold, bri: 110}       # the quick glow; soft, only the toy shoppe goes bright
+          post_office: santa_red
+          chimney: {look: santa_red, bri: 255}
+      - at: "24:03:53"
+        name: twinkle, green
+        santa: true
+        fade: 0.5
+        rooms:
+          post_office: {look: santa_red, color: [0, 255, 20, 0]}
+          chimney: {look: santa_red, bri: 255, color: [0, 255, 20, 0]}
+      - at: "24:03:56"
+        name: twinkle, red
+        santa: true
+        fade: 0.5
+        rooms:
+          post_office: santa_red
+          chimney: {look: santa_red, bri: 255}
+      - at: "24:03:59"
+        name: nope, got them all (and a thank-you note left in the mail slot)
+        santa: true
+        fade: 0.5
+        rooms:
+          post_office: {look: santa_red, color: [0, 255, 20, 0]}
+          chimney: {look: santa_red, bri: 255, color: [0, 255, 20, 0]}
+      - at: "24:04:02"
+        name: up the chimney
+        santa: true
+        fade: 1
+        rooms:
+          store: off
+          post_office: off
+          chimney: {look: bright, bri: 255}         # the flare as he leaves
+      - at: "24:04:05"
+        name: gone                                  # not a santa scene: master brightness goes back to normal
+        fade: 2
+        rooms:
+          chimney: off
+      # Village story part 12, "Goodnight": every building in a soft glow that stays until morning.
+      - at: "24:05:05"
+        name: goodnight, a soft Christmas glow
+        fade: 15
+        rooms:
+          store: dim
+          post_office: {look: dim, bri: 60}
+
+  "12-25":
+    name: Christmas Day
+    scenes:
+      - at: "07:00"
+        name: the one morning they sleep in, the shop is shut all day
+        fade: 6
+        rooms:
+          upstairs: warm
+          chimney: {look: fireplace, bri: 45}
+      - at: "07:30"
+        name: Amos finds a thank-you note from Santa in the mail slot
+        fade: 4
+        rooms:
+          post_office: lamp
+      - at: "08:00"
+        name: Christmas breakfast upstairs
+        fade: 6
+        rooms:
+          post_office: off
+      - at: "09:30"
+        name: daylight
+        fade: 30
         rooms:
           all: off
+      - at: "16:00"
+        name: window lamp lit, off to Christmas dinner at the Whitlocks'
+        fade: 8
+        rooms:
+          store: nightlight
+      - at: "20:30"
+        name: home again, full and happy
+        fade: 6
+        rooms:
+          upstairs: warm
+          chimney: {look: fireplace, bri: 45}
+      - at: "21:30"
+        name: a candle to bed
+        fade: 6
+        rooms:
+          upstairs: {look: candle, bri: 120}
+      - at: "22:00"
+        name: asleep, the shop opens again in the morning
+        fade: 15
+        rooms:
+          upstairs: off
+          chimney: off
+
+  "12-31":
+    name: New Year's Eve
+    scenes:
+      - at: sunset
+        name: dusk, a short day at the shop
+        fade: 8
+        rooms:
+          store: warm
+          post_office: warm
+          chimney: {look: fireplace, bri: 45}
+      - at: "18:00"
+        name: early closing, both sides
+        fade: 8
+        rooms:
+          post_office: off
+          store: dim
+      - at: "18:15"
+        name: window lamp left on, supper upstairs
+        fade: 6
+        rooms:
+          store: nightlight
+          upstairs: warm
+      - at: "21:00"
+        name: trying to stay awake by the lamp
+        fade: 8
+        rooms:
+          upstairs: {look: lamp, bri: 150}
+      - at: "23:55"
+        name: down to the shop door to hear the church bell
+        fade: 10
+        rooms:
+          store: warm
+      - at: "24:00"
+        name: Happy New Year! every window blazes
+        fade: 0
+        rooms:               # not `all`: the chimney stays low
+          store: bright
+          post_office: bright
+          upstairs: bright
+      - at: "24:02"
+        name: waving to the neighbors from the boardwalk
+        fade: 6
+        rooms:
+          store: warm
+          post_office: off
+          upstairs: {look: lamp, bri: 150}
+      - at: "24:20"
+        name: window lamp again, a candle to bed
+        fade: 8
+        rooms:
+          store: nightlight
+          upstairs: {look: candle, bri: 120}
+      - at: "24:40"
+        name: asleep in the new year
+        fade: 15
+        rooms:
+          upstairs: off
+          chimney: off
