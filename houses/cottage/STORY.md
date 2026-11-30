@@ -18,12 +18,12 @@ steps, and two hollow brick chimneys, one at each end of the roof.
 
 ## Who lives here
 
-**Walter and Nell Birdwell**, an old couple whose children are grown and gone.
+**Otis and Nell Birdwell**, an old couple whose children are grown and gone.
 
 - **Nell** bakes the village's bread. She goes to bed before anyone else and is up at 5 AM, so the cottage
   is the first house dark every night and the first one lit every morning. She keeps apples and preserves in
   the cellar under the slanted door.
-- **Walter** is a woodcarver. He keeps the woodpile, lights the parlor fire every evening, and whittles beside
+- **Otis** is a woodcarver. He keeps the woodpile, lights the parlor fire every evening, and whittles beside
   it. (The toys he carves could go to the toy shoppe: an idea for that building's story, not decided.)
 
 **Why two chimneys matter here.** The left chimney is the parlor hearth. The right one is Nell's cookstove,
@@ -38,7 +38,7 @@ Proposed from the photo of the front. A baffle between the two rooms keeps them 
 
 | Room (segment) | Pixels | Whose / what it is | Notes for lighting |
 |---|---|---|---|
-| `parlor` (left of the door) | 0-1 | The front room with the hearth. Walter's chair | Left front window. The small door window sits on this side of the baffle, so it glows with the parlor. This is the "front room" that turns red and gold when Santa is inside. |
+| `parlor` (left of the door) | 0-1 | The front room with the hearth. Otis's chair | Left front window. The small door window sits on this side of the baffle, so it glows with the parlor. This is the "front room" that turns red and gold when Santa is inside. |
 | `kitchen` (right of the door) | 2-3 | Nell's kitchen and cookstove | Right front window. A one-pixel lamp here is what the cottage shows when no story is playing. |
 | `chimney_parlor` (left chimney) | 4 | The parlor fire | One pixel aimed up the hollow chimney, shielded from the rooms. Faint flicker while the parlor fire is lit. The right chimney for Santa. |
 | `chimney_kitchen` (right chimney) | 5 | The cookstove | Same. Faint flicker while the stove is going. The wrong chimney. |
@@ -56,7 +56,7 @@ Early to bed, and up before dawn.
 | Story time | Scene | What the windows show |
 |---|---|---|
 | Sunset | Dusk. Nell starts supper | Kitchen warm, kitchen chimney faint |
-| 5:30 PM | Walter brings in wood and lights the parlor fire | Parlor firelight, parlor chimney faint |
+| 5:30 PM | Otis brings in wood and lights the parlor fire | Parlor firelight, parlor chimney faint |
 | 6:00 PM | Supper at the kitchen table | Kitchen candle, parlor fire lower |
 | 6:45 PM | Tomorrow's dough set to rise by the stove | Kitchen dim, kitchen chimney barely glowing |
 | 7:00 PM | Whittling and knitting by the fire | Parlor lamp, parlor chimney a little stronger |
@@ -74,7 +74,7 @@ Nell bakes double in the afternoon, so they stay up for checkers and pie and nob
 | Story time | Scene | What the windows show |
 |---|---|---|
 | Sunset | The last of the double baking | Kitchen warm, kitchen chimney moderate |
-| 5:30 PM | Walter lights the parlor fire | Parlor firelight, parlor chimney faint |
+| 5:30 PM | Otis lights the parlor fire | Parlor firelight, parlor chimney faint |
 | 6:15 PM | A slow supper | Kitchen candle, parlor fire lower |
 | 7:15 PM | Checkers by the fire | Parlor warm and bright, kitchen dim |
 | 8:30 PM | Pie, and a rematch | Kitchen warm again |
@@ -91,7 +91,7 @@ Fits the village's Christmas Eve in `VILLAGE_STORY.md`. The service runs 5:30 to
 |---|---|---|
 | Sunset | The last Christmas baking, for the whole village | Kitchen bright, kitchen chimney moderate |
 | 5:20 PM | Off to church, one lamp left in the kitchen window | One pixel in the kitchen, chimney barely glowing |
-| 6:45 PM | Home through the snow, Walter lights the fire | Parlor firelight, kitchen warm |
+| 6:45 PM | Home through the snow, Otis lights the fire | Parlor firelight, kitchen warm |
 | 7:15 PM | Gingerbread on the mantel and a candle in the window | Parlor candle, kitchen dim |
 | 8:30 PM | Nell lets the stove go stone cold, on purpose | Kitchen and its chimney dark |
 | 8:45 PM | Candle out, the fire burns down | Parlor low firelight |
@@ -108,7 +108,7 @@ Fits the village's Christmas Eve in `VILLAGE_STORY.md`. The service runs 5:30 to
 | 9:30 AM | Daylight | Everything fades out |
 | 4:30 PM | The grandchildren come up from the afternoon train | Both rooms bright, both chimneys glowing: the only night both fires burn all evening |
 | 5:30 PM | Christmas dinner, the kitchen table pulled out long | Kitchen full candle, parlor dim |
-| 7:00 PM | Walter tells stories by the fire | Parlor firelight, kitchen dim |
+| 7:00 PM | Otis tells stories by the fire | Parlor firelight, kitchen dim |
 | 8:30 PM | Grandchildren asleep on quilts by the fire | One pixel in the parlor, chimney faint |
 | 9:30 PM | Everyone asleep | House dark |
 
@@ -119,7 +119,7 @@ They mean to stay up this year. They don't.
 | Story time | Scene | What the windows show |
 |---|---|---|
 | Sunset | A New Year's cake in the oven | Kitchen warm |
-| 5:30 PM | Walter lights the parlor fire | Parlor firelight |
+| 5:30 PM | Otis lights the parlor fire | Parlor firelight |
 | 6:00 PM | Supper | Kitchen candle |
 | 7:00 PM | "This year we are staying up" | Parlor warm and bright |
 | 9:30 PM | Both asleep in their chairs | Parlor low firelight |
@@ -177,13 +177,13 @@ For whoever builds the visit. It only adds detail to what is agreed above.
 
 - A line for part 5 of the bedtime story, after "He doesn't like to talk about it": "It was the kitchen
   chimney. There was a lot of bread dough." Not added to `VILLAGE_STORY.md`; Colton's call.
-- Walter carves toys for the toy shoppe.
+- Otis carves toys for the toy shoppe.
 
 ## Open questions for Colton
 
 Each has a suggested answer. "Keep the draft" is a fine answer to all of them.
 
-1. **Who lives here:** Walter and Nell Birdwell, the village baker and her woodcarver husband, no children at
+1. **Who lives here:** Otis and Nell Birdwell, the village baker and her woodcarver husband, no children at
    home. (First names chosen so they don't repeat anyone in the other buildings' drafts.) *Suggested: keep.*
 2. **The wrong chimney:** the right chimney (seen from the front) is the kitchen stove and the wrong one; the
    left is the parlor hearth and the right one for Santa. The reason he "picked wrong once" is the bread
