@@ -135,6 +135,8 @@ They mean to stay up this year. They don't.
 - Nell's bread goes to the general store before dawn (for that building's story to pick up or ignore).
 - The grandchildren arrive by train on Christmas afternoon (same, for the train station).
 - New Year's midnight fires at the same minute as the Victorian's.
+- Otis is teaching Ben Marlowe at the blue house woodworking, and carved the headboard of the cradle Ben is
+  building for baby June (from the blue house's draft story, PR #12; no lights here depend on it).
 
 ## Santa's visit (agreed, keep these)
 
