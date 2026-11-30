@@ -118,7 +118,7 @@ in until 6:30 and makes cinnamon rolls).
 | 7:00 AM | The farmer goes in to his own Christmas | Stalls dim |
 | 7:45 AM | Daylight | Everything fades out |
 | 4:00 PM | Early chores, so he can go to Christmas dinner | Stalls warm, chicks' lamp |
-| 4:45 PM | Off to dinner in the village | One low lantern for the cows |
+| 4:45 PM | Off to Christmas dinner at the Calloways', upstairs over the general store | One low lantern for the cows |
 | 7:30 PM | The owl wakes | Silo faint blue |
 | 9:30 PM | Home, full of pie; last rounds | Stalls lantern |
 | 9:45 PM | Lantern out | Stalls dark |
@@ -149,8 +149,9 @@ The farmer says he'll stay up this year. He doesn't.
   the milk goes to the general store with Nell's bread at 5:55 AM.
 - The farmer and Duke pull the village sleigh (the sleigh and horse figure) on weekend nights, the same nights
   the Whitlocks have the neighbors over.
-- On Christmas Day the farmer goes to dinner in the village, late, after chores. Whose table he sits at is
-  open (the Whitlocks' dinner is at 5 PM).
+- On Christmas Day Silas has dinner at the Calloways', upstairs over the general store (Colton, 2026-11-30).
+  Hattie and Amos host the village's single folks while the Whitlocks host the families. He leaves at 4:45 PM,
+  after early chores, and is home at 9:30.
 
 ## Santa's visit (agreed, keep these)
 

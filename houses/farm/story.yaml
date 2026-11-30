@@ -322,7 +322,7 @@ dates:
           coop: {look: lamp, bri: 120, color: [255, 70, 0, 60]}
 
       - at: "16:45"
-        name: off to dinner in the village, one lantern left for the cows
+        name: off to Christmas dinner at the Calloways' over the general store, one lantern left for the cows
         fade: 10
         rooms:
           stalls: {look: lamp, bri: 60}
