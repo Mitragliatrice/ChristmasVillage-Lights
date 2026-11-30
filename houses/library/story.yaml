@@ -1,6 +1,6 @@
 # Timed scenes for STORY.md. Loaded onto the board for the season by: python scripts/season.py library
 # Preview: python scripts/show.py story library --dry-run [--date 12-24 | --date weekend]
-# DRAFT for Colton (2026-11-30): Miss Pennyfeather the librarian. Segment names match village.yaml, where the
+# Agreed with Colton 2026-11-30: Miss Pennyfeather the librarian. Segment names match village.yaml, where the
 # library's pixels are still placeholders proposed from a photo. See houses/_template/story.yaml for the format.
 
 house: library
@@ -247,7 +247,7 @@ dates:
           desk: lamp
           reading: dim
       - at: "17:15"
-        name: she locks up and goes out to Christmas dinner
+        name: she locks up and goes to Christmas dinner at the Whitlocks'
         fade: 10
         rooms:
           children: off

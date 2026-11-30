@@ -1,7 +1,6 @@
 # The library: story
 
-**Draft for Colton, 2026-11-30.** Only the "Santa's visit" section is agreed. Everything else here is a
-proposal waiting on the numbered questions at the bottom. `story.yaml` is the same story as timed scenes
+**Agreed with Colton 2026-11-30** (see "Decisions" at the bottom). `story.yaml` is the same story as timed scenes
 (preview any night with `python scripts/show.py story library --dry-run --date 12-24`). The building is not
 measured: the rooms and pixel counts below are proposed from a photo.
 
@@ -115,7 +114,7 @@ The library is closed, except for one hour.
 | 7:30 AM | She reads it first, in the best chair | Reading room lamp, children's corner dim |
 | 9:30 AM | Daylight | Everything fades out |
 | 4:00 PM | The door is unlocked for one hour: come and see which book it is | Children's corner bright, desk lamp, reading room dim |
-| 5:15 PM | She locks up and goes out to Christmas dinner | Only the desk, one low pixel |
+| 5:15 PM | She locks up and goes to Christmas dinner at the Whitlocks' | Only the desk, one low pixel |
 | 8:00 PM | Home again | Upstairs lamp |
 | 8:30 PM | In bed with the new book | Upstairs candle |
 | 10:30 PM | Asleep | Library dark |
@@ -141,7 +140,9 @@ The Read-In: everyone brings the book they never finished, and the village reads
 
 - The library is dark by 10 PM on Christmas Eve, so it adds nothing to the hush.
 - New Year's midnight fires at the same minute as the Victorian's.
-- Nothing here names another building's people. Ideas that would (question 6) are not in the scenes.
+- On Christmas Day Miss Pennyfeather is one of the Whitlocks' dinner guests at the Victorian (their guests
+  arrive from 4:00 PM; she comes after her open hour, at 5:15 PM). The Victorian's story does not name its
+  guests yet.
 
 ## Santa's visit (agreed, keep these)
 
@@ -158,14 +159,14 @@ kids. This building's own story must not contradict these, and should build on t
 
 **Other things the village story already says about this building:**
 
-- (nothing yet)
+- The librarian leaves a space on the shelf, just one book wide. She says it's for dusting. (Added to part 9
+  of the bedtime story, 2026-11-30.)
 
-**Proposed, not agreed (this draft):**
+**Also agreed (Colton, 2026-11-30):**
 
 - The quick glow starts in the children's corner (`children`), red and gold, because that is where the book
   goes. Afterwards that window keeps one low pixel as the library's soft Christmas glow.
-- Miss Pennyfeather leaves a gap on the shelf every Christmas Eve, one book wide. A possible line for the
-  bedtime story: "The librarian leaves a space on the shelf, just one book wide. She says it's for dusting."
+- Miss Pennyfeather leaves a gap on the shelf every Christmas Eve, one book wide.
 - No chimney light here, so the glow in the window is the only sign of Santa.
 
 If this building's story changes any of this, change its part in `VILLAGE_STORY.md` and the bedtime story too.
@@ -176,18 +177,17 @@ If this building's story changes any of this, change its part in `VILLAGE_STORY.
 - A green-shaded desk lamp: tint the fan window slightly green so the library reads differently from every
   house.
 
-## Open questions for Colton
+## Decisions (Colton, 2026-11-30)
 
-1. **The librarian.** Miss Pennyfeather, named for the gold feather over the door, living upstairs. Keep her?
-   *Suggested: yes.*
-2. **Rooms.** Children's corner left, desk lamp in the fan window, reading room right, her rooms upstairs,
-   six pixels. *Suggested: yes, until the building is measured.*
-3. **Hours.** Open until 7 on weeknights and 9:30 on Friday and Saturday, her candle out at 11:15 PM and
-   1:00 AM. *Suggested: keep.*
-4. **After closing.** The door lamp stays as one low pixel until she is asleep, and it is the look when no
-   story is playing. *Suggested: yes.*
-5. **Chimney.** The photo shows none. Is there one on the back or the roof? *Suggested: no chimney light.*
-6. **Christmas Day dinner.** She goes out at 5:15 PM. Should she be one of the Whitlocks' guests at the
-   Victorian? *Suggested: yes, it costs no lights and ties two buildings together.*
-7. **The gap on the shelf** and the bedtime story line above. *Suggested: add it.*
-8. **Green desk lamp.** *Suggested: try it at the bench test, decide by eye.*
+1. **The librarian:** Miss Pennyfeather, named for the gold feather over the door, living upstairs.
+2. **Rooms:** children's corner left, desk lamp in the fan window, reading room right, her rooms upstairs.
+   Six pixels until the building is measured.
+3. **Hours:** open until 7 on weeknights and 9:30 on Friday and Saturday; her candle out at 11:15 PM and
+   1:00 AM.
+4. **After closing:** the door lamp stays as one low pixel until she is asleep. It is also the look when no
+   story is playing.
+5. **Chimney:** no chimney light on the library.
+6. **Christmas Day dinner:** she is one of the Whitlocks' guests at the Victorian.
+7. **The gap on the shelf** is part of the story, and its line is in the bedtime story.
+8. **Green desk lamp:** try it at the bench test and decide by eye. Until then the desk lamp is plain warm.
+9. **Christmas Eve service:** 5:30 to 6:30 PM, as the church's story proposes for the whole village.
