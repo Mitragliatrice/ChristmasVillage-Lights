@@ -96,8 +96,12 @@ village's service runs 5:30 to 6:30 PM (set by the church's story).
 | 9:00 PM | The cradle is carried down and set by the tree | Attic dark, parlor steady lamp |
 | 9:15 PM | Early to bed: "there goes the blue house" | Parlor and hall fade out. Only the nightlight and chimney embers |
 | 11:30 PM | The hush | Nightlight and embers out. Not a light in the house |
-| 12:00 AM | **Santa passes** | The village's part (see "Santa's visit") |
-| 12:10 AM | He was here | Soft glow: parlor low, hall lamp very low (something is by the door), nightlight, chimney embers |
+| 12:02:05 AM | **Santa**, quick as a wink down the chimney | Chimney flashes bright |
+| 12:02:08 AM | His bag opens in the parlor | Parlor red, chimney gold |
+| 12:02:13 AM | Tiptoe to the front door, he leaves something there | Parlor gold, hall gold |
+| 12:02:19 AM | Up the chimney | Parlor dark, chimney flares |
+| 12:02:23 AM | Gone, and the baby never woke | Dark again, except the hall lamp very low (something is by the door) |
+| 12:05:05 AM | Goodnight | Soft glow: parlor low, nightlight, chimney embers, hall lamp very low |
 | 2:00 AM | June wakes, the first in the village to see what Santa left | Nursery lamp, low |
 | 2:25 AM | Back to sleep | Nightlight. The soft glow stays all night |
 
@@ -173,7 +177,8 @@ moderate all month (a faint fire glow when a fire is lit) and goes really bright
 - What he left: a little red sled with "June" painted on it, too long for the chimney. The bedtime story can
   keep saying "I'm not telling you what"; the answer is here for whoever asks.
 
-The visit is not built yet, so Christmas Eve above still gets the old midnight sweep.
+The visit is written as scenes marked `santa: true` in `story.yaml`, at this house's slot in the midnight
+timetable in `VILLAGE_STORY.md` (12:02:05 to 12:02:25 AM). The old flash sweep is no longer added here.
 
 If this building's story changes any of this, change its part in `VILLAGE_STORY.md` and the bedtime story too.
 
@@ -197,9 +202,8 @@ If this building's story changes any of this, change its part in `VILLAGE_STORY.
 
 - Whether the left wing has windows (the `kitchen`), and what the sides and back look like. A photo of the
   left side and the back settles it. Until then the kitchen is a guess.
-- Santa's own scenes at 12:02:05 AM are added once the shared script changes for the village visit are merged.
 
 ## Timers
 
-`python scripts/season.py blue-house --dry-run` (2026-11-30): 59 of 64 timers, 139 of 250 presets, catch-up
+`python scripts/season.py blue-house --dry-run` (2026-11-30): 59 of 64 timers, 141 of 250 presets, catch-up
 every 60 minutes.

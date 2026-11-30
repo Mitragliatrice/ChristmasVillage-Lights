@@ -4,8 +4,7 @@
 # placeholders until the house is measured. See houses/_template/story.yaml for the format.
 #
 # Chimney rule (VILLAGE_STORY.md): the `chimney` pixel only ever shows a low fire glow here (bri 70 or less).
-# It goes bright only in Santa's visit, which the village adds. So no scene uses `all:` with a lit look:
-# that would light the chimney too.
+# It goes bright only in the `santa: true` scenes on Christmas Eve.
 
 house: blue-house
 
@@ -221,14 +220,48 @@ dates:
         rooms:
           nursery: off
           chimney: off
-      # Santa comes at midnight (village.yaml season.santa). Today that is the quick sweep; when the village
-      # visit in VILLAGE_STORY.md is built, this house is stop 4: a quick glow and a chimney flash.
-      - at: "24:10"
-        name: he was here, a soft Christmas glow and something by the door
+      # Village story part 7, "The blue house": 12:02:05 to 12:02:25 AM (VILLAGE_STORY.md, the midnight
+      # timetable). Stop 4, the quick one: there is a baby asleep upstairs. Scenes marked `santa: true` run
+      # at full master brightness and are the only ones where the chimney may go bright.
+      - at: "24:02:05"
+        name: Santa, quick as a wink down the chimney
+        santa: true
+        fade: 1
+        rooms:
+          chimney: {look: bright, bri: 255}
+      - at: "24:02:08"
+        name: his bag opens in the parlor
+        santa: true
+        fade: 1.5
+        rooms:
+          parlor: santa_red
+          chimney: {look: santa_gold, bri: 120}
+      - at: "24:02:13"
+        name: tiptoe to the front door, he leaves something there
+        santa: true
+        fade: 3
+        rooms:
+          parlor: santa_gold
+          hall: {look: santa_gold, bri: 160}
+      - at: "24:02:19"
+        name: up the chimney
+        santa: true
+        fade: 2
+        rooms:
+          parlor: off
+          chimney: {look: bright, bri: 255}
+      - at: "24:02:23"
+        name: gone, and the baby never woke     # not a santa scene: master brightness goes back to normal
+        fade: 2
+        rooms:
+          chimney: off
+          hall: {look: lamp, bri: 50}           # something is by the door
+      # Village story part 12, "Goodnight": every building in a soft Christmas glow from 12:05:05 AM.
+      - at: "24:05:05"
+        name: goodnight, a soft Christmas glow
         fade: 20
         rooms:
           parlor: {look: warm, bri: 60}
-          hall: {look: lamp, bri: 50}
           nursery: nightlight
           chimney: {look: fireplace, bri: 30}
       - at: "26:00"
