@@ -48,7 +48,7 @@ LOOKS: dict[str, dict] = {
     "bright": {"on": True, "bri": 255, "col": [255, 200, 140, 255], "fx": "Solid"},
 }
 # WLED effect ids (wled00/FX.h, same in v16.0.1). Only used when the board's effect list can't be read.
-FX_FALLBACK_IDS = {"Solid": 0, "Fire Flicker": 45, "Candle": 88}
+FX_FALLBACK_IDS = {"Solid": 0, "Colorloop": 8, "Rainbow": 9, "Fire Flicker": 45, "Colortwinkles": 74, "Candle": 88}
 
 DEFAULT_FADE = 4.0
 # Where an `at: sunset` scene sits on the story clock for previews and for ordering. On the board the

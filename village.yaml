@@ -107,10 +107,13 @@ houses:
     extras: [chimney]        # a light shining up the chimney; not wired or placed yet
     status: planned
     placeholder: true
-    pixel_count: 5           # PLACEHOLDER
-    abl_ma: 500
-    segments:
-      - {name: shop, start: 0, stop: 5}
+    pixel_count: 7           # PLACEHOLDER
+    abl_ma: 500              # PLACEHOLDER: 7 RGBW pixels at full color can ask for more; set when the charger is chosen
+    segments:                # proposed zones (houses/toy-shoppe/STORY.md "Rooms"), not measured
+      - {name: display, start: 0, stop: 3}     # the bay display window
+      - {name: shop, start: 3, stop: 5}        # shop floor: the double doors and the side window
+      - {name: workshop, start: 5, stop: 6}    # the toymaker's back room
+      - {name: chimney, start: 6, stop: 7}     # one pixel shining up the big red chimney
     show: {x: 0.50}
   - slug: school               # The school
     hostname: village-school
