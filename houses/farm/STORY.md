@@ -27,7 +27,7 @@ chicks warm, and moonlight in the silo where the owl lives.
 
 ## Who lives or works here
 
-- **Farmer Amos Tuttle.** Lives in a farmhouse just out of sight behind the pines, so all we ever see of him
+- **Farmer Silas Tuttle.** Lives in a farmhouse just out of sight behind the pines, so all we ever see of him
   is his lantern crossing the yard. He never leaves his cows (except once a year, for the Christmas Eve
   service). On Christmas Eve he leaves hay by the barn doors for the reindeer.
 - **Buttercup and Clover**, the cows, and **Duke**, the horse who pulls the village sleigh. They live in the
@@ -173,7 +173,7 @@ The stalls come up in a warm flicker (the cows), then the coop jumps up red-oran
 down (the General is told to hush). The cupola flares once as the sleigh leaves, then the barn settles to its
 Christmas glow. No red and gold inside: Santa doesn't go into the barn, he only feeds the reindeer.
 
-**What this story adds that the bedtime story could use:** the farmer is Amos Tuttle; the rooster is the
+**What this story adds that the bedtime story could use:** the farmer is Silas Tuttle; the rooster is the
 General and the hen is Henrietta; the hay is by the barn doors, and it is gone on Christmas morning.
 
 ## Questions for Colton
@@ -188,7 +188,7 @@ Each has the answer the draft assumes. A "yes" to all of them means nothing chan
    one barn light? Assumed two.
 4. **No chimney on the barn, so the cupola stands in for the chimney light:** low all month, bright only when
    Santa is there. Assumed yes.
-5. **The names:** Farmer Amos Tuttle, Buttercup and Clover, Duke the horse, the General, Henrietta, Hamlet the
+5. **The names:** Farmer Silas Tuttle, Buttercup and Clover, Duke the horse, the General, Henrietta, Hamlet the
    pig, and an owl nobody has named. Keep, change or cut.
 6. **The 5 AM milking light every morning.** It is the farm's signature, but it is a light on in the room at
    5 AM. Assumed yes. The alternative is Christmas morning only.
@@ -201,6 +201,6 @@ Each has the answer the draft assumes. A "yes" to all of them means nothing chan
 
 ## Timer budget
 
-`season.py farm --dry-run`: 137 of 250 presets, **63 of 64 timers**, catch-up every 90 minutes. The nights are
+`season.py farm --dry-run`: 141 of 250 presets, **64 of 64 timers**, catch-up every 90 minutes. The nights are
 long (sunset to almost 6 AM), which is what uses the timers; the compiler widened catch-up from 60 to 90
-minutes to fit. One more special date would push catch-up to every 2 hours.
+minutes to fit. It is full: one more special date would push catch-up to every 2 hours.
