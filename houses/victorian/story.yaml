@@ -225,7 +225,7 @@ dates:
         rooms:
           bed_right: off
           chimney: off
-      - at: "23:30"
+      - at: "22:40"
         name: the hush, only the little lamp in the tower
         fade: 20
         rooms:

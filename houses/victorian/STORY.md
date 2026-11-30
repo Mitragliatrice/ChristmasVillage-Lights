@@ -102,7 +102,7 @@ the fire, early to bed, the hush, then Santa at midnight.
 | 9:15 PM | Grandmother to bed | Her room dark |
 | 9:30 PM | Parents bank the fire and go up | Family room fades, chimney embers, parents' lamp |
 | 10:00 PM | Parents asleep, the fire is out | Parents' room and chimney dark. Nightlight and turret lamp only |
-| 11:30 PM | **The hush** | Nightlight off. Only the little lamp in the tower, low |
+| 10:40 PM | **The hush** | Nightlight off. Only the little lamp in the tower, low |
 | 12:01:15 AM | **Santa sees the lamp** | Turret lamp brightens; the chimney lights bright gold in answer |
 | 12:01:22 AM | Down the chimney, his bag opens | Family room glows red; chimney eases back |
 | 12:01:28 AM | He fills every stocking, and Grandmother's too | Family room turns from red to gold |
@@ -193,7 +193,7 @@ moderate all month (a faint fire glow when a fire is lit) and goes really bright
   at 6:45; the feast becomes a supper after church, and "carols by the fire" is gone (the carols are at church).
 - The parents no longer fill the stockings at 11:00 PM. The children hang them at 7:45 and Santa fills them.
 - The children's peek is 9 seconds after Santa leaves this house, not at a fixed 12:05 AM.
-- After the hush starts (11:30 PM) nothing but the low turret lamp is lit until Santa arrives.
+- After the hush starts (10:40 PM, the same minute as the rest of the village) nothing but the low turret lamp is lit until Santa arrives.
 
 If this house's story changes any of this, change its part in `VILLAGE_STORY.md` and the bedtime story too.
 
