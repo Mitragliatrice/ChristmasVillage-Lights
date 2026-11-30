@@ -1,15 +1,13 @@
 # The general store and post office: story
 
-**Draft 1 (2026-11-30), not yet agreed with Colton.** Only the "Santa's visit" section is agreed. The names,
-hours and zones here are proposals; the numbered questions at the bottom are what Colton needs to answer.
+**Agreed with Colton 2026-11-30** (he took the suggested answers; see "Decisions" at the bottom).
 `story.yaml` is the same story as timed scenes, and `python scripts/season.py general-store` loads the whole
 season onto the board (preview any night with
 `python scripts/show.py story general-store --dry-run --date 12-24`). Change both files together.
 
-**Merged as a draft (Colton, 2026-11-30: "merge when ready").** The open questions at the bottom are still
-open, and everything they touch is a placeholder. Colton builds the lights one building at a time. When he
-gets to this one he will bring better photos, measurements and the lighting specs, and the zones, pixel
-counts and brightness levels here get finalized then.
+**Still placeholders:** the zones, pixel counts and brightness levels. Colton builds the lights one building
+at a time. When he gets to this one he will bring better photos, measurements and the lighting specs, and
+those get finalized then.
 
 The season runs from Nov 25 to Jan 6 (`village.yaml` `season:`). One story repeats on weeknights (Sunday to
 Thursday), a busier one on Friday and Saturday nights, and Christmas Eve, Christmas Day and New Year's Eve have
@@ -120,10 +118,14 @@ families. Hattie knows every gift in the village, so her table is where the secr
 | 4:00 PM | Window lamp lit, Hattie is cooking for six | Window lamp; upstairs warm, stove glow |
 | 5:00 PM | Silas, Elias, Mr. Finch and Mr. Gimble come in through the shop and up the stairs | Store dim, upstairs bright |
 | 5:30 PM | Christmas dinner by candlelight | Upstairs full candle; store back to the window lamp |
+| 6:30 PM | Hattie tells Elias his secret early, because he has a train to meet | Upstairs bright |
+| 6:45 PM | Elias leaves for the station (it opens at 6:50 for the 7:10 train) | Store dim for a few minutes as he goes out |
 | 7:00 PM | The secrets come out: Hattie finally tells who bought what for whom | Upstairs bright, stove glow a little stronger |
-| 8:30 PM | The guests head home through the shop | Store dim, upstairs warm |
-| 8:45 PM | Just the two of them, and the dishes | Window lamp; upstairs lamp |
-| 9:30 PM | A candle to bed | Upstairs candle |
+| 7:45 PM | Mr. Finch leaves to lock the church at 8:00 | Store dim for a few minutes; upstairs settles to warm |
+| 8:15 PM | Mr. Gimble heads home to the toy shoppe | Store dim for a few minutes |
+| 9:15 PM | Silas is the last to go, back to the farm by 9:30 | Store dim for a few minutes; upstairs lamp |
+| 9:20 PM | Just the two of them, and the dishes | Window lamp; upstairs lamp |
+| 9:45 PM | A candle to bed | Upstairs candle |
 | 10:00 PM | Asleep. The shop opens again in the morning | Window lamp only |
 
 ## New Year's Eve (Dec 31)
@@ -153,8 +155,8 @@ A short day. They try to stay awake, and come down to the shop door at midnight.
   PR #11). This building has no morning scene for it: Hattie's window lamp is still burning, which is how
   they find the door in the dark.
 - **Christmas dinner** for the village's single folks is here, above the store: Silas Tuttle (farm), Elias
-  Pike (train station), Mr. Finch (church) and Mr. Gimble (toy shoppe). Their own buildings should be quiet from about
-  5:00 to 8:30 PM on Christmas Day. The Whitlocks host the families.
+  Pike (train station), Mr. Finch (church) and Mr. Gimble (toy shoppe). They arrive at 5:00 PM and leave one at a time, matching their
+  own buildings' stories: Elias at 6:45, Mr. Finch at 7:45, Mr. Gimble at 8:15, Silas last at 9:15. The Whitlocks host the families.
 - **New Year's midnight** fires at the same minute as the Victorian's.
 - **The chimney** follows the village rule: a faint stove flicker all month, bright only in Santa's scenes.
 
@@ -184,31 +186,27 @@ moderate all month (a faint fire glow when a fire is lit) and goes really bright
 - The store's slot is 12:03:49 to 12:04:05 AM, right after the school (12:03:25) and the library (12:03:38).
 - The red and green twinkle is in `post_office`, where the letters were, with `store` glowing soft gold beside
   it. The chimney twinkles red and green with it, then flares as he leaves.
-- Proposed, not agreed: Santa leaves a thank-you note for Amos in the mail slot; Amos finds it on Christmas
+- Santa leaves a thank-you note for Amos in the mail slot; Amos finds it on Christmas
   morning.
 - The building is fully dark from 10:30 PM, so it sits inside the hush (10:40 PM at the church).
 
 If this building's story changes any of this, change its part in `VILLAGE_STORY.md` and the bedtime story too.
 
-## Open questions
+## Decisions (Colton, 2026-11-30)
 
-Each has a suggested answer; "yes to all" keeps the draft as written.
+Colton said to follow the suggested answers on all of these.
 
-1. **The zones.** Store (two big windows and the shop door), post office (right door and small window),
-   upstairs (two arched windows), chimney. Suggested: yes. Are there windows on the sides or back that should
-   belong to a zone?
-2. **The chimney.** The village story gives this building one chimney light, but no chimney shows in the
-   photo. Is there one on the back slope? Suggested: if there is none, drop the `chimney` zone here and take
-   the general store off the chimney list in `VILLAGE_STORY.md`.
-3. **Who is here.** Hattie and Amos Calloway, living upstairs; Amos is postmaster and barber. Suggested: keep,
-   or give me your names.
-4. **Hours.** Weeknights: post office closes 6:00, store 7:00, asleep 9:45. Friday and Saturday: store open
-   until 9:00, asleep 11:15. Suggested: keep.
-5. **Christmas Eve.** Fitted to the church draft: service 5:30 to 6:30 PM, store open until 8:30 PM, dark by
-   10:30 PM (the hush is 10:40). Suggested: keep.
-6. **The window lamp.** One pixel in the shop window on all night, every night but Christmas Eve, and as the
-   powered-up look. Suggested: keep. The other choice is a fully dark building overnight.
-7. **Christmas dinner.** Answered (Colton, 2026-11-30): the Calloways host the village's single folks above
-   the store; they do not go to the Whitlocks'.
-8. **Santa's thank-you note** in the mail slot on Christmas morning, and the twinkle sitting in the post
-   office side. Suggested: keep both, and add a line to the bedtime story when the visit is built.
+1. **Zones:** store (two big windows and the shop door), post office (right door and small window), upstairs
+   (two arched windows), chimney. Any side or back windows are placed when the building is measured.
+2. **Chimney:** the zone stays, as in the village story. No chimney shows in the first photo, so this is
+   checked when the building is built; if there is none, the `chimney` zone comes out here and the general
+   store comes off the chimney list in `VILLAGE_STORY.md`.
+3. **Who is here:** Hattie and Amos Calloway, living upstairs. Amos is postmaster and barber.
+4. **Hours:** weeknights the post office closes at 6:00, the store at 7:00, asleep 9:45. Friday and Saturday
+   the store is open until 9:00, asleep 11:15.
+5. **Christmas Eve:** store open until 8:30 PM, dark by 10:30 PM, ten minutes before the hush.
+6. **The window lamp:** one pixel in the shop window, on all night every night but Christmas Eve, and as the
+   powered-up look.
+7. **Christmas dinner:** the Calloways host the village's single folks above the store.
+8. **Santa's thank-you note** in the mail slot on Christmas morning, and the red and green twinkle in the
+   post office side. The bedtime story gets a line for the note when it is next revised.
