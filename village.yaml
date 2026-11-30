@@ -125,10 +125,14 @@ houses:
     hostname: village-library
     status: planned
     placeholder: true
-    pixel_count: 3           # PLACEHOLDER
+    pixel_count: 6           # PLACEHOLDER: zones proposed from the photo (houses/library/STORY.md), not measured
     abl_ma: 500
-    segments:
-      - {name: main, start: 0, stop: 3}
+    floors: 2
+    segments:                # provisional; stop is exclusive
+      - {name: children, start: 0, stop: 1}   # front-left window: the children's corner
+      - {name: desk, start: 1, stop: 2}       # fanlight over the door: the librarian's desk lamp
+      - {name: reading, start: 2, stop: 3}    # front-right window: the reading room
+      - {name: upstairs, start: 3, stop: 6}   # big window over the door + the high side windows: Miss Pennyfeather's rooms
     show: {x: 0.70}
   - slug: general-store               # The general store and post office
     hostname: village-general-store
