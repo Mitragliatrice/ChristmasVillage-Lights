@@ -97,19 +97,19 @@ dates:
         rooms:
           tree: {look: warm, bri: 90}
 
-      - at: "18:00"
+      - at: "17:30"
         name: everybody is at church, the tree waits alone
         fade: 20
         rooms:
           tree: {look: warm, bri: 55}
 
-      - at: "19:15"
+      - at: "18:35"
         name: walking home, one last carol at the tree
         fade: 10
         rooms:
           tree: {look: candle, bri: 130, color: [40, 15, 0, 255], ix: 80, sx: 60}
 
-      - at: "20:00"
+      - at: "19:30"
         name: early bedtime, Walt turns it down
         fade: 20
         rooms:

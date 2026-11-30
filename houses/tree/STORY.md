@@ -81,14 +81,14 @@ The whole village comes out to the square.
 ## Christmas Eve
 
 Fits the village's Christmas Eve in `VILLAGE_STORY.md`: church, everyone home, early bedtime, the hush, Santa.
-The church service is assumed to be about 6:00 to 7:00 PM until the church's story sets it.
+The church's story sets the service at 5:30 to 6:30 PM, and the church bell and the tree share the 12:08 AM finale.
 
 | Story time | Scene | What the tree does |
 |---|---|---|
 | Sunset | Walt and Ada light the tree as always | Glow |
-| 6:00 PM | Everybody is at church. The tree waits alone in the empty square | Turned down |
-| 7:15 PM | Walking home, the village stops for one last carol | Shimmer |
-| 8:00 PM | Early bedtime. Walt turns it down, and Ada looks back at it twice | Turned down |
+| 5:30 PM | Everybody is at church. The tree waits alone in the empty square | Turned down |
+| 6:35 PM | Walking home, the village stops for one last carol | Shimmer |
+| 7:30 PM | Early bedtime. Walt turns it down, and Ada looks back at it twice | Turned down |
 | 9:30 PM | The hush | Way down low: the watch light only |
 | 12:00 AM | **Santa's visit begins** (about 8 minutes, building by building) | Stays low |
 | 12:08 AM | **He was here** | Swells to full over 25 seconds, shimmering |
