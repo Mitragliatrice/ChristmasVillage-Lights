@@ -153,10 +153,13 @@ houses:
     hostname: village-train-station
     status: planned
     placeholder: true
-    pixel_count: 3           # PLACEHOLDER
+    pixel_count: 6           # PLACEHOLDER: zones proposed in houses/train-station/STORY.md, not measured
     abl_ma: 500
-    segments:
-      - {name: main, start: 0, stop: 3}
+    segments:                # PLACEHOLDER zones; stop is exclusive
+      - {name: waiting, start: 0, stop: 2}   # waiting room, the two right-hand front windows
+      - {name: ticket, start: 2, stop: 4}    # ticket office, the bay window
+      - {name: lantern, start: 4, stop: 5}   # the stationmaster's lantern, by the door
+      - {name: signal, start: 5, stop: 6}    # the dormer: his room, and the green signal lamp
     show: {x: 0.90}
   - slug: church               # The church
     hostname: village-church
