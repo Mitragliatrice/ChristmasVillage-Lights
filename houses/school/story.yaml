@@ -1,48 +1,305 @@
-# Timed scenes for this house's STORY.md.
-# Loaded onto the board for the season: python scripts/season.py <slug>
-# Preview without lights:            python scripts/show.py story <slug> --dry-run [--date 12-24]
+# Timed scenes for STORY.md. Loaded onto the board for the season by: python scripts/season.py school
+# Preview: python scripts/show.py story school --dry-run [--date 12-23]
+# Agreed with Colton 2026-11-30 (Miss Bell's school). Segment names match
+# village.yaml; the pixel counts there are proposed from a photo, not measured.
+# See houses/_template/story.yaml for the format.
 #
-# nightly: the scenes for every night of the season (village.yaml season.start..end)
-# weekend: optional, replaces nightly on weekend nights (village.yaml season.weekend_nights, default Fri + Sat)
-# dates:   MM-DD -> {name, scenes} replacing the nightly scenes that night (Christmas Eve, Christmas Day).
-#          A night belongs to the date it starts on. Santa's sweep (village.yaml season.santa) is added
-#          automatically on its night.
-#
-# idle:    optional, rooms -> looks shown when no story is playing (after a power-up, in the daytime).
-#          Default: how a weeknight ends, or a one-pixel nightlight if that is a dark house.
-#
-# at:    story clock, HH:MM. Past midnight keep counting ("24:30" = 12:30 AM). Scenes must be in order.
-#        A night's first scene can be `sunset` (or sunset+10, sunset-15 in minutes): the board works out
-#        the real sunset for its location (village.yaml season.latitude/longitude). Every other scene is a
-#        clock time, so bedtimes stay put while dusk moves through the season.
-# rooms: WLED segment name from village.yaml (or "all") -> a look, or {look: ..., bri: 0-255, color: [r,g,b,w]}
-#        Rooms a scene doesn't mention keep doing what they were doing.
-# fade:  seconds to fade into the scene (default 4)
-#
-# Looks (scripts/story.py): off, warm, dim, nightlight, lamp, candle, fireplace, moonlight, bright
+# `chimney_bell` is the light up the bell cupola (the school has no chimney). It follows the chimney rule: never above bri 120 here. Bright is for Santa's visit only.
 
-# PLACEHOLDER: this is the template story, not this building's story. Write STORY.md with Colton first,
-# then replace these scenes. Santa's part is in STORY.md "Santa's visit" and ../../VILLAGE_STORY.md.
 house: school
+
+# When no story is playing (just powered up, daytime, outside the season): Miss Bell's desk lamp turned
+# right down, one pixel in a back window.
+idle:
+  desk: nightlight
+
+# Weeknights (Sun-Thu): pageant rehearsal, then marking.
 nightly:
-  - at: sunset
-    name: dusk
+  - at: sunset+5              # five minutes after the Victorian's turret lamp, which is the village's first light
+    name: lamps lit for the end of pageant rehearsal
+    fade: 8
     rooms:
-      all: warm
-  - at: "22:00"
-    name: lights out
+      class: warm
+      desk: lamp
+      stove: fireplace
+
+  - at: "17:25"
+    name: Miss Bell rings the children home
+    fade: 2
     rooms:
-      all: off
+      chimney_bell: {look: lamp, bri: 70}
+      class: dim
+
+  - at: "17:28"
+    name: the bell is still
+    fade: 8
+    rooms:
+      chimney_bell: off
+
+  - at: "17:40"
+    name: marking papers by the desk lamp
+    fade: 10
+    rooms:
+      class: off
+      stove: {look: fireplace, bri: 150}
+
+  - at: "18:45"
+    name: Miss Bell banks the stove and walks home
+    fade: 10
+    rooms:
+      desk: off
+      stove: {look: fireplace, bri: 60}
+
+  - at: "19:30"
+    name: embers out, moonlight on the empty desks
+    fade: 20
+    rooms:
+      stove: off
+      class: moonlight
+
+  - at: "22:30"
+    name: the schoolhouse sleeps
+    fade: 20
+    rooms:
+      class: off
+
+# Friday and Saturday nights: the schoolhouse is the village hall. Families come to get the pageant ready.
+weekend:
+  - at: sunset+5
+    name: Miss Bell lights the lamps and stokes the stove
+    fade: 8
+    rooms:
+      class: dim
+      desk: lamp
+      stove: fireplace
+
+  - at: "18:30"
+    name: families arrive to paint scenery and sew costumes
+    fade: 6
+    rooms:
+      class: bright
+      desk: warm
+
+  - at: "19:30"
+    name: run-through, lamps down except the stage end
+    fade: 6
+    rooms:
+      class: dim
+      desk: bright
+
+  - at: "20:15"
+    name: applause, lamps up, cocoa by the stove
+    fade: 4
+    rooms:
+      class: warm
+      desk: warm
+      stove: {look: fireplace, bri: 255}
+
+  - at: "21:00"
+    name: everyone walks home, Miss Bell sweeps up
+    fade: 10
+    rooms:
+      class: dim
+      desk: lamp
+      stove: {look: fireplace, bri: 150}
+
+  - at: "21:30"
+    name: Miss Bell locks up
+    fade: 10
+    rooms:
+      class: off
+      desk: off
+      stove: {look: fireplace, bri: 60}
+
+  - at: "22:15"
+    name: embers out, moonlight on the empty desks
+    fade: 20
+    rooms:
+      stove: off
+      class: moonlight
+
+  - at: "23:30"
+    name: the schoolhouse sleeps
+    fade: 20
+    rooms:
+      class: off
 
 dates:
+  "12-23":
+    name: Last day of school
+    scenes:
+      - at: sunset+5
+        name: the last rehearsal, in costume
+        fade: 8
+        rooms:
+          class: bright
+          desk: lamp
+          stove: {look: fireplace, bri: 255}
+      - at: "17:25"
+        name: school's out! Miss Bell rings and rings
+        fade: 1
+        rooms:
+          chimney_bell: {look: lamp, bri: 110}
+          class: warm
+      - at: "17:30"
+        name: the bell is still, the children are gone
+        fade: 8
+        rooms:
+          chimney_bell: off
+          class: dim
+      - at: "17:45"
+        name: a Christmas card for every pupil, by the desk lamp
+        fade: 10
+        rooms:
+          class: off
+          stove: {look: fireplace, bri: 150}
+      - at: "20:00"
+        name: Miss Bell banks the stove and locks up for the holiday
+        fade: 10
+        rooms:
+          desk: off
+          stove: {look: fireplace, bri: 60}
+      - at: "20:45"
+        name: embers out, the schoolhouse sleeps
+        fade: 20
+        rooms:
+          stove: off
+
   "12-24":
     name: Christmas Eve
     scenes:
-      - at: sunset
-        name: dusk
+      # Dark all evening: school is out and the children are giving their pageant at the church
+      # (service 5:30 to 6:30 PM). Nothing here may be lit during the hush.
+      - at: sunset+5
+        name: school is out, everyone is at the church
         rooms:
-          all: warm
-      - at: "24:30"
-        name: lights out after Santa
+          all: off
+      - at: "23:30"
+        name: the hush, the schoolhouse is dark
+        rooms:
+          all: off
+      # Village story part 9, the school's share: 12:03:25 to 12:03:38 AM (the library follows at 12:03:38).
+      # The school has no chimney, so Santa comes down the bell rope.
+      - at: "24:03:25"
+        name: Santa at the bell cupola
+        santa: true
+        fade: 1
+        rooms:
+          chimney_bell: {look: santa_gold, bri: 255}
+      - at: "24:03:28"
+        name: down the bell rope, his bag opens by Miss Bell's desk
+        santa: true
+        fade: 1
+        rooms:
+          desk: santa_red
+          chimney_bell: {look: santa_gold, bri: 120}
+      - at: "24:03:31"
+        name: new chalk for the teacher
+        santa: true
+        fade: 2
+        rooms:
+          desk: santa_gold
+      - at: "24:03:34"
+        name: up the rope, he almost rings the bell
+        santa: true
+        fade: 1
+        rooms:
+          desk: off
+          chimney_bell: {look: bright, bri: 255}   # the flare as he leaves
+      - at: "24:03:37"
+        name: gone                              # not a santa scene: master brightness goes back to normal
+        fade: 1
+        rooms:
+          chimney_bell: off
+      # Village story part 12, "Goodnight": every building in a soft glow that stays until morning.
+      - at: "24:05:05"
+        name: goodnight, a soft Christmas glow
+        fade: 15
+        rooms:
+          class: {look: dim, bri: 60}
+
+  "12-25":
+    name: Christmas Day
+    scenes:
+      - at: sunset+5
+        name: Miss Bell stops by on her way to Christmas dinner
+        fade: 6
+        rooms:
+          desk: lamp
+      - at: "17:25"
+        name: new chalk on her desk! she writes Merry Christmas on the board
+        fade: 6
+        rooms:
+          class: dim
+      - at: "17:45"
+        name: lamp out, off to dinner
+        fade: 10
+        rooms:
+          all: off
+
+  # Christmas break: school is out. One story for the whole run of dates (New Year's Eve, inside the run,
+  # keeps its own night). Each evening Miss Bell stops in to feed the stove so the ink doesn't freeze.
+  "12-26..01-06":
+    name: Christmas break
+    scenes:
+      - at: sunset+5
+        name: school is out for the holiday, the room is dark
+        rooms:
+          all: off
+      - at: "18:00"
+        name: Miss Bell stops in to feed the stove
+        fade: 6
+        rooms:
+          desk: nightlight              # her lantern, one pixel
+          stove: fireplace
+      - at: "18:20"
+        name: she goes home, the stove keeps the ink from freezing
+        fade: 10
+        rooms:
+          desk: off
+          stove: {look: fireplace, bri: 90}
+      - at: "18:55"
+        name: embers out, the schoolhouse sleeps
+        fade: 30
+        rooms:
+          stove: off
+
+  "12-31":
+    name: New Year's Eve
+    scenes:
+      - at: sunset+5
+        name: school is out for the holiday, the room is dark
+        rooms:
+          all: off
+      - at: "23:40"
+        name: Miss Bell and the older children come to ring in the New Year
+        fade: 6
+        rooms:
+          desk: lamp
+          class: dim
+      - at: "23:55"
+        name: everyone gathers at the bell rope
+        fade: 10
+        rooms:
+          class: warm
+          chimney_bell: {look: lamp, bri: 60}
+      - at: "24:00"
+        name: Happy New Year! the school bell rings and rings
+        fade: 0
+        rooms:
+          class: bright
+          desk: bright
+          chimney_bell: {look: lamp, bri: 120}   # the bell light stays moderate: bright is for Santa only
+      - at: "24:02"
+        name: the last echoes
+        fade: 6
+        rooms:
+          class: warm
+          desk: lamp
+          stove: off
+          chimney_bell: off
+      - at: "24:20"
+        name: lamp out, everyone home to bed
+        fade: 10
         rooms:
           all: off

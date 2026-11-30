@@ -467,3 +467,57 @@ def test_santa_scenes_raise_master_brightness_and_the_next_scene_restores_it(tmp
     assert storylib.board_states(house, sc, 18 * 60 + 5)[1] == house.default_bri
     c = season.compile_house(house, st, _season())
     assert len(c.timers) <= season.MAX_TIMERS
+
+
+def _school():
+    return vlib.resolve_addresses([vlib.load_village().get("school")], {"school": "10.0.0.6"})[0]
+
+
+def test_a_run_of_dates_shares_one_story_and_a_date_inside_it_keeps_its_own():
+    """The school's Christmas break is one story for 12-26..01-06, with New Year's Eve inside it. Walk the
+    season minute by minute the way the board does and check which night every timer starts."""
+    house, s = _school(), _season()
+    st = storylib.load_story(house)
+    assert st.range_for("12-28").name == st.range_for("01-03").name == "Christmas break"
+    assert st.range_for("12-25") is None and st.range_for("01-07") is None
+    assert st.night_for("12-31").key == "12-31"
+    c = season.compile_house(house, st, s, year=2026)
+    night_of = dict(c.calendar)
+    assert night_of[dt.date(2026, 12, 27)].key == night_of[dt.date(2027, 1, 6)].key == "12-26..01-06"
+    assert night_of[dt.date(2026, 12, 31)].key == "12-31"
+    # the run is one set of timers over its first to last date, not one set per date
+    run = [t for t in c.timers if (t["start"], t["end"]) == ({"mon": 12, "day": 26}, {"mon": 1, "day": 6})]
+    assert run and len(c.timers) <= season.MAX_TIMERS and c.catch_up == 60
+    fired = 0
+    for d, tonight in c.calendar[1:]:
+        begins = tonight.start if tonight.scenes[0].sunset is None else 15 * 60
+        for m in range(24 * 60):
+            night = tonight if m >= begins else night_of[d - dt.timedelta(days=1)]
+            pid = _fired(c, s, dt.datetime.combine(d, dt.time()) + dt.timedelta(minutes=m))
+            if pid is None or pid == wled.BOOT_PRESET_ID:
+                continue
+            fired += 1
+            preset = c.presets[str(pid)]
+            if "playlist" not in preset and " as of " in preset["n"]:
+                # A bare snapshot (nothing left to play) is shared by every night that looks the same at that
+                # moment, under whichever night's name made it first. Check the rooms, not the name.
+                at = m if m >= begins else m + 24 * 60
+                want = storylib.full_payload(house, storylib.room_states(house, night.scenes, at))
+                want = season._resolve_fx(want, dict(storylib.FX_FALLBACK_IDS))
+                assert preset["seg"] == want["seg"], f"{d} {m // 60}:{m % 60:02d}: wrong rooms for {night.key}"
+                continue
+            assert preset["n"].startswith(night.key + " "), \
+                f"{d} {m // 60}:{m % 60:02d}: {preset['n']!r} on a {night.key} night"
+    assert fired > 200
+    rows = [r[2] for r in c.rows]
+    assert rows.count("Christmas break") == 2   # Dec 26-30 and Jan 1-6, either side of New Year's Eve
+
+
+def test_runs_of_dates_may_not_overlap(tmp_path):
+    house = _school()
+    scene = [{"at": "18:00", "rooms": {"desk": "lamp"}}]
+    p = tmp_path / "story.yaml"
+    p.write_text(json.dumps({"house": "school", "nightly": scene,
+                             "dates": {"12-26..01-06": scene, "01-02..01-04": scene}}))
+    with pytest.raises(storylib.StoryError, match="overlap"):
+        storylib.load_story(house, p)

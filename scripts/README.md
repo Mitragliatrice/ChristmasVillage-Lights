@@ -46,7 +46,7 @@ list of looks: `houses/_template/story.yaml`.
 
 The season (late Nov to early Jan) runs on the boards themselves: `season.py` turns each story into WLED
 presets, playlists and dated timers, so no computer stays on. Christmas Eve and Christmas Day can have their
-own stories (`dates:` in story.yaml), weekend nights can have a later one (`weekend:`, Fri + Sat by default),
+own stories (`dates:` in story.yaml; `"12-26..01-06"` gives a run of dates one story), weekend nights can have a later one (`weekend:`, Fri + Sat by default),
 and Santa's sweep (`village.yaml` `season.santa`) is added to Christmas Eve, unless the building scripts its
 own visit with scenes marked `santa: true` (the Victorian does).
 

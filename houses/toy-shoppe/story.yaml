@@ -1,48 +1,438 @@
-# Timed scenes for this house's STORY.md.
-# Loaded onto the board for the season: python scripts/season.py <slug>
-# Preview without lights:            python scripts/show.py story <slug> --dry-run [--date 12-24]
-#
-# nightly: the scenes for every night of the season (village.yaml season.start..end)
-# weekend: optional, replaces nightly on weekend nights (village.yaml season.weekend_nights, default Fri + Sat)
-# dates:   MM-DD -> {name, scenes} replacing the nightly scenes that night (Christmas Eve, Christmas Day).
-#          A night belongs to the date it starts on. Santa's sweep (village.yaml season.santa) is added
-#          automatically on its night.
-#
-# idle:    optional, rooms -> looks shown when no story is playing (after a power-up, in the daytime).
-#          Default: how a weeknight ends, or a one-pixel nightlight if that is a dark house.
-#
-# at:    story clock, HH:MM. Past midnight keep counting ("24:30" = 12:30 AM). Scenes must be in order.
-#        A night's first scene can be `sunset` (or sunset+10, sunset-15 in minutes): the board works out
-#        the real sunset for its location (village.yaml season.latitude/longitude). Every other scene is a
-#        clock time, so bedtimes stay put while dusk moves through the season.
-# rooms: WLED segment name from village.yaml (or "all") -> a look, or {look: ..., bri: 0-255, color: [r,g,b,w]}
-#        Rooms a scene doesn't mention keep doing what they were doing.
-# fade:  seconds to fade into the scene (default 4)
-#
-# Looks (scripts/story.py): off, warm, dim, nightlight, lamp, candle, fireplace, moonlight, bright
+# Timed scenes for STORY.md. Loaded onto the board for the season by: python scripts/season.py toy-shoppe
+# Preview: python scripts/show.py story toy-shoppe --dry-run [--date 12-24 | --date weekend]
+# Agreed with Colton 2026-11-30: Mr. Gimble the toymaker. Zones and pixel counts are placeholders
+# (village.yaml), brightness and colors are guesses until the bench test.
+# See houses/_template/story.yaml for the format.
 
-# PLACEHOLDER: this is the template story, not this building's story. Write STORY.md with Colton first,
-# then replace these scenes. Santa's part is in STORY.md "Santa's visit" and ../../VILLAGE_STORY.md.
 house: toy-shoppe
+
+# This shop's own looks, written once and reused below (YAML anchors; the loader ignores this key).
+# Colorloop, Rainbow and Colortwinkles are WLED effects that make their own colors.
+_looks:
+  window_open: &window_open {look: bright, bri: 230}          # the display window during store hours
+  window_soft: &window_soft {look: lamp, bri: 120}            # the display window after closing
+  stove_low: &stove_low {look: fireplace, bri: 50}            # chimney: the stove ticking over
+  stove_up: &stove_up {look: fireplace, bri: 100}             # chimney: the stove stoked. Never brighter all month
+  toys_awake: &toys_awake {look: bright, effect: Colortwinkles, bri: 70, sx: 60, ix: 200}   # faint colored twinkle
+  magic_swirl: &magic_swirl {look: bright, effect: Colorloop, bri: 255, sx: 200, ix: 255}   # the whole room pulsing through every color
+  magic_rainbow: &magic_rainbow {look: bright, effect: Rainbow, bri: 255, sx: 220, ix: 128} # every pixel a different racing color
+  magic_sparkle: &magic_sparkle {look: bright, effect: Colortwinkles, bri: 255, sx: 255, ix: 255}  # fast colored sparkle
+  christmas_glow: &christmas_glow {look: dim, bri: 110, color: [255, 110, 10, 70]}          # the soft glow after Santa
+
+# When no story is playing (just powered up, daytime, lost): one pixel in the display window.
+idle:
+  display: nightlight
+
+# Weeknights (Sun-Thu). Store hours: closes at 6:00 PM.
 nightly:
   - at: sunset
-    name: dusk
+    name: dusk, the shop lamps are lit (open)
+    fade: 8
     rooms:
-      all: warm
-  - at: "22:00"
-    name: lights out
+      display: *window_open
+      shop: warm
+      workshop: {look: lamp, bri: 120}
+      chimney: *stove_low
+
+  - at: "18:00"
+    name: closing time, he sweeps up
+    fade: 6
     rooms:
-      all: off
+      shop: dim
+      display: *window_soft
+
+  - at: "18:15"
+    name: closed. Supper by the stove in the back
+    fade: 8
+    rooms:
+      shop: off
+      workshop: candle
+      chimney: *stove_up
+
+  - at: "19:00"
+    name: back to the bench, toys to finish
+    rooms:
+      workshop: bright
+      chimney: *stove_low
+
+  - at: "20:00"
+    name: eight o'clock, the toys in the window wake up
+    fade: 3
+    rooms:
+      display: *toys_awake
+
+  - at: "20:01"
+    name: the toys hold still again
+    fade: 3
+    rooms:
+      display: *window_soft
+
+  - at: "21:30"
+    name: he puts down his tools
+    fade: 10
+    rooms:
+      workshop: {look: lamp, bri: 90}
+
+  - at: "21:45"
+    name: the toymaker goes to bed
+    fade: 15
+    rooms:
+      workshop: off
+
+  - at: "22:30"
+    name: the stove burns out, only the window nightlight is left
+    fade: 20
+    rooms:
+      chimney: off
+      display: nightlight
+
+# Friday and Saturday nights. Store hours: open late, until 7:30 PM. He works later too.
+weekend:
+  - at: sunset
+    name: dusk, the shop lamps are lit (open late tonight)
+    fade: 8
+    rooms:
+      display: *window_open
+      shop: bright
+      workshop: {look: lamp, bri: 120}
+      chimney: *stove_up
+
+  - at: "19:30"
+    name: closing time, the last family leaves
+    fade: 6
+    rooms:
+      shop: dim
+      display: *window_soft
+
+  - at: "19:45"
+    name: closed. A late supper by the stove
+    fade: 8
+    rooms:
+      shop: off
+      workshop: candle
+
+  - at: "20:00"
+    name: eight o'clock, the toys in the window wake up
+    fade: 3
+    rooms:
+      display: *toys_awake
+
+  - at: "20:01"
+    name: the toys hold still again
+    fade: 3
+    rooms:
+      display: *window_soft
+
+  - at: "20:30"
+    name: a long night at the bench
+    rooms:
+      workshop: bright
+      chimney: *stove_low
+
+  - at: "23:00"
+    name: he puts down his tools
+    fade: 10
+    rooms:
+      workshop: {look: lamp, bri: 90}
+
+  - at: "23:15"
+    name: the toymaker goes to bed
+    fade: 15
+    rooms:
+      workshop: off
+
+  - at: "24:00"
+    name: the stove burns out, only the window nightlight is left
+    fade: 20
+    rooms:
+      chimney: off
+      display: nightlight
 
 dates:
   "12-24":
     name: Christmas Eve
     scenes:
       - at: sunset
-        name: dusk
+        name: dusk, the busiest day of the year
+        fade: 8
         rooms:
-          all: warm
-      - at: "24:30"
-        name: lights out after Santa
+          display: bright
+          shop: bright
+          workshop: {look: lamp, bri: 120}
+          chimney: *stove_up
+
+      # The church service is 5:30 to 6:30 PM and the hush begins at 10:40 PM (houses/church/STORY.md).
+      - at: "17:20"
+        name: back after the carols (he walks to the church)
+        fade: 8
+        rooms:
+          shop: {look: dim, bri: 50}
+          workshop: off
+          display: *window_soft
+          chimney: *stove_low
+
+      - at: "18:30"
+        name: open again for the last-minute shoppers walking home
+        fade: 4
+        rooms:
+          display: bright
+          shop: bright
+          workshop: {look: lamp, bri: 120}
+          chimney: *stove_up
+
+      - at: "20:30"
+        name: the last customer, the door is locked
+        fade: 8
+        rooms:
+          shop: off
+          display: *window_soft
+
+      - at: "20:45"
+        name: he clears the bench and lays out tools for two
+        rooms:
+          workshop: bright
+
+      - at: "21:30"
+        name: he lets the stove go out, the one night he does
+        fade: 30
+        rooms:
+          chimney: off
+          workshop: {look: lamp, bri: 90}
+
+      - at: "22:00"
+        name: lamp out, he waits in the dark
+        fade: 15
+        rooms:
+          workshop: off
+          display: nightlight
+
+      - at: "22:30"
+        name: the hush, the shop is completely dark
+        fade: 20
         rooms:
           all: off
+
+      # Santa's visit: stop 5, 12:02:25 to 12:03:25 AM in the midnight timetable (VILLAGE_STORY.md).
+      # Scenes marked `santa: true` are Santa at this shop: the chimney may go bright, and season.py leaves
+      # out the old flash sweep. It starts from a completely dark shop.
+      - at: "24:02:25"
+        name: Santa lands by the big red chimney
+        santa: true
+        fade: 1.5
+        rooms:
+          chimney: {look: santa_gold, bri: 255}
+
+      - at: "24:02:30"
+        name: down he goes, his bag opens in the workshop
+        santa: true
+        fade: 1.5
+        rooms:
+          workshop: santa_red
+          chimney: {look: santa_gold, bri: 120}
+
+      - at: "24:02:35"
+        name: the two of them get to work
+        santa: true
+        fade: 4
+        rooms:
+          workshop: *magic_swirl
+          chimney: {look: bright, effect: Colorloop, bri: 160, sx: 120}
+
+      - at: "24:02:45"
+        name: the magic spills into the shop
+        santa: true
+        fade: 3
+        rooms:
+          shop: *magic_swirl
+          display: *toys_awake
+
+      - at: "24:02:55"
+        name: wheels on trains, bows tying themselves
+        santa: true
+        fade: 2
+        rooms:
+          display: *magic_sparkle
+          shop: *magic_rainbow
+          workshop: *magic_sparkle
+          chimney: *magic_swirl
+
+      - at: "24:03:06"
+        name: every color there is, color pours out of the chimney
+        santa: true
+        fade: 1
+        rooms:
+          display: *magic_rainbow
+          shop: *magic_rainbow
+          workshop: *magic_rainbow
+          chimney: *magic_swirl
+
+      - at: "24:03:15"
+        name: the bag is full
+        santa: true
+        fade: 1
+        rooms:
+          display: santa_gold
+          shop: santa_gold
+          workshop: bright
+          chimney: santa_gold
+
+      - at: "24:03:19"
+        name: up the chimney
+        santa: true
+        fade: 1
+        rooms:
+          display: *christmas_glow
+          shop: *christmas_glow
+          workshop: off
+          chimney: bright         # the flare as he leaves
+
+      - at: "24:03:24"
+        name: a soft Christmas glow for the rest of the night
+        fade: 6
+        rooms:
+          display: *christmas_glow
+          shop: *christmas_glow
+          workshop: off
+          chimney: *stove_low
+
+  "12-25":
+    name: Christmas Day
+    scenes:
+      - at: "06:00"
+        name: closed for Christmas, the toymaker sleeps in
+        fade: 10
+        rooms:
+          display: *christmas_glow
+          shop: off
+          workshop: off
+          chimney: off
+
+      - at: "08:30"
+        name: he wakes at last and lights the stove
+        fade: 8
+        rooms:
+          workshop: {look: lamp, bri: 120}
+          chimney: *stove_up
+
+      - at: "09:30"
+        name: daylight
+        fade: 30
+        rooms:
+          all: off
+
+      - at: "16:45"
+        name: dusk, closed. He has gone out to Christmas dinner
+        fade: 8
+        rooms:
+          display: *window_soft
+
+      - at: "20:00"
+        name: eight o'clock, the toys left in the window have a party
+        fade: 3
+        rooms:
+          display: {look: bright, effect: Colortwinkles, bri: 110, sx: 90, ix: 220}
+
+      - at: "20:02"
+        name: the toys hold still again
+        fade: 3
+        rooms:
+          display: *window_soft
+
+      - at: "20:30"
+        name: home again, a fire in the stove
+        fade: 6
+        rooms:
+          workshop: candle
+          chimney: *stove_up
+
+      - at: "21:30"
+        name: an early night, he has earned it
+        fade: 15
+        rooms:
+          workshop: off
+          chimney: *stove_low
+
+      - at: "22:30"
+        name: the stove burns out, only the window nightlight is left
+        fade: 20
+        rooms:
+          chimney: off
+          display: nightlight
+
+  "12-31":
+    name: New Year's Eve
+    scenes:
+      - at: sunset
+        name: dusk, party hats and noisemakers in the window
+        fade: 8
+        rooms:
+          display: bright
+          shop: bright
+          workshop: {look: lamp, bri: 120}
+          chimney: *stove_up
+
+      - at: "19:00"
+        name: sold out of noisemakers, closing time
+        fade: 6
+        rooms:
+          shop: dim
+          display: *window_soft
+
+      - at: "19:15"
+        name: closed. Supper by the stove
+        fade: 8
+        rooms:
+          shop: off
+          workshop: candle
+
+      - at: "20:00"
+        name: eight o'clock, the toys in the window wake up
+        fade: 3
+        rooms:
+          display: *toys_awake
+
+      - at: "20:01"
+        name: the toys hold still again
+        fade: 3
+        rooms:
+          display: *window_soft
+
+      - at: "20:30"
+        name: he starts on next Christmas already
+        rooms:
+          workshop: bright
+
+      - at: "23:55"
+        name: he comes to the shop door for the countdown
+        fade: 20
+        rooms:
+          shop: warm
+
+      - at: "24:00"
+        name: Happy New Year! Every window blazes, the toys join in
+        fade: 0
+        rooms:
+          shop: bright
+          workshop: bright
+          display: {look: bright, effect: Colortwinkles, bri: 140, sx: 120, ix: 255}
+
+      - at: "24:02"
+        name: back inside
+        fade: 6
+        rooms:
+          shop: off
+          display: *window_soft
+          workshop: {look: lamp, bri: 90}
+
+      - at: "24:30"
+        name: the toymaker goes to bed
+        fade: 15
+        rooms:
+          workshop: off
+
+      - at: "25:00"
+        name: the stove burns out, only the window nightlight is left
+        fade: 20
+        rooms:
+          chimney: off
+          display: nightlight

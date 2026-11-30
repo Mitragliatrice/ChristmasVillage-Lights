@@ -20,6 +20,9 @@ story.yaml shape (see houses/_template/story.yaml):
       "12-24":               # MM-DD: this night's scenes replace the nightly/weekend ones
         name: Christmas Eve
         scenes: [...]
+      "12-26..01-06":        # a run of dates sharing one story (may wrap past New Year). A single date
+        name: Christmas break    # inside the run (12-31) keeps its own night.
+        scenes: [...]
 
 Rooms a scene doesn't mention keep whatever they were doing. A night belongs to the date it starts on.
 """
@@ -52,7 +55,7 @@ LOOKS: dict[str, dict] = {
     "santa_gold": {"on": True, "bri": 255, "col": [255, 150, 0, 90], "fx": "Solid"},
 }
 # WLED effect ids (wled00/FX.h, same in v16.0.1). Only used when the board's effect list can't be read.
-FX_FALLBACK_IDS = {"Solid": 0, "Fire Flicker": 45, "Candle": 88}
+FX_FALLBACK_IDS = {"Solid": 0, "Colorloop": 8, "Rainbow": 9, "Fire Flicker": 45, "Colortwinkles": 74, "Candle": 88}
 
 DEFAULT_FADE = 4.0
 # Chimney lights: a segment whose name starts with "chimney" is one pixel shining up a hollow chimney, not a
@@ -115,14 +118,26 @@ class Story:
     path: Path | None = None
     weekend: Night | None = None
     idle: dict[str, dict] | None = None  # rooms lit when no story is playing (story.yaml `idle:`)
+    # Runs of dates that share one story (story.yaml dates key "MM-DD..MM-DD"): (first, last, night).
+    ranges: list[tuple[str, str, Night]] = field(default_factory=list)
 
     @property
     def scenes(self) -> list[Scene]:
         return self.nightly.scenes
 
+    def range_for(self, mmdd: str | None) -> Night | None:
+        """The run of dates this date falls in, if any. A run may wrap past New Year (12-26..01-06)."""
+        for first, last, night in self.ranges:
+            if mmdd and ((first <= mmdd <= last) if first <= last else (mmdd >= first or mmdd <= last)):
+                return night
+        return None
+
     def night_for(self, mmdd: str | None, weekend: bool = False) -> Night:
+        """A date's own night, else the run of dates it falls in, else the weekend or nightly story."""
         if mmdd and mmdd in self.dates:
             return self.dates[mmdd]
+        if self.range_for(mmdd):
+            return self.range_for(mmdd)
         if weekend and self.weekend:
             return self.weekend
         return self.nightly
@@ -131,7 +146,7 @@ class Story:
         return [self.nightly] + ([self.weekend] if self.weekend else [])
 
     def nights(self) -> list[Night]:
-        return self.regular_nights() + [self.dates[k] for k in sorted(self.dates)]
+        return self.regular_nights() + [n for _, _, n in self.ranges] + [self.dates[k] for k in sorted(self.dates)]
 
 
 def parse_mmdd(text) -> str:
@@ -257,16 +272,30 @@ def load_story(house: vlib.House, path: Path | None = None) -> Story | None:
     weekend = None
     if data.get("weekend"):
         weekend = Night("weekend", "weekend nights", _parse_scenes(house, data["weekend"], "weekend"))
-    dates = {}
+    dates, ranges = {}, []
     for key, raw in (data.get("dates") or {}).items():
-        mmdd = parse_mmdd(key)
         if isinstance(raw, list):
             raw = {"scenes": raw}
+        if ".." in str(key):  # a run of dates sharing one story, e.g. "12-26..01-06"
+            first, last = (parse_mmdd(part) for part in str(key).split("..", 1))
+            label = f"{first}..{last}"
+            if any(r[2].key == label for r in ranges):
+                raise StoryError(f"{path}: the dates {label} are listed twice")
+            for other in ranges:
+                probe = Story(house.slug, nightly, ranges=[other])
+                if probe.range_for(first) or probe.range_for(last) or \
+                        Story(house.slug, nightly, ranges=[(first, last, other[2])]).range_for(other[0]):
+                    raise StoryError(f"{path}: the dates {label} overlap {other[2].key}. Runs of dates may not "
+                                     "overlap (a single date inside a run is fine, and wins on its night)")
+            ranges.append((first, last, Night(label, str(raw.get("name") or label),
+                                              _parse_scenes(house, raw.get("scenes"), label))))
+            continue
+        mmdd = parse_mmdd(key)
         dates[mmdd] = Night(mmdd, str(raw.get("name") or mmdd), _parse_scenes(house, raw.get("scenes"), mmdd))
     idle = None
     if data.get("idle"):
         idle = _parse_scenes(house, [{"at": "00:00", "name": "idle", "rooms": data["idle"]}], "idle")[0].rooms
-    return Story(house.slug, nightly, dates, path, weekend, idle)
+    return Story(house.slug, nightly, dates, path, weekend, idle, ranges)
 
 
 def idle_rooms(house: vlib.House, story: Story) -> dict[str, dict]:

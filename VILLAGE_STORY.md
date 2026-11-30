@@ -18,7 +18,7 @@ Eleven buildings, set in clusters on snow under the real Christmas tree (not alo
 | `victorian` | Brick Victorian with a turret (the Whitlocks) | Stop 3: the lamp in the turret, the children peek |
 | `blue-house` | Blue and white house | Stop 4: quick |
 | `toy-shoppe` | Toy shoppe with a big red chimney | Stop 5: the showpiece, full color magic |
-| `school` | Red one-room schoolhouse | Stop 6: quick |
+| `school` | Red one-room schoolhouse (Miss Bell's) | Stop 6: quick, down the bell rope (it has no chimney) |
 | `library` | Maroon library with white columns | Stop 7: quick |
 | `general-store` | General store and post office | Stop 8: quick, red and green |
 | `train-station` | Train station (with the ceramic train) | Stop 9: the last stop |
@@ -46,6 +46,11 @@ The route is an ordered list, and Colton may reorder it to match how the village
 
 - On Christmas Eve nearly everybody is at the **church** first. Houses are dim during the service and warm up
   when people walk home. Even the farmer goes.
+- **Christmas Eve service time (proposed 2026-11-30 in `houses/church/STORY.md`, not yet confirmed by Colton):**
+  the church bell calls everyone at sunset (about 5:05 PM), the service runs **5:30 to 6:30 PM**, and everyone
+  walks home at 6:30. Houses are dim from sunset to 6:30 PM and warm up after. The church locks at 8:30 PM and
+  shows its hush look (belfry only, low) from 10:40 PM, so no building should be brighter than a nightlight
+  after that. On Christmas Day the morning service is 9:30 to 10:45 AM.
 - The **toy shoppe** and the **general store** stay open late for last-minute shoppers, then close.
 - Bedtime is early. The houses go dark one at a time (the cottage, then the blue house) until only
   nightlights are left.
@@ -60,7 +65,8 @@ The route is an ordered list, and Colton may reorder it to match how the village
   gets a light shining up it (cottage has two; Victorian, blue house, toy shoppe and general store one each). They follow the same rule as the tree: low or
   moderate all month (a faint fire glow when a fire is lit), and really bright only during Santa's visit, to
   draw the eye to where he is. A chimney lights as he arrives and flares as he leaves. At the cottage the wrong
-  chimney lights first; at the toy shoppe color pours out of the big red chimney.
+  chimney lights first; at the toy shoppe color pours out of the big red chimney. The school has no chimney: its bell cupola gets the
+  light and follows the same rule (Santa comes down the bell rope).
 
 ## The parts
 
@@ -76,7 +82,11 @@ Twelve parts, about 8 minutes told aloud. Times are estimates until the script i
 | 6 | The big brick house | victorian | Turret lamp brightens, fireplace room red and gold, fade, then the children's window flicks on and off | 50 |
 | 7 | The blue house | blue-house | Quick glow | 20 |
 | 8 | The toy shoppe | toy-shoppe | Full color, pulsing and sparkling, the brightest point of the show, then a soft glow | 60 |
+<<<<<<< HEAD
 | 9 | School, library, general store | school, library, general-store | Three quick glows in a row; red and green twinkle at the store | 40 |
+=======
+| 9 | School, library, general store | school, library, general-store | Three quick glows in a row; the school's bell cupola lights (Santa comes down the bell rope); red and green twinkle at the store | 40 |
+>>>>>>> origin/main
 | 10 | The train station | train-station | One lantern glow that stays on (the late train comes in quietly afterward, at 12:40 AM) | 30 |
 | 11 | He was here | church, tree | Bell tower brightens, the tree swells to full and shimmers | 30 |
 | 12 | Goodnight | all | Every building in a soft Christmas glow | 25 |
@@ -100,7 +110,7 @@ is driven from one shared route. If the route or a part's length changes, the bu
 | 12 Goodnight | 12:05:05 | stays all night |
 
 Parts 1 to 3 are the evening itself: the church service is 5:30 to 6:30 PM (the church's story), and the
-Victorian starts the hush at 11:30 PM.
+hush starts at 10:40 PM in every building (the Victorian drops to its low turret lamp then).
 
 ## The bedtime story (draft 1, 2026-11-29)
 
@@ -122,6 +132,9 @@ Grandmother has to move them back.
 Bedtime comes early on Christmas Eve. One by one, the lights go out. There goes the cottage. There goes the
 blue house. But the oldest Whitlock left a lamp in the tower window. Just a little one. So Santa would know
 the way.
+
+At the toy shoppe, old Mr. Gimble does a funny thing. He lets his stove go out. On the coldest night of the
+year! I wonder why.
 
 **3. The hush.** Now the whole village is asleep. Shh. Listen to how quiet it is.
 
@@ -155,10 +168,10 @@ Nope. Missed him. Back to bed, quick, before Mom and Dad find out.
 **7. The blue house.** The blue house. In and out. Santa's getting fast now. He left something by the door
 there too, but I'm not telling you what.
 
-**8. The toy shoppe.** Now. This is the part I wanted you to see.
+**8. The toy shoppe.** Now. This is the part I wanted you to see. Remember the cold stove? Here's why.
 
-Santa doesn't leave presents at the toy shoppe. That's where he stops for help. Here's a secret: the toymaker
-in our village is one of Santa's oldest friends. Every Christmas Eve, Santa lands on the roof by the big red
+Santa doesn't leave presents at the toy shoppe. That's where he stops for help. Here's a secret: Mr. Gimble,
+the toymaker in our village, is one of Santa's oldest friends. Every Christmas Eve, Santa lands on the roof by the big red
 chimney, and the two of them get to work.
 
 Watch. Watch!
@@ -169,8 +182,10 @@ Bows tying themselves. Paint drying in one second flat.
 Santa's bag was half empty when he went in. Look how bright it's getting. And now it's full again. Enough for
 every kid in the world.
 
-**9. School, library, general store.** Then quick as anything. The school: new chalk for the teacher. The
-library: one new book. The librarian leaves a space on the shelf, just one book wide. She says it's for
+**9. School, library, general store.** Then quick as anything. The school has no chimney, so Santa slides
+down the bell rope. Careful. Careful! He almost rang it. New chalk for Miss Bell.
+
+The library: one new book. The librarian leaves a space on the shelf, just one book wide. She says it's for
 dusting. There is always exactly one new book on Christmas morning, and nobody knows who put it there.
 
 And the general store, which is also the post office. That's where the village kids mailed their letters.
@@ -184,7 +199,7 @@ leaves his lantern on.
 very soft.
 
 And the town tree... there it goes. That's how the village knows he came. The tree only shines like that one
-night a year.
+night a year. Nobody turns it up. Not even Walt, and he's the one who looks after it. It just knows.
 
 **12. Goodnight.** Now he's off to the next town. And do you know whose town is on his list? Ours.
 
@@ -196,6 +211,9 @@ Goodnight, village. Goodnight, you.
 
 - The details invented for draft 1 (the toymaker as Santa's old friend, the stationmaster who never tells, the
   one new library book, Santa landing at the farm first, the wrong chimney) are Colton's to keep, change or cut.
-- The church service time, and how each house's Christmas Eve evening fits around it.
-- What Santa left by the blue house's door.
+- The church service time, and how each house's Christmas Eve evening fits around it. Proposed in
+  `houses/church/STORY.md` (2026-11-30, not yet confirmed by Colton): bell at sunset, service 5:30 to 6:30 PM,
+  everyone walking home at 6:30; the church locks at 8:30 and its hush look (belfry only, low) starts at 10:40 PM.
+- What Santa left by the blue house's door is decided (Colton, 2026-11-30): a red sled for baby June. The
+  bedtime story keeps it a secret. See `houses/blue-house/STORY.md`.
 - Check on hardware: free file space on a board after presets, and how fast a board serves an audio clip.
