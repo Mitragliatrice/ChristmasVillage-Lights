@@ -153,7 +153,11 @@ kids. This building's own story must not contradict these, and should build on t
 - The teacher has a name, Miss Bell, and she finds the chalk on Christmas Day.
 - The school has no chimney, so Santa comes down the bell rope. The quick glow becomes: the cupola lights as
   he arrives, the back windows (`desk`) glow red and gold while he sets the chalk on her desk, the cupola
-  flares as he leaves, dark again. About ten seconds.
+  flares as he leaves, dark again.
+- Its slot in the midnight visit is **12:03:25 to 12:03:38 AM** (the library follows at 12:03:38, the store at
+  12:03:49). Planned: 12:03:25 cupola lights, 12:03:28 desk red then gold, 12:03:34 cupola flares, 12:03:38
+  dark. These become `santa: true` scenes in `story.yaml` once the shared script change (PR #17) is merged;
+  until then Christmas Eve here still gets the old flash.
 - A line the bedtime story could use: "The school has no chimney, so Santa slides down the bell rope. Careful.
   Careful! He almost rang it."
 
