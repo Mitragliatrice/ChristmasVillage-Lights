@@ -136,7 +136,7 @@ def story_show(houses, hour: float = 60.0, clock: str = "compressed", now_minute
             t = max(0.0, (sc.minutes - origin) * scale)
             when = "sunset" if sc.sunset is not None else storylib.format_clock(sc.minutes)
             tl.add(t, house, f"[{when}] {storylib.describe(sc)}",
-                   storylib.scene_payload(house, sc, first=(n == 0)))
+                   storylib.night_scene_payload(house, night.scenes, n))
         if date and date == santa.get("date") and not night.has_santa:
             at = storylib.parse_clock(santa["at"])
             offset = float(house.show.get("x", 0.5)) * float(santa["duration"])

@@ -438,3 +438,32 @@ def test_show_preview_weekend():
     assert any("neighbors" in e.label for e in tl.events)
     tl = show.story_show(houses, date="nightly", season=_season(), log=lambda m: None)
     assert not any("neighbors" in e.label for e in tl.events)
+
+
+def test_santa_scenes_raise_master_brightness_and_the_next_scene_restores_it(tmp_path):
+    house = _vic()
+    p = tmp_path / "story.yaml"
+    p.write_text('house: victorian\nnightly:\n'
+                 '  - {at: "17:00", rooms: {turret: {look: lamp, bri: 255}, family: warm}}\n'
+                 '  - {at: "18:00", rooms: {family: off}}\n'
+                 '  - {at: "18:00:30", santa: true, rooms: {chimney: bright}}\n'
+                 '  - {at: "18:00:40", santa: true, rooms: {family: santa_red}}\n'
+                 '  - {at: "18:00:50", rooms: {chimney: off, family: off}}\n')
+    st = storylib.load_story(house, p)
+    sc = st.scenes
+    pay = [storylib.night_scene_payload(house, sc, n) for n in range(len(sc))]
+    seg = lambda n: {s["id"]: s for s in pay[n]["seg"]}
+    turret, chimney = house.segment_index("turret"), house.segment_index("chimney")
+    assert pay[0]["bri"] == house.default_bri and "bri" not in pay[1]
+    # entering: master to full, the lit turret turned down so it looks the same (255 * 90 / 255)
+    assert pay[2]["bri"] == storylib.SANTA_MASTER_BRI
+    assert seg(2)[turret]["bri"] == house.default_bri and seg(2)[chimney]["bri"] == 255
+    assert "bri" not in pay[3] and turret not in seg(3)
+    # leaving: master back, turret back to its story level
+    assert pay[4]["bri"] == house.default_bri and seg(4)[turret]["bri"] == 255
+    # a catch-up snapshot taken mid-visit holds the same levels
+    rooms, master = storylib.board_states(house, sc, 18 * 60 + 0.75)
+    assert master == 255 and rooms["turret"]["bri"] == house.default_bri and rooms["family"]["bri"] == 255
+    assert storylib.board_states(house, sc, 18 * 60 + 5)[1] == house.default_bri
+    c = season.compile_house(house, st, _season())
+    assert len(c.timers) <= season.MAX_TIMERS
