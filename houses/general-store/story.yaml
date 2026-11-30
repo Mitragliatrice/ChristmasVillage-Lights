@@ -1,6 +1,7 @@
 # Timed scenes for STORY.md. Loaded onto the board for the season by: python scripts/season.py general-store
 # Preview: python scripts/show.py story general-store --dry-run [--date 12-24]
-# DRAFT 1 (2026-11-30), not yet agreed with Colton: see "Open questions" in STORY.md.
+# Agreed with Colton 2026-11-30 (see "Decisions" in STORY.md). Zones and pixel counts are placeholders until
+# the building is built and measured.
 # Segment names match village.yaml (placeholder pixel counts). See houses/_template/story.yaml for the format.
 #
 # Chimney rule (VILLAGE_STORY.md, enforced by scripts/story.py): the chimney pixel stays low all month
@@ -283,26 +284,60 @@ dates:
         rooms:
           store: nightlight
           upstairs: {look: candle, bri: 255}
+      - at: "18:30"
+        name: Hattie tells Elias his secret early, he has a train to meet
+        fade: 6
+        rooms:
+          upstairs: bright
+      - at: "18:45"
+        name: Elias leaves for the station
+        fade: 4
+        rooms:
+          store: dim
+      - at: "18:50"
+        name: back to the table
+        fade: 6
+        rooms:
+          store: nightlight
       - at: "19:00"
         name: the secrets come out, Hattie finally tells who bought what for whom
         fade: 6
         rooms:
-          upstairs: bright
           chimney: {look: fireplace, bri: 70}
-      - at: "20:30"
-        name: the guests head home through the shop
-        fade: 8
+      - at: "19:45"
+        name: Mr. Finch leaves to lock the church
+        fade: 4
         rooms:
           store: dim
+      - at: "19:50"
+        name: three guests fewer, the fire is good
+        fade: 6
+        rooms:
+          store: nightlight
           upstairs: warm
+      - at: "20:15"
+        name: Mr. Gimble heads home to the toy shoppe
+        fade: 4
+        rooms:
+          store: dim
+      - at: "20:20"
+        name: Silas stays for one more slice of pie
+        fade: 6
+        rooms:
+          store: nightlight
           chimney: {look: fireplace, bri: 45}
-      - at: "20:45"
+      - at: "21:15"
+        name: Silas is the last to go, back to the farm
+        fade: 4
+        rooms:
+          store: dim
+          upstairs: {look: lamp, bri: 150}
+      - at: "21:20"
         name: just the two of them, and the dishes
         fade: 6
         rooms:
           store: nightlight
-          upstairs: {look: lamp, bri: 150}
-      - at: "21:30"
+      - at: "21:45"
         name: a candle to bed
         fade: 6
         rooms:
