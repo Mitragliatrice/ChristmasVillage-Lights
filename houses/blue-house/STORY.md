@@ -200,8 +200,10 @@ If this building's story changes any of this, change its part in `VILLAGE_STORY.
 
 ## Open
 
-- Whether the left wing has windows (the `kitchen`), and what the sides and back look like. A photo of the
-  left side and the back settles it. Until then the kitchen is a guess.
+- Colton is building the lights one building at a time. When he gets to the blue house he will bring better
+  photos (the left side and the back too), measurements and the lighting specs. That is when the rooms and
+  pixel counts are finalized, including whether the left wing has windows (the `kitchen` is a guess until
+  then), and the story's scenes are adjusted to the real rooms.
 
 ## Timers
 
