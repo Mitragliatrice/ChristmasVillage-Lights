@@ -1,6 +1,6 @@
 # The school: story
 
-**Draft 1 (2026-11-30), waiting on Colton's answers to the questions at the bottom.** `story.yaml` is the same
+**Draft 1 (2026-11-30), merged with Colton's go-ahead. The questions at the bottom are still open, and what they ask about is a placeholder until he answers.** Colton is building the lights one building at a time. When he gets to the school there will be better photos, measurements and the lighting specs, and the zones, pixel counts and this story get finalized then. `story.yaml` is the same
 story as timed scenes, and `python scripts/season.py school` loads the whole December season onto the board
 (preview any night with `python scripts/show.py story school --dry-run --date 12-23`). Brightness and colors
 are guesses until the first-house bench test. Only the "Santa's visit" section was agreed before this draft
