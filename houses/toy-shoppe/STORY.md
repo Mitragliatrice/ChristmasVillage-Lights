@@ -89,13 +89,13 @@ The busiest day of the year, and the one night the toymaker does not go to bed.
 | Story time | Scene | What the windows show |
 |---|---|---|
 | Sunset | The busiest day of the year | Everything bright, stove stoked |
-| 5:45 PM | "Back after the carols." He walks to the church with everyone else | Shop very dim, back room dark, display window soft |
-| 7:00 PM | Open again for the last-minute shoppers | Everything bright |
+| 5:20 PM | "Back after the carols." He walks to the church with everyone else (the service is 5:30 to 6:30) | Shop very dim, back room dark, display window soft |
+| 6:30 PM | Open again for the last-minute shoppers walking home | Everything bright |
 | 8:30 PM | The last customer. The door is locked | Shop dark, display window soft |
 | 8:45 PM | He clears the bench and lays out tools for two | Back room bright |
 | 9:30 PM | He lets the stove go out, the one night of the year he does | Chimney fades to dark, back room low |
 | 10:00 PM | Lamp out. He waits in the dark | Back room dark, window nightlight |
-| 10:30 PM | The hush | The shop is completely dark, nightlight too |
+| 10:30 PM | Ready for the hush (it begins at 10:40) | The shop is completely dark, nightlight too |
 | 12:00 AM | **Santa's visit** (below) | Dark, then the brightest minute of the year, then a soft glow |
 | After | A soft Christmas glow | Display window and shop in soft red-gold all night, a low glow in the chimney |
 
@@ -141,8 +141,10 @@ in `santa_visit` for when it is built. The old flash sweep still runs at midnigh
   because Santa is coming down it. So when it lights at midnight, it means something.
 - Color belongs to Santa's visit. The only color on other nights is the toys' faint minute at eight, kept dim
   so it reads as a hint and does not spend the magic early.
-- On Christmas Eve he is at the church with everyone else (the service time here is an assumption, 5:45 to
-  7:00 PM, until the church's story sets it).
+- On Christmas Eve he is at the church with everyone else. The service is 5:30 to 6:30 PM and the hush begins
+  at 10:40 PM (proposed in the church's story); the shop is dark ten minutes before that.
+- The cottage's draft story has Walter Birdwell carving toys for the shop. Not written into this story yet;
+  it fits if Colton keeps it there.
 
 ## Santa's visit (agreed, keep these)
 
@@ -205,8 +207,8 @@ Suggested answers are what the draft already does.
    for the kids to watch for. Or save every bit of color for Santa? *Suggested: keep it, dim.*
 5. **Overnight.** One pixel in the display window stays on all night, all season (and is the fallback look).
    *Suggested: yes. The alternative is fully dark after the stove burns out.*
-6. **Christmas Eve.** He closes for the church service (assumed 5:45 to 7:00 PM), reopens until 8:30, and the
-   shop is fully dark by 10:30. *Suggested: keep, and move the times to match the church's story.*
+6. **Christmas Eve.** He closes for the church service (5:30 to 6:30 PM), reopens from 6:30 until 8:30, and
+   the shop is fully dark by 10:30, before the hush at 10:40. *Suggested: keep.*
 7. **The stove going out.** Add the two lines above to the bedtime story? *Suggested: yes.*
 
 ## Notes for the build

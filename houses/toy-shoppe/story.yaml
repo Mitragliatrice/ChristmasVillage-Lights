@@ -162,7 +162,8 @@ dates:
           workshop: {look: lamp, bri: 120}
           chimney: *stove_up
 
-      - at: "17:45"
+      # The church service is 5:30 to 6:30 PM and the hush begins at 10:40 PM (houses/church/STORY.md).
+      - at: "17:20"
         name: back after the carols (he walks to the church)
         fade: 8
         rooms:
@@ -171,8 +172,8 @@ dates:
           display: *window_soft
           chimney: *stove_low
 
-      - at: "19:00"
-        name: open again for the last-minute shoppers
+      - at: "18:30"
+        name: open again for the last-minute shoppers walking home
         fade: 4
         rooms:
           display: bright
@@ -234,8 +235,11 @@ dates:
       - at: "24:04"
         name: the bag is full, up the chimney he goes
         fade: 2
-        rooms:
-          all: bright
+        rooms:          # the chimney is named on purpose: it flares as he leaves
+          display: bright
+          shop: bright
+          workshop: bright
+          chimney: bright
 
       - at: "24:05"
         name: a soft Christmas glow for the rest of the night
@@ -401,8 +405,9 @@ santa_visit:
   - {t: 32, name: "wheels on trains, bows tying themselves", fade: 2, master: 255,
      rooms: {display: *magic_sparkle, shop: *magic_rainbow, workshop: *magic_sparkle, chimney: *magic_swirl}}
   - {t: 44, name: "every color there is, color pours out of the chimney", fade: 1, master: 255,
-     rooms: {all: *magic_rainbow, chimney: *magic_swirl}}
-  - {t: 52, name: the bag is full, fade: 1, master: 255, rooms: {all: bright}}
+     rooms: {display: *magic_rainbow, shop: *magic_rainbow, workshop: *magic_rainbow, chimney: *magic_swirl}}
+  - {t: 52, name: the bag is full, fade: 1, master: 255,
+     rooms: {display: bright, shop: bright, workshop: bright, chimney: bright}}
   - {t: 56, name: up the chimney, fade: 1, rooms: {display: *christmas_glow, shop: *christmas_glow, workshop: off, chimney: bright}}
   - {t: 60, name: a soft glow is left behind, fade: 6,
      rooms: {display: *christmas_glow, shop: *christmas_glow, workshop: off, chimney: *stove_low}}
