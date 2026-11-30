@@ -93,8 +93,13 @@ before bed, she makes a gap on the children's shelf exactly one book wide. She h
 | 8:15 PM | Lamps out downstairs, up to bed early | Children's corner dark, desk one low pixel, upstairs candle |
 | 9:15 PM | No extra chapter tonight | Upstairs dark |
 | 10:00 PM | The door lamp goes out | Library fully dark, ready for the hush |
-| 12:00 AM | **Santa's visit** (the village event; this is stop 7) | A quick red and gold glow |
-| 12:10 AM | One new book on the shelf | Children's corner, one low pixel, until morning |
+| 12:03:38 AM | **Santa is inside**, his bag opens in the children's corner | Children's corner red |
+| 12:03:43 AM | **One new book goes into the gap** | Children's corner gold, a little gold in the fan window |
+| 12:03:49 AM | **Gone** | Library dark again |
+| 12:05:05 AM | Goodnight: one new book on the shelf | Children's corner, one low pixel, until morning |
+
+The Santa times are the library's share of part 9 in the midnight timetable in `VILLAGE_STORY.md` (12:03:25 to
+12:04:05 AM, shared with the school before it and the general store after it).
 
 The church bell calls everyone at sunset and the service runs 5:30 to 6:30 PM (proposed in
 `houses/church/STORY.md`), so she is home by 6:45 PM.

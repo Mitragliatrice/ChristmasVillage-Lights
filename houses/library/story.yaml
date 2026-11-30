@@ -185,10 +185,31 @@ dates:
         fade: 20
         rooms:
           desk: off
-      # Santa's visit runs at midnight (the village event; today village.yaml season.santa). The library is
-      # stop 7, a quick red and gold glow. After the finale every building keeps a soft Christmas glow.
-      - at: "24:10"
-        name: one new book on the shelf, a soft glow until morning
+      # Village story part 9, "School, library, general store": 12:03:25 to 12:04:05 AM, three quick glows in
+      # a row. The library is the middle one. Scenes marked `santa: true` are Santa at this building.
+      - at: "24:03:38"
+        name: Santa is inside, his bag opens in the children's corner
+        santa: true
+        fade: 1.5
+        rooms:
+          children: santa_red
+      - at: "24:03:43"
+        name: one new book goes into the gap on the shelf
+        santa: true
+        fade: 3
+        rooms:
+          children: santa_gold
+          desk: {look: santa_gold, bri: 120}
+      - at: "24:03:49"
+        name: gone
+        santa: true
+        fade: 3
+        rooms:
+          children: off
+          desk: off
+      # Part 12, "Goodnight": every building settles into a soft Christmas glow that stays all night.
+      - at: "24:05:05"
+        name: a soft glow where the new book is, until morning
         fade: 20
         rooms:
           children: nightlight
