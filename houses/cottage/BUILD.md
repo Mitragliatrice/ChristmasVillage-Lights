@@ -10,9 +10,14 @@
 
 ## Pixel map
 
+PROPOSED from a photo of the front, not measured (see STORY.md "Rooms").
+
 | Pixel # (0-based) | Location | WLED segment |
 |---|---|---|
-| 0 | | |
+| 0-1 | Left front window and the door window | `parlor` |
+| 2-3 | Right front window | `kitchen` |
+| 4 | Aimed up the left chimney, shielded from the rooms | `chimney_parlor` |
+| 5 | Aimed up the right chimney, shielded from the rooms | `chimney_kitchen` |
 
 ## Wiring
 
