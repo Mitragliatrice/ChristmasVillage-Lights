@@ -135,10 +135,13 @@ houses:
     extras: [chimney]        # a light shining up the chimney; not wired or placed yet
     status: planned
     placeholder: true
-    pixel_count: 4           # PLACEHOLDER
+    pixel_count: 9           # PLACEHOLDER: zones proposed from the photo (houses/general-store/STORY.md)
     abl_ma: 500
     segments:
-      - {name: store, start: 0, stop: 4}
+      - {name: store, start: 0, stop: 4}        # left shop window, shop door, middle shop window
+      - {name: post_office, start: 4, stop: 6}  # right door and the small window beside it
+      - {name: upstairs, start: 6, stop: 8}     # the two arched gable windows
+      - {name: chimney, start: 8, stop: 9}      # one pixel up the chimney: low all month, bright only for Santa
     show: {x: 0.80}
   - slug: train-station               # The train station
     hostname: village-train-station
