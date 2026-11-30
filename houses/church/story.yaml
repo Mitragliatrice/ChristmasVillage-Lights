@@ -1,48 +1,326 @@
-# Timed scenes for this house's STORY.md.
-# Loaded onto the board for the season: python scripts/season.py <slug>
-# Preview without lights:            python scripts/show.py story <slug> --dry-run [--date 12-24]
+# Timed scenes for STORY.md. Loaded onto the board for the season by: python scripts/season.py church
+# Preview: python scripts/show.py story church --dry-run [--date 12-24]
+# DRAFT 2026-11-30, waiting on Colton's answers to the questions in STORY.md. Segment names match village.yaml
+# (placeholders until the church is measured). See houses/_template/story.yaml for the format.
 #
-# nightly: the scenes for every night of the season (village.yaml season.start..end)
-# weekend: optional, replaces nightly on weekend nights (village.yaml season.weekend_nights, default Fri + Sat)
-# dates:   MM-DD -> {name, scenes} replacing the nightly scenes that night (Christmas Eve, Christmas Day).
-#          A night belongs to the date it starts on. Santa's sweep (village.yaml season.santa) is added
-#          automatically on its night.
-#
-# idle:    optional, rooms -> looks shown when no story is playing (after a power-up, in the daytime).
-#          Default: how a weeknight ends, or a one-pixel nightlight if that is a dark house.
-#
-# at:    story clock, HH:MM. Past midnight keep counting ("24:30" = 12:30 AM). Scenes must be in order.
-#        A night's first scene can be `sunset` (or sunset+10, sunset-15 in minutes): the board works out
-#        the real sunset for its location (village.yaml season.latitude/longitude). Every other scene is a
-#        clock time, so bedtimes stay put while dusk moves through the season.
-# rooms: WLED segment name from village.yaml (or "all") -> a look, or {look: ..., bri: 0-255, color: [r,g,b,w]}
-#        Rooms a scene doesn't mention keep doing what they were doing.
-# fade:  seconds to fade into the scene (default 4)
-#
-# Looks (scripts/story.py): off, warm, dim, nightlight, lamp, candle, fireplace, moonlight, bright
+# The stained glass is painted in color, so every look here is warm light behind it: the glass does the color.
 
-# PLACEHOLDER: this is the template story, not this building's story. Write STORY.md with Colton first,
-# then replace these scenes. Santa's part is in STORY.md "Santa's visit" and ../../VILLAGE_STORY.md.
 house: church
+
+# When no story is playing (just powered up, daytime, outside the season): the vigil candle, one pixel
+# behind the stained glass by the door.
+idle:
+  nave: nightlight
+
+# Weeknights (Sun-Thu) of the season, except the dates below.
 nightly:
   - at: sunset
-    name: dusk
+    name: Mr. Finch climbs the tower, rings evening bell and lights the lantern
+    fade: 8
     rooms:
-      all: warm
+      tower: {look: lamp, bri: 120}
+      belfry: {look: lamp, bri: 110}
+      nave: nightlight          # the vigil candle never goes out
+
+  - at: "17:30"
+    name: Finch is back down, the doors are open
+    fade: 6
+    rooms:
+      tower: off
+      nave: dim
+
+  - at: "18:30"
+    name: the Reverend works on his sermon by candlelight
+    fade: 6
+    rooms:
+      nave: {look: candle, bri: 140}
+
+  - at: "19:00"
+    name: choir practice
+    rooms:
+      nave: warm
+      rose: warm
+
+  - at: "20:15"
+    name: the choir goes home
+    fade: 8
+    rooms:
+      nave: dim
+      rose: dim
+
+  - at: "20:45"
+    name: Finch sweeps up and snuffs the candles
+    fade: 8
+    rooms:
+      nave: {look: candle, bri: 100}
+      rose: off
+
+  - at: "21:15"
+    name: doors locked, only the vigil candle
+    fade: 10
+    rooms:
+      nave: nightlight
+
   - at: "22:00"
-    name: lights out
+    name: the lantern is turned low
+    fade: 15
     rooms:
-      all: off
+      belfry: {look: lamp, bri: 50}
+
+  - at: "23:30"
+    name: the lantern burns out
+    fade: 20
+    rooms:
+      belfry: off
+
+# Friday and Saturday nights (village.yaml season.weekend_nights): the carolers meet here, sing their way
+# round the village and come back for cocoa.
+weekend:
+  - at: sunset
+    name: Mr. Finch climbs the tower, rings evening bell and lights the lantern
+    fade: 8
+    rooms:
+      tower: {look: lamp, bri: 120}
+      belfry: {look: lamp, bri: 110}
+      nave: nightlight
+  - at: "17:30"
+    name: Finch is back down, the doors are open
+    fade: 6
+    rooms:
+      tower: off
+      nave: dim
+  - at: "18:30"
+    name: the carolers gather and warm up
+    rooms:
+      nave: warm
+      rose: warm
+  - at: "19:15"
+    name: the carolers set off round the village
+    fade: 8
+    rooms:
+      nave: dim
+      rose: dim
+  - at: "20:45"
+    name: the carolers come back for cocoa
+    rooms:
+      nave: bright
+      rose: bright
+  - at: "21:45"
+    name: one last carol by candlelight
+    fade: 10
+    rooms:
+      nave: candle
+      rose: {look: candle, bri: 140}
+  - at: "22:30"
+    name: everyone home, Finch tidies up
+    fade: 8
+    rooms:
+      nave: dim
+      rose: off
+  - at: "23:00"
+    name: doors locked, only the vigil candle
+    fade: 10
+    rooms:
+      nave: nightlight
+      belfry: {look: lamp, bri: 50}
+  - at: "24:30"
+    name: the lantern burns out
+    fade: 20
+    rooms:
+      belfry: off
 
 dates:
   "12-24":
     name: Christmas Eve
     scenes:
       - at: sunset
-        name: dusk
+        name: the bell calls the whole village to church
+        fade: 8
         rooms:
-          all: warm
-      - at: "24:30"
-        name: lights out after Santa
+          tower: lamp
+          belfry: lamp
+          nave: warm
+          rose: warm
+      - at: "17:30"
+        name: the service begins with the children's pageant, every pew is full
+        rooms:
+          tower: off
+          nave: bright
+          rose: bright
+      - at: "18:15"
+        name: the last carol, by candlelight
+        fade: 20
+        rooms:
+          nave: {look: candle, bri: 255}
+          rose: {look: candle, bri: 200}
+      - at: "18:30"
+        name: the doors open and everyone walks home
+        fade: 6
+        rooms:
+          nave: warm
+          rose: warm
+      - at: "19:00"
+        name: the church is empty
+        fade: 10
+        rooms:
+          nave: dim
+          rose: dim
+      - at: "19:45"
+        name: Finch snuffs the candles
+        fade: 8
+        rooms:
+          nave: {look: candle, bri: 90}
+          rose: off
+      - at: "20:30"
+        name: doors locked, only the vigil candle
+        fade: 10
+        rooms:
+          nave: nightlight
+          belfry: {look: lamp, bri: 110}
+      - at: "22:30"
+        name: Finch carries the vigil flame up the tower
+        fade: 10
+        rooms:
+          nave: off
+          tower: {look: lamp, bri: 60}
+      - at: "22:40"
+        name: the hush, only the bell tower, low
+        fade: 15
+        rooms:
+          tower: off
+          belfry: {look: lamp, bri: 60}
+      # Santa's visit starts at midnight. The church is not a stop: the belfry stays low while he goes round.
+      # The two scenes below are the finale, on the village's midnight timetable (VILLAGE_STORY.md):
+      # "He was here" at 12:04:35 and "Goodnight" at 12:05:05. `santa: true` runs the bell scene at full
+      # master brightness and drops the old flash sweep for the church.
+      - at: "24:04:35"
+        name: the bell rings, just once, very soft
+        santa: true
+        fade: 1
+        rooms:
+          belfry: {look: lamp, bri: 255}
+      - at: "24:05:05"
+        name: the soft Christmas glow, all night
+        fade: 25
+        rooms:
+          belfry: {look: lamp, bri: 90}
+          nave: dim
+          rose: dim
+
+  "12-25":
+    name: Christmas Day
+    scenes:
+      - at: "07:00"
+        name: Finch rings in Christmas morning
+        fade: 3
+        rooms:
+          tower: lamp
+          belfry: {look: lamp, bri: 255}
+          nave: dim             # last night's glow carries on
+          rose: dim
+      - at: "07:10"
+        name: Finch comes down for breakfast
+        fade: 8
+        rooms:
+          tower: off
+          belfry: {look: lamp, bri: 150}
+      - at: "09:30"
+        name: Christmas morning service
+        rooms:
+          nave: bright
+          rose: bright
+      - at: "10:45"
+        name: service over, daylight
+        fade: 30
         rooms:
           all: off
+      - at: "16:45"
+        name: dusk, the lantern is lit
+        fade: 8
+        rooms:
+          belfry: {look: lamp, bri: 110}
+          nave: dim
+      - at: "18:00"
+        name: a quiet evening, people stop in to light a candle
+        fade: 6
+        rooms:
+          nave: {look: candle, bri: 140}
+      - at: "20:00"
+        name: doors locked, only the vigil candle
+        fade: 10
+        rooms:
+          nave: nightlight
+      - at: "22:00"
+        name: the lantern is turned low
+        fade: 15
+        rooms:
+          belfry: {look: lamp, bri: 50}
+      - at: "23:00"
+        name: the lantern burns out
+        fade: 20
+        rooms:
+          belfry: off
+
+  "12-31":
+    name: New Year's Eve
+    scenes:
+      - at: sunset
+        name: Mr. Finch climbs the tower, rings evening bell and lights the lantern
+        fade: 8
+        rooms:
+          tower: {look: lamp, bri: 120}
+          belfry: {look: lamp, bri: 110}
+          nave: nightlight
+      - at: "17:30"
+        name: Finch is back down, the doors are open
+        fade: 6
+        rooms:
+          tower: off
+          nave: dim
+      - at: "22:30"
+        name: the doors open for the watch night service
+        rooms:
+          nave: warm
+          rose: warm
+      - at: "23:00"
+        name: watch night, by candlelight
+        fade: 10
+        rooms:
+          nave: {look: candle, bri: 255}
+          rose: {look: candle, bri: 180}
+      - at: "23:55"
+        name: Finch climbs to the bell
+        fade: 20
+        rooms:
+          tower: lamp
+          belfry: {look: lamp, bri: 255}
+      - at: "24:00"
+        name: the bell rings in the New Year, the school bell answers
+        fade: 0
+        rooms:
+          all: bright
+      - at: "24:02"
+        name: the last hymn
+        fade: 6
+        rooms:
+          nave: warm
+          rose: warm
+          tower: off
+          belfry: lamp
+      - at: "24:30"
+        name: everyone walks home
+        fade: 10
+        rooms:
+          nave: dim
+          rose: off
+      - at: "25:00"
+        name: doors locked, only the vigil candle
+        fade: 10
+        rooms:
+          nave: nightlight
+          belfry: {look: lamp, bri: 50}
+      - at: "25:30"
+        name: the lantern burns out
+        fade: 20
+        rooms:
+          belfry: off
