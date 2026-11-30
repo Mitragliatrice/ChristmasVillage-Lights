@@ -82,11 +82,7 @@ Twelve parts, about 8 minutes told aloud. Times are estimates until the script i
 | 6 | The big brick house | victorian | Turret lamp brightens, fireplace room red and gold, fade, then the children's window flicks on and off | 50 |
 | 7 | The blue house | blue-house | Quick glow | 20 |
 | 8 | The toy shoppe | toy-shoppe | Full color, pulsing and sparkling, the brightest point of the show, then a soft glow | 60 |
-<<<<<<< HEAD
-| 9 | School, library, general store | school, library, general-store | Three quick glows in a row; red and green twinkle at the store | 40 |
-=======
 | 9 | School, library, general store | school, library, general-store | Three quick glows in a row; the school's bell cupola lights (Santa comes down the bell rope); red and green twinkle at the store | 40 |
->>>>>>> origin/main
 | 10 | The train station | train-station | One lantern glow that stays on (the late train comes in quietly afterward, at 12:40 AM) | 30 |
 | 11 | He was here | church, tree | Bell tower brightens, the tree swells to full and shimmers | 30 |
 | 12 | Goodnight | all | Every building in a soft Christmas glow | 25 |
