@@ -1,6 +1,6 @@
 # The cottage: story
 
-**Draft 1 (2026-11-30), waiting on Colton's answers to the questions at the bottom.** `story.yaml` is the same
+**Agreed with Colton 2026-11-30 (see "Decisions").** `story.yaml` is the same
 story as timed scenes, and `python scripts/season.py cottage` loads the whole season onto the board (preview
 any night with `python scripts/show.py story cottage --dry-run --date 12-24`). The rooms and pixel counts are
 proposed from one photo of the front and are placeholders until the cottage is measured. Brightness and colors
@@ -179,23 +179,24 @@ For whoever builds the visit. It only adds detail to what is agreed above.
   chimney. There was a lot of bread dough." Not added to `VILLAGE_STORY.md`; Colton's call.
 - Otis carves toys for the toy shoppe.
 
-## Open questions for Colton
+## Decisions (Colton, 2026-11-30)
 
-Each has a suggested answer. "Keep the draft" is a fine answer to all of them.
+Colton's answer to all seven draft questions was to follow the suggested answers.
 
 1. **Who lives here:** Otis and Nell Birdwell, the village baker and her woodcarver husband, no children at
-   home. (First names chosen so they don't repeat anyone in the other buildings' drafts.) *Suggested: keep.*
+   home.
 2. **The wrong chimney:** the right chimney (seen from the front) is the kitchen stove and the wrong one; the
-   left is the parlor hearth and the right one for Santa. The reason he "picked wrong once" is the bread
-   dough. *Suggested: keep. Swap sides if the cottage sits better the other way under the tree.*
-3. **The 5 AM bake:** the kitchen lights from 5:00 to 5:55 AM on weeknight mornings. It makes this house
-   different from every other, but it is a light on before dawn, and it stretches the board's catch-up after a
-   power blip from every 60 minutes to every 90. *Suggested: keep.*
-4. **Bedtime:** dark at 9:00 PM on weeknights and Christmas Eve, 10:45 PM on weekends. The blue house draft
-   goes dark at 9:15 PM on Christmas Eve, so "there goes the cottage, there goes the blue house" works.
-   *Suggested: keep.*
-5. **Windows I can't see:** the photo shows only the front. Are there windows on the ends or the back? If an
-   end wall has one, it joins the room on that side. *Suggested: two rooms, as drafted.*
-6. **Church time on Christmas Eve:** they leave at 5:20 PM and are home at 6:45 PM, to match the church's
-   proposed 5:30 to 6:30 PM service. *Suggested: keep.*
-7. **When no story is playing:** one pixel in the kitchen window. *Suggested: keep.*
+   left is the parlor hearth and the right one for Santa. He "picked wrong once" and landed in the bread dough.
+3. **The 5 AM bake:** kept. The kitchen lights from 5:00 to 5:55 AM on weeknight mornings. The cost is that
+   the board's catch-up after a power blip is every 90 minutes, not 60.
+4. **Bedtime:** dark at 9:00 PM on weeknights and Christmas Eve, 10:45 PM on weekends. On Christmas Eve that is
+   ahead of the blue house (9:15 PM in its draft).
+5. **Rooms:** two rooms (parlor, kitchen) and one light up each chimney.
+6. **Church on Christmas Eve:** they leave at 5:20 PM and are home at 6:45 PM, for the 5:30 to 6:30 PM service.
+7. **When no story is playing:** one pixel in the kitchen window.
+
+## Open
+
+- The photo shows only the front. If measuring the cottage finds a window on an end wall or the back, it
+  joins the room on that side.
+- The Santa cue table above becomes timed scenes once the shared Santa timetable is in the scripts.

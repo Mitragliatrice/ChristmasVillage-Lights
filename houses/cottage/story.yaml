@@ -1,6 +1,6 @@
 # Timed scenes for STORY.md. Loaded onto the board for the season by: python scripts/season.py cottage
 # Preview: python scripts/show.py story cottage --dry-run [--date 12-24 | --date weekend]
-# DRAFT 1 (2026-11-30): Otis and Nell Birdwell, the village baker and her woodcarver husband.
+# Agreed with Colton 2026-11-30: Otis and Nell Birdwell, the village baker and her woodcarver husband.
 # Rooms and pixel counts are proposed from a photo and are placeholders until the cottage is measured.
 # See houses/_template/story.yaml for the format.
 #
