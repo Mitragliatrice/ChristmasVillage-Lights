@@ -134,6 +134,7 @@ weekend:
 dates:
   "12-24":
     name: Christmas Eve
+    # The church service is 5:30 to 6:30 PM and the hush begins at 10:40 PM (houses/church/STORY.md).
     scenes:
       - at: sunset
         name: dusk, the busiest day of the year
@@ -142,46 +143,47 @@ dates:
           store: bright
           post_office: bright
           chimney: {look: fireplace, bri: 60}
-      - at: "18:00"
-        name: Amos stamps the very last letter to Santa
-        fade: 6
-        rooms:
-          post_office: {look: lamp, bri: 120}
-      - at: "18:20"
-        name: post office dark, Amos walks to church, Hattie minds a quiet shop
+      - at: "17:30"
+        name: Amos locks the post office and walks to church, Hattie minds a quiet shop
         fade: 8
         rooms:
           post_office: off
           store: {look: warm, bri: 140}
-      - at: "19:30"
-        name: church lets out, the last-minute shoppers pour in
+      - at: "18:30"
+        name: church lets out, last-minute shoppers pour in, Amos stamps the very last letters to Santa
         fade: 4
         rooms:
           store: bright
-      - at: "21:00"
+          post_office: {look: lamp, bri: 120}
+      - at: "19:15"
+        name: the Santa bag is sealed, post office dark
+        fade: 6
+        rooms:
+          post_office: off
+      - at: "20:30"
         name: the last shopper leaves, closing time
         fade: 8
         rooms:
           store: dim
-      - at: "21:15"
+      - at: "20:45"
         name: shop shut, supper upstairs, one small present wrapped
         fade: 6
         rooms:
           store: nightlight
           upstairs: warm
-      - at: "22:00"
+      - at: "21:30"
         name: a candle to bed
         fade: 6
         rooms:
           upstairs: {look: candle, bri: 120}
-      - at: "22:30"
+      - at: "22:00"
         name: asleep, the stove is let go cold for Santa
         fade: 15
         rooms:
           upstairs: off
           chimney: off
-      - at: "23:00"
-        name: the hush, Hattie's window lamp is out for the one night of the year
+      - at: "22:30"
+        name: Hattie's window lamp is out for the one night of the year, dark before the hush
         fade: 20
         rooms:
           store: off

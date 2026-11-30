@@ -77,21 +77,22 @@ The whole village comes to town. The shop stays open two hours later and the bar
 
 ## Christmas Eve
 
-The busiest day of the year. This assumes the church service runs from about 6:30 to 7:30 PM (not yet set in
-`VILLAGE_STORY.md`; see question 5). Amos goes to church; Hattie keeps the shop open through the service for
-anyone who forgot something, then the rush comes when church lets out.
+The busiest day of the year. The church service runs from 5:30 to 6:30 PM and the hush begins at 10:40 PM
+(`houses/church/STORY.md`). Amos goes to church; Hattie keeps the shop open through the service for anyone who
+forgot something. The rush comes when church lets out, and so do the last few letters to Santa, pressed into
+Amos's hand on the church steps.
 
 | Story time | Scene | What the windows show |
 |---|---|---|
 | Sunset | The busiest day of the year | Store and post office bright, stove glow |
-| 6:00 PM | Amos stamps the very last letter to Santa | Post office drops to one lamp |
-| 6:20 PM | Amos walks to church, Hattie minds a quiet shop | Post office dark, store turned down |
-| 7:30 PM | Church lets out, last-minute shoppers pour in | Store bright |
-| 9:00 PM | The last shopper leaves | Store dims |
-| 9:15 PM | Shop shut, supper upstairs, one small present wrapped | Window lamp; upstairs warm |
-| 10:00 PM | A candle to bed | Upstairs candle |
-| 10:30 PM | Asleep. The stove is let go cold for Santa | Upstairs and chimney dark |
-| 11:00 PM | **The hush.** Hattie puts out the window lamp, the one night of the year she does. Santa doesn't need help finding the mail | Building completely dark |
+| 5:30 PM | Amos locks the post office and walks to church, Hattie minds a quiet shop | Post office dark, store turned down |
+| 6:30 PM | Church lets out, last-minute shoppers pour in. Amos stamps the very last letters to Santa | Store bright, post office one lamp |
+| 7:15 PM | The Santa bag is sealed | Post office dark |
+| 8:30 PM | The last shopper leaves | Store dims |
+| 8:45 PM | Shop shut, supper upstairs, one small present wrapped | Window lamp; upstairs warm |
+| 9:30 PM | A candle to bed | Upstairs candle |
+| 10:00 PM | Asleep. The stove is let go cold for Santa | Upstairs and chimney dark |
+| 10:30 PM | Hattie puts out the window lamp, the one night of the year she does. Santa doesn't need help finding the mail | Building completely dark, ten minutes before the hush |
 | 12:00 AM | **Santa's visit** (see below) | Quick glow, red and green twinkle, chimney flare |
 | 12:10 AM | He was here | Store and post office in a soft glow for the rest of the night |
 
@@ -162,7 +163,7 @@ moderate all month (a faint fire glow when a fire is lit) and goes really bright
 
 - The twinkle happens in `post_office`, where the letters were, with the `store` glowing softly beside it.
 - Santa leaves a thank-you note for Amos in the mail slot; Amos finds it on Christmas morning.
-- The building is fully dark from 11:00 PM, so it sits inside the hush.
+- The building is fully dark from 10:30 PM, so it sits inside the hush (10:40 PM at the church).
 
 If this building's story changes any of this, change its part in `VILLAGE_STORY.md` and the bedtime story too.
 
@@ -180,8 +181,8 @@ Each has a suggested answer; "yes to all" keeps the draft as written.
    or give me your names.
 4. **Hours.** Weeknights: post office closes 6:00, store 7:00, asleep 9:45. Friday and Saturday: store open
    until 9:00, asleep 11:15. Suggested: keep.
-5. **Christmas Eve.** Service assumed 6:30 to 7:30 PM, store open until 9:00 PM, dark by 11:00 PM. Suggested:
-   keep, and I move the times when the church thread settles the service time.
+5. **Christmas Eve.** Fitted to the church draft: service 5:30 to 6:30 PM, store open until 8:30 PM, dark by
+   10:30 PM (the hush is 10:40). Suggested: keep.
 6. **The window lamp.** One pixel in the shop window on all night, every night but Christmas Eve, and as the
    powered-up look. Suggested: keep. The other choice is a fully dark building overnight.
 7. **Christmas dinner at the Whitlocks'.** It ties this building to the Victorian. Suggested: keep.
