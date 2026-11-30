@@ -214,7 +214,7 @@ dates:
           parlor: off
           hall: off
           chimney: {look: fireplace, bri: 25}
-      - at: "23:30"
+      - at: "22:40"
         name: the hush, not a light in the house
         fade: 30
         rooms:
