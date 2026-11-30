@@ -219,10 +219,10 @@ def test_santa_flash_only_on_christmas_eve_and_offset_by_position():
     assert any("santa flash" in n for n in names)
     nightly = c.presets[str(c.playlists["nightly"])]["playlist"]
     assert not any("santa" in c.presets[str(p)].get("n", "") for p in nightly["ps"])
-    # flash starts at midnight + x*duration seconds; the playlist starts at the 5:30 PM scene
+    # flash starts at midnight + x*duration seconds; the playlist starts at the 5:15 PM scene
     i = names.index("12-24 santa flash")
     start = sum(eve["dur"][:i])
-    assert start == (24 * 60 - 17 * 60 - 30) * 600 + round(0.30 * 20 * 10)
+    assert start == (24 * 60 - 17 * 60 - 15) * 600 + round(0.30 * 20 * 10)
     assert eve["dur"][i] == 15  # 1.5 s flash
 
 
