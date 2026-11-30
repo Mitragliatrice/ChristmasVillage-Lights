@@ -232,27 +232,27 @@ dates:
           signal: {look: warm, bri: 140, color: [0, 255, 60, 0]}
           ticket: lamp
           waiting: warm
-      - at: "17:40"
-        name: the Christmas Eve special pulls in, everyone coming home
+      - at: "17:15"
+        name: the Christmas Eve special pulls in, everyone coming home in time for church
         fade: 3
         rooms:
           waiting: bright
           ticket: bright
           lantern: {look: lamp, bri: 255, color: [255, 120, 0, 80]}
-      - at: "17:55"
+      - at: "17:23"
         name: the special pulls out, the village walks to church
-        fade: 12
+        fade: 10
         rooms:
           signal: off
           waiting: dim
           ticket: lamp
           lantern: {look: lamp, bri: 130, color: [255, 120, 0, 80]}
-      - at: "18:30"
-        name: everyone is at church but him, he stays at his post
+      - at: "17:30"
+        name: the service (5:30 to 6:30), everyone is at church but him
         fade: 10
         rooms:
           waiting: off
-          ticket: {look: lamp, bri: 120}
+          ticket: {look: lamp, bri: 100}
       - at: "19:05"
         name: signal green, the 7:10 is due
         fade: 2
@@ -279,8 +279,8 @@ dates:
         rooms:
           ticket: {look: candle, bri: 140}
           waiting: {look: fireplace, bri: 80}
-      - at: "23:30"
-        name: the hush, he turns the lantern down and waits in the dark
+      - at: "22:35"
+        name: the hush (10:40 PM), he turns the lantern down and waits in the dark
         fade: 20
         rooms:
           all: off
@@ -322,11 +322,32 @@ dates:
           signal: off
           waiting: off
           lantern: {look: lamp, bri: 90, color: [255, 120, 0, 80]}
+      - at: "16:05"
+        name: signal green, the afternoon train is due
+        fade: 2
+        rooms:
+          signal: {look: warm, bri: 140, color: [0, 255, 60, 0]}
+          ticket: lamp
+          waiting: warm
+      - at: "16:10"
+        name: the afternoon train pulls in, the cottage grandchildren are on it
+        fade: 3
+        rooms:
+          waiting: bright
+          ticket: bright
+          lantern: {look: lamp, bri: 255, color: [255, 120, 0, 80]}
+      - at: "16:18"
+        name: the afternoon train pulls out
+        fade: 10
+        rooms:
+          signal: off
+          waiting: off
+          ticket: off
+          lantern: {look: lamp, bri: 130, color: [255, 120, 0, 80]}
       - at: "16:45"
         name: dusk, Christmas dinner upstairs
         fade: 8
         rooms:
-          lantern: {look: lamp, bri: 130, color: [255, 120, 0, 80]}
           signal: {look: candle, bri: 160}
       - at: "18:50"
         name: he comes down and opens up for the one train of the day
@@ -437,8 +458,11 @@ dates:
       - at: "24:00"
         name: Happy New Year! the engineer blows the whistle, every window blazes
         fade: 0
-        rooms:
-          all: bright
+        rooms:               # each room by name, never `all:` with a lit look (village rule)
+          waiting: bright
+          ticket: bright
+          lantern: bright
+          signal: bright
       - at: "24:02"
         name: back to the platform, the Special is still in
         fade: 6

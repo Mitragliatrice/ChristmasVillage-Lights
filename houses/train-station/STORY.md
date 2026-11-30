@@ -96,12 +96,12 @@ there when it comes. That is why he is the only grown-up still awake when Santa 
 | Story time | Scene | What the windows show |
 |---|---|---|
 | Sunset | Lantern lit, signal already green | Lantern, green dormer, station open and warm |
-| 5:40 PM | **The Christmas Eve special pulls in** | Everything bright |
-| 5:55 PM | The special pulls out, the village walks to church | Signal out, waiting room dim |
-| 6:30 PM | Everyone is at church but him | Ticket lamp only, low |
+| 5:15 PM | **The Christmas Eve special pulls in**, just in time for church | Everything bright |
+| 5:23 PM | The special pulls out, the village walks to church | Signal out, waiting room dim |
+| 5:30 PM | The service (5:30 to 6:30). Everyone is at church but him | Ticket lamp only, low |
 | 7:05 / 7:10 / 7:18 PM | The 7:10, nearly empty | Green, a smaller brightening, settle to stove glow |
 | 9:30 PM | No night mail. The telegraph says: snow on the pass. He waits | Ticket candle, stove very low |
-| 11:30 PM | **The hush.** He turns the lantern down and waits in the dark | Station completely dark |
+| 10:35 PM | **The hush** (it begins at 10:40). He turns the lantern down and waits in the dark | Station completely dark |
 | 12:00 AM | Santa passes (the old village sweep, until the visit is built) | |
 | 12:05 AM | **Santa's last stop.** He tips his cap and leaves the lantern on | Lantern only, brighter than any other night |
 | 12:40 AM | The late train comes in at last, quietly | Dormer green, low; waiting room dim. Nothing bright |
@@ -109,14 +109,15 @@ there when it comes. That is why he is the only grown-up still awake when Santa 
 
 ## Christmas Day
 
-Almost no trains: the station rests.
+Only two trains: the station rests.
 
 | Story time | Scene | What the windows show |
 |---|---|---|
 | 7:00 AM | The stationmaster is up, stove lit | Dormer lamp, stove flicker, lantern |
 | 9:30 AM | Daylight, no trains this morning | Lantern only, low |
+| 4:05 / 4:10 / 4:18 PM | **The afternoon train**, with the cottage grandchildren on it | Green, bright, then dark again |
 | 4:45 PM | Dusk, Christmas dinner upstairs | Dormer candle, lantern |
-| 6:50 PM | He comes down and opens up for the one train of the day | Ticket lamp, waiting room warm |
+| 6:50 PM | He comes down and opens up for the evening train | Ticket lamp, waiting room warm |
 | 7:05 / 7:10 / 7:20 PM | **The 7:10 takes the visitors home**, goodbyes on the platform | Green, bright, settle |
 | 8:00 PM | He goes up early | Dormer warm |
 | 9:00 PM | Stationmaster asleep | Lantern only, low |
@@ -142,7 +143,10 @@ Almost no trains: the station rests.
 - The Victorian's turret lamp goes out at midnight (1:30 AM on weekends). The station lantern is the one light
   that stays on in the village all night, every ordinary night.
 - The 5:40 arrives ten minutes after the Whitlocks get home at 5:30: the village's "everyone home" hour.
-- On Christmas Eve the station is fully dark from 11:30 PM, so it never breaks the hush.
+- On Christmas Eve the special arrives at 5:15 PM, before the church service (5:30 to 6:30 PM), and the station
+  stays low during it. It is fully dark from 10:35 PM, five minutes before the hush begins at 10:40.
+- The cottage's grandchildren come up from the Christmas afternoon train (in at 4:10 PM, at the cottage 4:30).
+- The 9:30 night mail is what the general store's post office sorts the next morning.
 - The station never uses red and gold (that means Santa is inside) and never goes colorful (only the toy shoppe
   does). Its one color is the green signal.
 - New Year's midnight fires at the same minute as every other building.
@@ -172,14 +176,14 @@ If this building's story changes any of this, change its part in `VILLAGE_STORY.
 
 Each has a suggested answer; "yes to all" works.
 
-1. **The stationmaster's name?** Suggested: Mr. Amos Pike. (The conductor figure stays just "the conductor".)
+1. **The stationmaster's name?** Suggested: Mr. Elias Pike. (The conductor figure stays just "the conductor".)
 2. **Zones.** Four zones on six pixels: waiting room (2), ticket office bay (2), lantern at the door (1), dormer
    (1). Suggested: yes, and adjust counts when the station is measured. Does the dormer have open windows a
    pixel can shine through?
 3. **Christmas Eve's late train.** Suggested: keep it as written (the train is still out during the hush, he
    waits in the dark, Santa comes, the train arrives quietly at 12:40 AM), and add one line to part 10 of the
    bedtime story: "He's waiting for the last train. It's late tonight, because of the snow." The other choice:
-   the late train comes in at 11:10 PM, before the hush, and nothing happens after Santa.
+   the late train comes in at 10:15 PM, before the hush, and nothing happens after Santa.
 4. **Chimney.** I can't see a chimney in the photo (the top of the roof is cut off). Suggested: no chimney
    light here; the lantern does that job. If the station does have a hollow chimney, I'll add one pixel:
    a low stove glow all month, bright only in Santa's visit.
