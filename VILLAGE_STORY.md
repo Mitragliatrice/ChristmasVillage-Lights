@@ -3,8 +3,9 @@
 The one story every building shares. Each building has its own `houses/<slug>/STORY.md`; this file is what they
 have to agree with. Decisions are Colton's (2026-11-29) and the reasoning is in `PLAN.md`.
 
-**Nothing here is built yet.** `scripts/season.py` still compiles the old flash sweep (`village.yaml`
-`season.santa`).
+**Mostly not built yet.** `scripts/season.py` still compiles the old flash sweep (`village.yaml`
+`season.santa`) for any building whose Christmas Eve has no scenes marked `santa: true`. The Victorian is the
+first building with its visit written as scenes (2026-11-30).
 
 ## The village
 
@@ -79,6 +80,27 @@ Twelve parts, about 8 minutes told aloud. Times are estimates until the script i
 | 10 | The train station | train-station | One lantern glow that stays on (the late train comes in quietly afterward, at 12:40 AM) | 30 |
 | 11 | He was here | church, tree | Bell tower brightens, the tree swells to full and shimmers | 30 |
 | 12 | Goodnight | all | Every building in a soft Christmas glow | 25 |
+
+## The midnight timetable
+
+For the run at midnight on Dec 24, each part starts this long after 12:00:00 AM (the part lengths above, added
+up). A building's `story.yaml` puts its own Santa scenes at these times, marked `santa: true`, until the visit
+is driven from one shared route. If the route or a part's length changes, the buildings after it shift.
+
+| Part | Starts | Ends |
+|---|---|---|
+| 4 The farm | 12:00:00 | 12:00:35 |
+| 5 The cottage | 12:00:35 | 12:01:15 |
+| 6 The big brick house (Victorian) | 12:01:15 | 12:02:05 |
+| 7 The blue house | 12:02:05 | 12:02:25 |
+| 8 The toy shoppe | 12:02:25 | 12:03:25 |
+| 9 School, library, general store | 12:03:25 | 12:04:05 |
+| 10 The train station | 12:04:05 | 12:04:35 |
+| 11 He was here | 12:04:35 | 12:05:05 |
+| 12 Goodnight | 12:05:05 | stays all night |
+
+Parts 1 to 3 are the evening itself: the church service is 5:30 to 6:30 PM (the church's story), and the
+Victorian starts the hush at 11:30 PM.
 
 ## The bedtime story (draft 1, 2026-11-29)
 
