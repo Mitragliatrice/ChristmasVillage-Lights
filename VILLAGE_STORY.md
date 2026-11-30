@@ -184,7 +184,7 @@ leaves his lantern on.
 very soft.
 
 And the town tree... there it goes. That's how the village knows he came. The tree only shines like that one
-night a year.
+night a year. Nobody turns it up. Not even Walt, and he's the one who looks after it. It just knows.
 
 **12. Goodnight.** Now he's off to the next town. And do you know whose town is on his list? Ours.
 
