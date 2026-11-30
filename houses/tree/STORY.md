@@ -163,6 +163,13 @@ percentages in the levels table are of the ordinary master level, so the real ga
 **Not built yet:** the visit as one shared route. Until it is, the finale times here are copied from the
 midnight timetable and have to move by hand if the route or a part's length changes.
 
+## When the tree is built
+
+Colton is building the lights one building at a time (2026-11-30). When he gets to the tree he will bring
+better photos, measurements (the light hole and the space inside) and the lighting specs. That is when the
+pixel count, the LED type (warm white wanted) and the single `tree` segment in `village.yaml` stop being
+placeholders, and when the levels above get tuned on the bench.
+
 ## Ideas, not decided
 
 - The tree may also hold the story's shared audio (opening, hush, finale, music loop).
