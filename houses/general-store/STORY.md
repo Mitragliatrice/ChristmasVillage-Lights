@@ -6,6 +6,11 @@ hours and zones here are proposals; the numbered questions at the bottom are wha
 season onto the board (preview any night with
 `python scripts/show.py story general-store --dry-run --date 12-24`). Change both files together.
 
+**Merged as a draft (Colton, 2026-11-30: "merge when ready").** The open questions at the bottom are still
+open, and everything they touch is a placeholder. Colton builds the lights one building at a time. When he
+gets to this one he will bring better photos, measurements and the lighting specs, and the zones, pixel
+counts and brightness levels here get finalized then.
+
 The season runs from Nov 25 to Jan 6 (`village.yaml` `season:`). One story repeats on weeknights (Sunday to
 Thursday), a busier one on Friday and Saturday nights, and Christmas Eve, Christmas Day and New Year's Eve have
 their own. The whole season uses 47 of the board's 64 timers with hourly catch-up.
@@ -194,6 +199,8 @@ Each has a suggested answer; "yes to all" keeps the draft as written.
    10:30 PM (the hush is 10:40). Suggested: keep.
 6. **The window lamp.** One pixel in the shop window on all night, every night but Christmas Eve, and as the
    powered-up look. Suggested: keep. The other choice is a fully dark building overnight.
-7. **Christmas dinner at the Whitlocks'.** It ties this building to the Victorian. Suggested: keep.
+7. **Christmas dinner at the Whitlocks'.** It ties this building to the Victorian, whose guest list does not
+   name the Calloways yet. Still open: if yes, the Victorian's story adds them; if no, the Calloways spend
+   Christmas evening at home.
 8. **Santa's thank-you note** in the mail slot on Christmas morning, and the twinkle sitting in the post
    office side. Suggested: keep both, and add a line to the bedtime story when the visit is built.
