@@ -133,9 +133,10 @@ A short day. They try to stay awake, and come down to the shop door at midnight.
   hush on Christmas Eve.
 - **The letters to Santa** pass through Amos's hands every evening. Other buildings' stories can send their
   children here with a letter.
-- **The bread.** Nell Birdwell at the cottage bakes before dawn and carries her bread to the store at
-  5:55 AM (the cottage's story, PR #13). This building has no morning scene for it: Hattie's window lamp is
-  still burning, which is how Nell finds the door in the dark.
+- **The morning deliveries.** At 5:55 AM Nell Birdwell from the cottage carries in the bread she baked before
+  dawn (the cottage's story, PR #13), and Silas Tuttle's milk cans arrive from the farm (the farm's story,
+  PR #11). This building has no morning scene for it: Hattie's window lamp is still burning, which is how
+  they find the door in the dark.
 - **Christmas dinner** is at the Whitlocks' (the Victorian's Christmas Day has guests arriving at 4:00 PM).
 - **New Year's midnight** fires at the same minute as the Victorian's.
 - **The chimney** follows the village rule: no scene takes it above a moderate flicker. Scenes that light
