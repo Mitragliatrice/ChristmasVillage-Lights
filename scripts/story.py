@@ -10,6 +10,7 @@ story.yaml shape (see houses/_template/story.yaml):
       - at: "17:45"          # story clock, HH:MM. After midnight keep counting: "24:30" = 12:30 AM
         name: supper
         fade: 6              # seconds, optional (default 4)
+        santa: true          # optional: Santa is at this house in this scene (see CHIMNEY below)
         rooms:               # segment name (or "all") -> look name, or {look: ..., bri: ..., color: ...}
           dining: candle
           family: {look: warm, bri: 120}
@@ -46,11 +47,20 @@ LOOKS: dict[str, dict] = {
     "fireplace": {"on": True, "bri": 230, "col": [255, 60, 0, 60], "fx": "Fire Flicker", "sx": 110, "ix": 160},
     "moonlight": {"on": True, "bri": 30, "col": [20, 40, 120, 0], "fx": "Solid"},
     "bright": {"on": True, "bri": 255, "col": [255, 200, 140, 255], "fx": "Solid"},
+    # Santa is inside: light spills from his bag (VILLAGE_STORY.md). Fade from one to the other.
+    "santa_red": {"on": True, "bri": 255, "col": [255, 20, 0, 0], "fx": "Solid"},
+    "santa_gold": {"on": True, "bri": 255, "col": [255, 150, 0, 90], "fx": "Solid"},
 }
 # WLED effect ids (wled00/FX.h, same in v16.0.1). Only used when the board's effect list can't be read.
 FX_FALLBACK_IDS = {"Solid": 0, "Colorloop": 8, "Rainbow": 9, "Fire Flicker": 45, "Colortwinkles": 74, "Candle": 88}
 
 DEFAULT_FADE = 4.0
+# Chimney lights: a segment whose name starts with "chimney" is one pixel shining up a hollow chimney, not a
+# room. The village rule (VILLAGE_STORY.md): low or moderate all month, really bright only while Santa is at
+# the house. So outside a scene marked `santa: true` a chimney may not be brighter than CHIMNEY_MAX_BRI, and
+# `all` never lights one (`all: off` does put it out).
+CHIMNEY_PREFIX = "chimney"
+CHIMNEY_MAX_BRI = 120
 # Where an `at: sunset` scene sits on the story clock for previews and for ordering. On the board the
 # scene is started by a WLED sunset timer, at the real sunset for the board's location.
 SUNSET_NOMINAL = 16 * 60 + 30
@@ -69,6 +79,7 @@ class Scene:
     fade: float
     rooms: dict[str, dict] = field(default_factory=dict)  # segment name -> resolved look
     sunset: int | None = None  # `at: sunset` scenes: minutes after (+) or before (-) sunset
+    santa: bool = False  # Santa is at this house: chimney lights may go bright, and the old flash sweep is dropped
 
 
 @dataclass
@@ -84,6 +95,11 @@ class Night:
     @property
     def end(self) -> int:
         return self.scenes[-1].minutes
+
+    @property
+    def has_santa(self) -> bool:
+        """The night scripts Santa's visit to this house itself, so the generic flash sweep is not added."""
+        return any(sc.santa for sc in self.scenes)
 
 
 @dataclass
@@ -124,15 +140,16 @@ def parse_mmdd(text) -> str:
     return f"{m:02d}-{d:02d}"
 
 
-def parse_clock(text) -> int:
+def parse_clock(text) -> int | float:
+    """Story minutes for "HH:MM", or "HH:MM:SS" where a scene needs seconds (Santa's visit)."""
     try:
-        hh, mm = str(text).split(":")
-        h, m = int(hh), int(mm)
+        parts = [int(x) for x in str(text).split(":")]
+        h, m, sec = parts if len(parts) == 3 else (*parts, 0)
     except ValueError:
-        raise StoryError(f"bad time {text!r}, expected HH:MM") from None
-    if not (0 <= h < 30 and 0 <= m < 60):
+        raise StoryError(f"bad time {text!r}, expected HH:MM or HH:MM:SS") from None
+    if not (0 <= h < 30 and 0 <= m < 60 and 0 <= sec < 60):
         raise StoryError(f"bad time {text!r} (hours 0-29, use 24:30 for 12:30 AM)")
-    return h * 60 + m
+    return h * 60 + m + sec / 60 if sec else h * 60 + m
 
 
 def parse_at(text) -> tuple[int, int | None]:
@@ -150,10 +167,11 @@ def parse_at(text) -> tuple[int, int | None]:
 
 
 def format_clock(minutes: float) -> str:
-    m = int(round(minutes))
+    total = int(round(minutes * 60))
+    m, sec = divmod(total, 60)
     h = (m // 60) % 24
     suffix = "AM" if h < 12 else "PM"
-    return f"{(h % 12) or 12}:{m % 60:02d} {suffix}"
+    return f"{(h % 12) or 12}:{m % 60:02d}{f':{sec:02d}' if sec else ''} {suffix}"
 
 
 def resolve_look(spec, where: str) -> dict:
@@ -178,6 +196,10 @@ def resolve_look(spec, where: str) -> dict:
     return look
 
 
+def is_chimney(name: str) -> bool:
+    return name.startswith(CHIMNEY_PREFIX)
+
+
 def _parse_scenes(house: vlib.House, raw_scenes, label: str) -> list[Scene]:
     seg_names = [s.name for s in house.segments] or [house.slug]
     scenes, last = [], -1
@@ -189,16 +211,26 @@ def _parse_scenes(house: vlib.House, raw_scenes, label: str) -> list[Scene]:
             raise StoryError(f"{where}: only a night's first scene can be `at: sunset`")
         if minutes < last:
             raise StoryError(f"{where}: at {raw.get('at')} is earlier than the scene before it")
+        if n < 2 and minutes != int(minutes):
+            raise StoryError(f"{where}: a night's first two scenes must be on a whole minute (timers start them)")
         last = minutes
+        santa = bool(raw.get("santa", False))
         rooms: dict[str, dict] = {}
         for room, spec in (raw.get("rooms") or {}).items():
             look = resolve_look(spec, f"{where}, room {room!r}")
-            targets = seg_names if room == "all" else [room]
+            if room == "all":  # every room; chimney lights only when it is `all: off`
+                targets = [t for t in seg_names if not is_chimney(t) or not look.get("on")]
+            else:
+                targets = [room]
             for t in targets:
                 if t not in seg_names:
                     raise StoryError(f"{where}: no segment {t!r} in village.yaml (have {', '.join(seg_names)})")
+                if is_chimney(t) and look.get("on") and not santa and look.get("bri", 255) > CHIMNEY_MAX_BRI:
+                    raise StoryError(f"{where}: chimney light {t!r} at bri {look.get('bri', 255)}. A chimney stays "
+                                     f"at {CHIMNEY_MAX_BRI} or lower except in a scene marked `santa: true`")
                 rooms[t] = look
-        scenes.append(Scene(str(raw.get("at")), minutes, name, float(raw.get("fade", DEFAULT_FADE)), rooms, sunset))
+        scenes.append(Scene(str(raw.get("at")), minutes, name, float(raw.get("fade", DEFAULT_FADE)), rooms, sunset,
+                            santa))
     if not scenes:
         raise StoryError(f"{house.slug} story, {label}: no scenes")
     if scenes[0].minutes >= 24 * 60:

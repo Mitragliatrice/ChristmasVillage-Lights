@@ -251,7 +251,9 @@ def _compile(house, story, season, fx_ids, year, every: int) -> Compiled:
             payload = storylib.scene_payload(house, sc, first=(n == 0))
             payload["n"] = f"{key} {sc.at} {sc.name}"[:48]
             ev.append((float(sc.minutes), add(payload), payload["tt"]))
-        if key == santa.get("date"):
+        if key == santa.get("date") and night.has_santa:
+            out.notes.append(f"Santa's visit on {key} is scripted in this house's story (no flash sweep)")
+        elif key == santa.get("date"):
             at = storylib.parse_clock(santa["at"])
             offset = float(house.show.get("x", 0.5)) * float(santa["duration"])
             if at < night.start:

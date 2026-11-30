@@ -53,7 +53,7 @@ houses:
     placeholder: true        # PLACEHOLDER: not measured yet; pixel_count and segments are guesses
     led_type: sk6812-rgbw
     data_pin: D10
-    pixel_count: 17          # PLACEHOLDER until the fit print confirms (BUILD.md pixel map, angled wings)
+    pixel_count: 18          # PLACEHOLDER until the fit print confirms (BUILD.md pixel map, angled wings)
     charger_port: null
     abl_ma: 1000
     floors: 2
@@ -64,7 +64,9 @@ houses:
       - {name: bed_center, start: 11, stop: 13}
       - {name: bed_left, start: 13, stop: 15}
       - {name: turret, start: 15, stop: 17}
-    extras: [turret]         # names only; positions live in house.scad
+      - {name: chimney, start: 17, stop: 18}   # one pixel up the chimney, last in the chain (Colton, 2026-11-30).
+                                               #   A segment named chimney* is a chimney light, not a room (scripts/story.py)
+    extras: [turret, chimney]  # names only; positions live in house.scad
     lib_version: null
     show:
       x: 0.30                # left-to-right position in the village, 0..1 (when Santa's sweep reaches it)

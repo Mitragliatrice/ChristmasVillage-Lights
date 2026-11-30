@@ -2,6 +2,9 @@
 # Preview: python scripts/show.py story victorian --dry-run [--date 12-24]
 # Agreed with Colton 2026-11-29 (the Whitlock family). Segment names match village.yaml / BUILD.md.
 # See houses/_template/story.yaml for the format.
+#
+# chimney: one pixel shining up the hollow chimney (Colton, 2026-11-30). A faint fire glow while the family
+# room fire is lit, embers after it is banked, and bright only in the `santa: true` scenes on Christmas Eve.
 
 house: victorian
 
@@ -36,6 +39,7 @@ nightly:
     rooms:
       dining: off
       family: fireplace
+      chimney: {look: fireplace, bri: 90}
 
   - at: "19:30"
     name: children upstairs for a story
@@ -48,6 +52,7 @@ nightly:
     rooms:
       bed_center: nightlight
       family: {look: fireplace, bri: 150}   # the fire burns lower once the children are in bed
+      chimney: {look: fireplace, bri: 70}
 
   - at: "20:30"
     name: grandmother reads in bed
@@ -65,6 +70,7 @@ nightly:
     fade: 15
     rooms:
       family: off
+      chimney: {look: fireplace, bri: 45}   # embers
       bed_right: lamp
 
   - at: "22:30"
@@ -78,6 +84,7 @@ nightly:
     fade: 10
     rooms:
       bed_center: off
+      chimney: off
       turret: {look: lamp, bri: 60}
 
   - at: "24:00"
@@ -104,11 +111,12 @@ weekend:
       dining: candle
       family: dim
   - at: "19:00"
-    name: the neighbors come over
+    name: the neighbors come over, a fire for company
     fade: 6
     rooms:
       dining: off
       family: bright
+      chimney: {look: fireplace, bri: 90}
   - at: "21:00"
     name: children upstairs, late for once
     rooms:
@@ -129,11 +137,13 @@ weekend:
     fade: 10
     rooms:
       family: fireplace
+      chimney: {look: fireplace, bri: 70}
   - at: "23:30"
     name: parents go up
     fade: 15
     rooms:
       family: off
+      chimney: {look: fireplace, bri: 45}   # embers
       bed_right: lamp
   - at: "24:00"
     name: parents asleep, only the turret watch left
@@ -141,6 +151,7 @@ weekend:
     rooms:
       bed_right: off
       bed_center: off
+      chimney: off
       turret: {look: lamp, bri: 60}
   - at: "25:30"
     name: the watcher falls asleep
@@ -149,6 +160,10 @@ weekend:
       turret: off
 
 dates:
+  # Christmas Eve follows the village story (VILLAGE_STORY.md): church, home, early bedtime, the hush, then
+  # Santa's visit at midnight. This house is stop 3; its seconds come from the midnight timetable there.
+  # Scenes marked `santa: true` are Santa at this house: the chimney may go bright, and season.py leaves out
+  # the old flash sweep.
   "12-24":
     name: Christmas Eve
     scenes:
@@ -157,72 +172,118 @@ dates:
         fade: 8
         rooms:
           turret: lamp
-      - at: "17:30"
-        name: everyone home, the tree is lit
+      - at: "17:15"
+        name: everyone walks to the church service (5:30 to 6:30 PM)
+        fade: 10
+        rooms:
+          family: {look: dim, bri: 50}        # one lamp left on in the hall
+          turret: {look: lamp, bri: 110}
+      - at: "18:45"
+        name: home from church, the fire is lit
+        fade: 8
         rooms:
           family: bright
-      - at: "18:00"
-        name: Christmas Eve feast
+          chimney: {look: fireplace, bri: 90}
+      - at: "19:00"
+        name: Christmas Eve supper
         fade: 6
         rooms:
           dining: {look: candle, bri: 255}
           family: dim
-      - at: "19:00"
-        name: carols by the fire
+      - at: "19:45"
+        name: stockings hung by the fire (Grandmother moves them back)
         fade: 8
         rooms:
           dining: off
           family: fireplace
-      - at: "20:30"
-        name: children sent to bed (they don't sleep)
+      - at: "20:15"
+        name: children sent to bed early (they don't sleep)
         rooms:
           bed_center: lamp
-      - at: "21:00"
-        name: children's lights out, mostly
+      - at: "20:45"
+        name: children's lights out, grandmother reads them one more story
         fade: 10
         rooms:
           bed_center: nightlight
-      - at: "21:30"
-        name: grandmother reads them one more story
-        rooms:
           bed_left: {look: candle, bri: 140}
-      - at: "22:15"
+          chimney: {look: fireplace, bri: 70}
+      - at: "21:15"
         name: grandmother to bed
-        rooms:
-          bed_left: off
-      - at: "23:00"
-        name: parents fill the stockings by lamplight
         fade: 6
         rooms:
-          family: lamp
-      - at: "23:45"
-        name: everyone pretends to be asleep
+          bed_left: off
+      - at: "21:30"
+        name: parents bank the fire and go up
         fade: 15
         rooms:
-          family: {look: fireplace, bri: 60}
+          family: off
+          chimney: {look: fireplace, bri: 45}   # embers
+          bed_right: lamp
+      - at: "22:00"
+        name: parents asleep, the fire is out
+        fade: 10
+        rooms:
+          bed_right: off
+          chimney: off
+      - at: "23:30"
+        name: the hush, only the little lamp in the tower
+        fade: 20
+        rooms:
           bed_center: off
-          turret: {look: lamp, bri: 80}
-      # Santa's sweep passes at midnight (village.yaml season.santa); every window flashes, then this resumes.
-      - at: "24:05"
-        name: the children peek
+          turret: {look: lamp, bri: 60}
+      # Village story part 6, "The big brick house": 12:01:15 to 12:02:05 AM.
+      - at: "24:01:15"
+        name: Santa sees the lamp in the tower
+        santa: true
         fade: 2
         rooms:
-          bed_center: lamp
-      - at: "24:15"
-        name: back to bed before they're caught
+          turret: {look: lamp, bri: 255}
+          chimney: {look: santa_gold, bri: 255}   # the chimney answers the lamp
+      - at: "24:01:22"
+        name: down the chimney, his bag opens
+        santa: true
+        fade: 1.5
+        rooms:
+          family: santa_red
+          chimney: {look: santa_gold, bri: 120}
+      - at: "24:01:28"
+        name: he fills every stocking, and Grandmother's too
+        santa: true
+        fade: 5
+        rooms:
+          family: santa_gold
+      - at: "24:01:38"
+        name: up the chimney
+        santa: true
         fade: 3
         rooms:
-          bed_center: off
-      - at: "25:00"
-        name: fire out, house asleep
-        fade: 20
-        rooms:
           family: off
-      - at: "25:30"
-        name: the watcher finally sleeps
-        fade: 20
+          chimney: {look: bright, bri: 255}       # the flare as he leaves
+      - at: "24:01:43"
+        name: gone
+        santa: true
+        fade: 3
         rooms:
-          turret: off
+          chimney: off
+          turret: {look: lamp, bri: 60}
+      - at: "24:01:52"
+        name: the children heard something, they peek
+        fade: 0.5
+        rooms:
+          bed_center: lamp
+      - at: "24:02:00"
+        name: missed him, back to bed before Mom and Dad find out
+        fade: 1
+        rooms:
+          bed_center: off
+      # Village story part 12, "Goodnight": every building in a soft glow that stays until morning.
+      - at: "24:05:05"
+        name: goodnight, a soft Christmas glow
+        fade: 15
+        rooms:
+          family: dim
+          bed_center: nightlight
+          turret: {look: lamp, bri: 60}
 
   "12-25":
     name: Christmas Day
@@ -233,12 +294,13 @@ dates:
         rooms:
           bed_center: bright
       - at: "06:10"
-        name: everyone down to the tree
+        name: everyone down to the tree, a morning fire
         fade: 4
         rooms:
           bed_center: off
           family: bright
           turret: lamp
+          chimney: {look: fireplace, bri: 90}
       - at: "08:00"
         name: Christmas breakfast
         rooms:
@@ -267,6 +329,7 @@ dates:
         rooms:
           dining: off
           family: fireplace
+          chimney: {look: fireplace, bri: 90}
       - at: "20:30"
         name: tired children to bed
         rooms:
@@ -284,6 +347,7 @@ dates:
         fade: 15
         rooms:
           family: off
+          chimney: {look: fireplace, bri: 45}   # embers
           bed_right: lamp
       - at: "23:00"
         name: everyone asleep
@@ -292,6 +356,7 @@ dates:
           bed_right: off
           bed_center: off
           turret: off
+          chimney: off
 
   "12-31":
     name: New Year's Eve
@@ -333,11 +398,12 @@ dates:
           family: {look: fireplace, bri: 255}
           dining: dim
           turret: {look: lamp, bri: 255}
+          chimney: {look: fireplace, bri: 110}   # a big fire, but still not Santa-bright
       - at: "24:00"
         name: Happy New Year! every window blazes
         fade: 0
         rooms:
-          all: bright
+          all: bright                 # rooms only: `all` never lights the chimney
       - at: "24:02"
         name: back to the party
         fade: 6
@@ -359,6 +425,7 @@ dates:
         fade: 15
         rooms:
           family: off
+          chimney: {look: fireplace, bri: 45}   # embers
           bed_right: lamp
       - at: "25:15"
         name: everyone asleep
@@ -370,3 +437,4 @@ dates:
         fade: 20
         rooms:
           turret: off
+          chimney: off
