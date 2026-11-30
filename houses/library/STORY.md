@@ -8,6 +8,10 @@ The season runs from Nov 25 to Jan 6 (`village.yaml` `season:`). One story repea
 Thursday), a later one on weekend nights (Friday and Saturday), and Christmas Eve, Christmas Day and New Year's
 Eve have their own.
 
+**Still to come:** Colton is building the lights one building at a time. When he gets to the library he will
+bring better photos, measurements and the lighting specs, and the rooms and pixel counts below get finalized
+then. Until then they are placeholders proposed from one photo.
+
 ## What it looks like
 
 Maroon brick building with four white columns, grey steps and "Library" in gold letters. A gold quill feather
