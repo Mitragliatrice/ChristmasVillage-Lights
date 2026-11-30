@@ -8,7 +8,7 @@ season onto the board (preview any night with
 
 The season runs from Nov 25 to Jan 6 (`village.yaml` `season:`). One story repeats on weeknights (Sunday to
 Thursday), a busier one on Friday and Saturday nights, and Christmas Eve, Christmas Day and New Year's Eve have
-their own. The whole season uses 46 of the board's 64 timers with hourly catch-up.
+their own. The whole season uses 47 of the board's 64 timers with hourly catch-up.
 
 ## What it looks like
 
@@ -93,8 +93,11 @@ Amos's hand on the church steps.
 | 9:30 PM | A candle to bed | Upstairs candle |
 | 10:00 PM | Asleep. The stove is let go cold for Santa | Upstairs and chimney dark |
 | 10:30 PM | Hattie puts out the window lamp, the one night of the year she does. Santa doesn't need help finding the mail | Building completely dark, ten minutes before the hush |
-| 12:00 AM | **Santa's visit** (see below) | Quick glow, red and green twinkle, chimney flare |
-| 12:10 AM | He was here | Store and post office in a soft glow for the rest of the night |
+| 12:03:49 AM | **Santa is in the post office**, checking for letters he missed | Store glows soft gold; post office and chimney red |
+| 12:03:53 to 12:03:59 AM | The twinkle. "Nope. Got them all." | Post office and chimney flick green, red, green |
+| 12:04:02 AM | Up the chimney | Windows dark, the chimney flares bright |
+| 12:04:05 AM | Gone | Building dark |
+| 12:05:05 AM | Goodnight | Store and post office in a soft glow until morning |
 
 ## Christmas Day
 
@@ -139,8 +142,7 @@ A short day. They try to stay awake, and come down to the shop door at midnight.
   they find the door in the dark.
 - **Christmas dinner** is at the Whitlocks' (the Victorian's Christmas Day has guests arriving at 4:00 PM).
 - **New Year's midnight** fires at the same minute as the Victorian's.
-- **The chimney** follows the village rule: no scene takes it above a moderate flicker. Scenes that light
-  every window name the rooms instead of using `all`, so the chimney is never swept up to full.
+- **The chimney** follows the village rule: a faint stove flicker all month, bright only in Santa's scenes.
 
 ## Santa's visit (agreed, keep these)
 
@@ -163,10 +165,13 @@ moderate all month (a faint fire glow when a fire is lit) and goes really bright
 
 - Stays open late on Christmas Eve for last-minute shoppers, like the toy shoppe, then closes before the hush.
 
-**Proposed with this draft (not agreed, for when the visit is built):**
+**As scripted in `story.yaml` (scenes marked `santa: true`, built on the shared rules from PR #17):**
 
-- The twinkle happens in `post_office`, where the letters were, with the `store` glowing softly beside it.
-- Santa leaves a thank-you note for Amos in the mail slot; Amos finds it on Christmas morning.
+- The store's slot is 12:03:49 to 12:04:05 AM, right after the school (12:03:25) and the library (12:03:38).
+- The red and green twinkle is in `post_office`, where the letters were, with `store` glowing soft gold beside
+  it. The chimney twinkles red and green with it, then flares as he leaves.
+- Proposed, not agreed: Santa leaves a thank-you note for Amos in the mail slot; Amos finds it on Christmas
+  morning.
 - The building is fully dark from 10:30 PM, so it sits inside the hush (10:40 PM at the church).
 
 If this building's story changes any of this, change its part in `VILLAGE_STORY.md` and the bedtime story too.

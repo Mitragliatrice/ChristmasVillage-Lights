@@ -3,9 +3,8 @@
 # DRAFT 1 (2026-11-30), not yet agreed with Colton: see "Open questions" in STORY.md.
 # Segment names match village.yaml (placeholder pixel counts). See houses/_template/story.yaml for the format.
 #
-# Chimney rule (VILLAGE_STORY.md): the chimney pixel stays low all month (a faint stove glow) and is only
-# bright during Santa's visit. No scene here may take `chimney` above a moderate level, and scenes that
-# light "everything" list the rooms instead of using `all`.
+# Chimney rule (VILLAGE_STORY.md, enforced by scripts/story.py): the chimney pixel stays low all month
+# (a faint stove glow, 45 to 70 here) and is only bright in the `santa: true` scenes on Christmas Eve.
 
 house: general-store
 
@@ -187,10 +186,55 @@ dates:
         fade: 20
         rooms:
           store: off
-      # Santa's visit happens at midnight (VILLAGE_STORY.md; today still the sweep in village.yaml season.santa).
-      - at: "24:10"
-        name: he was here, a soft Christmas glow for the rest of the night
-        fade: 20
+      # Village story part 9, the store's share of the quick stops: 12:03:49 to 12:04:05 AM
+      # (school 12:03:25, library 12:03:38, then here). A quick glow, a red and green twinkle where the
+      # letters were, and a red and green flare up the chimney.
+      - at: "24:03:49"
+        name: Santa is in the post office, checking for letters he missed
+        santa: true
+        fade: 1
+        rooms:
+          store: {look: santa_gold, bri: 110}       # the quick glow; soft, only the toy shoppe goes bright
+          post_office: santa_red
+          chimney: {look: santa_red, bri: 255}
+      - at: "24:03:53"
+        name: twinkle, green
+        santa: true
+        fade: 0.5
+        rooms:
+          post_office: {look: santa_red, color: [0, 255, 20, 0]}
+          chimney: {look: santa_red, bri: 255, color: [0, 255, 20, 0]}
+      - at: "24:03:56"
+        name: twinkle, red
+        santa: true
+        fade: 0.5
+        rooms:
+          post_office: santa_red
+          chimney: {look: santa_red, bri: 255}
+      - at: "24:03:59"
+        name: nope, got them all (and a thank-you note left in the mail slot)
+        santa: true
+        fade: 0.5
+        rooms:
+          post_office: {look: santa_red, color: [0, 255, 20, 0]}
+          chimney: {look: santa_red, bri: 255, color: [0, 255, 20, 0]}
+      - at: "24:04:02"
+        name: up the chimney
+        santa: true
+        fade: 1
+        rooms:
+          store: off
+          post_office: off
+          chimney: {look: bright, bri: 255}         # the flare as he leaves
+      - at: "24:04:05"
+        name: gone                                  # not a santa scene: master brightness goes back to normal
+        fade: 2
+        rooms:
+          chimney: off
+      # Village story part 12, "Goodnight": every building in a soft glow that stays until morning.
+      - at: "24:05:05"
+        name: goodnight, a soft Christmas glow
+        fade: 15
         rooms:
           store: dim
           post_office: {look: dim, bri: 60}
