@@ -129,7 +129,7 @@ weekend:
     rooms:
       kitchen: warm
   - at: "21:00"
-    name: the stove goes cold
+    name: the stove is banked for the night
     fade: 10
     rooms:
       kitchen: off
@@ -180,7 +180,7 @@ dates:
           parlor: candle
           kitchen: dim
       - at: "20:30"
-        name: Nell lets the kitchen stove go stone cold, on purpose
+        name: Nell banks the stove and checks the gingerbread on the mantel one more time
         fade: 15
         rooms:
           kitchen: off
@@ -207,7 +207,7 @@ dates:
         rooms:
           chimney_kitchen: {look: bright, bri: 255}
       - at: "24:00:42"
-        name: not that one (the stove is cold this year, no harm done)
+        name: not that one (he smells the gingerbread from the other chimney)
         santa: true
         fade: 0.5
         rooms:
