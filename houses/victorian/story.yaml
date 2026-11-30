@@ -1,9 +1,14 @@
 # Timed scenes for STORY.md. Loaded onto the board for the season by: python scripts/season.py victorian
 # Preview: python scripts/show.py story victorian --dry-run [--date 12-24]
-# DRAFT for discussion (2026-11-28). Segment names match village.yaml / BUILD.md.
+# Agreed with Colton 2026-11-29 (the Whitlock family). Segment names match village.yaml / BUILD.md.
 # See houses/_template/story.yaml for the format.
 
 house: victorian
+
+# When no story is playing (just powered up, daytime, outside the season): the children's nightlight,
+# one pixel in the center gable window.
+idle:
+  bed_center: nightlight
 
 # Weeknights (Sun-Thu) of the season, except the dates below.
 nightly:
@@ -19,7 +24,7 @@ nightly:
       family: warm
 
   - at: "17:45"
-    name: Christmas Eve supper
+    name: supper
     fade: 6
     rooms:
       dining: candle
@@ -75,8 +80,8 @@ nightly:
       bed_center: off
       turret: {look: lamp, bri: 60}
 
-  - at: "25:00"
-    name: the watcher falls asleep
+  - at: "24:00"
+    name: the watcher falls asleep (a school night)
     fade: 20
     rooms:
       turret: off

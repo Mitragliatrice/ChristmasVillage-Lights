@@ -1,9 +1,9 @@
 # The Victorian: story
 
-**Draft for discussion (2026-11-28).** Nothing here is decided yet: names, who sleeps where, and the timing
-are all placeholders to react to. `story.yaml` is the same story as timed scenes, and
+**Agreed with Colton 2026-11-29.** `story.yaml` is the same story as timed scenes, and
 `python scripts/season.py victorian` loads the whole December season onto the board (preview any night with
-`python scripts/show.py story victorian --dry-run --date 12-24`).
+`python scripts/show.py story victorian --dry-run --date 12-24`). Brightness and colors are still guesses
+until the first-house bench test.
 
 The season runs from Nov 25 to Jan 6 (`village.yaml` `season:`). One story repeats on weeknights (Sunday to
 Thursday), a later one on weekend nights (Friday and Saturday), and Christmas Eve, Christmas Day and New Year's
@@ -11,10 +11,10 @@ Eve have their own.
 
 ## Who lives here
 
-A big family on Christmas Eve, three generations under one roof:
+The Whitlock family, three generations under one roof:
 
-- **The parents.**
-- **The children** (two or three), too excited to sleep.
+- **The parents**, the last ones up.
+- **The children** (two or three), in the center room with a nightlight.
 - **Grandmother**, who reads by candlelight before bed.
 - **The watcher**: the eldest child, who has claimed the turret to keep a lamp in the window for Santa.
 
@@ -28,7 +28,7 @@ upstairs bedrooms are baffled from each other, with a floor shelf between the fl
 | `family` (ground left) | 0-4 | Family room with the fireplace | Front bay and door; pixel 0 (on the left wing) lights the left six-pane window. Open plan with the dining room (no baffle downstairs): when one is lit the other glows a little, which reads as real open-plan light. |
 | `dining` (ground right) | 5-7 | Dining room / sunroom | Same open space as the family room. Only shows through the right-side bay. The front-row pixels sit behind the solid front panels as room fill; the wing pixel aims out the side bay. Seen from the side, so a strong candle look reads better than a dim one. |
 | `bed_right` (upstairs right gable) | 8-10 | Parents' room | Front right gable; glows out the right-side gable window. |
-| `bed_center` (center gable) | 11-12 | Children's room | Center front window, the most visible: the nightlight lives here. |
+| `bed_center` (center gable) | 11-12 | Children's room | Center front window, the most visible. The nightlight lives here: one pixel (11) at a moderate level, because a whole room at minimum brightness dims in visible steps. It is also what the house shows when no story is playing. |
 | `bed_left` (upstairs left gable) | 13-14 | Grandmother's room | Candle look. |
 | `turret` (back-left) | 15-16 | The watcher's lookout | One pixel per level (15 lower, 16 upper). First lit at dusk, last out at night. |
 
@@ -38,7 +38,7 @@ upstairs bedrooms are baffled from each other, with a floor shelf between the fl
 |---|---|---|
 | Sunset | Dusk. The watcher lights the turret lamp | Turret only, low warm lamp |
 | 5:30 PM | Everyone home | Family room warm |
-| 5:45 PM | Christmas Eve supper | Dining room candle flicker, family room dims |
+| 5:45 PM | Supper | Dining room candle flicker, family room dims |
 | 6:45 PM | Supper's over, fire lit | Dining dark, family room fireplace flicker |
 | 7:30 PM | Children go up for a story | Children's room lamp |
 | 8:00 PM | Children's lights out | Children's room drops to a nightlight, fire burns lower |
@@ -47,7 +47,7 @@ upstairs bedrooms are baffled from each other, with a floor shelf between the fl
 | 10:00 PM | Parents bank the fire and go up | Family room fades out slowly, parents' room lamp |
 | 10:30 PM | Parents asleep | Parents' room dark |
 | 11:00 PM | Only the turret watch is left | Nightlight off, turret lamp low |
-| 1:00 AM | The watcher falls asleep | Turret fades out |
+| 12:00 AM | The watcher falls asleep (it's a school night) | Turret fades out |
 
 ## Weekend nights (Friday and Saturday)
 
@@ -133,15 +133,24 @@ New Year's scene too, the whole village lights up at once.
 
 - The turret lamp is the first light in the village at dusk and the last one out: the Victorian "opens" and
   "closes" the evening.
-- The Santa sweep should look like it's answering the turret's lamp.
+- The Santa sweep should look like it's answering the turret's lamp. For now Santa is the simple village
+  sweep at midnight on Dec 24 (`village.yaml` `season.santa`). Colton wants Santa's visit designed as a whole
+  coordinated village event (2026-11-29); when that is settled, the Christmas Eve scenes around midnight here
+  change to fit it.
 
-## Open questions
+## Decisions (Colton, 2026-11-29)
 
-1. Is this a family on Christmas Eve, or something else (an inn, a boarding house, a doctor's home)?
-   Do they have a name?
-2. Who sleeps in which bedroom? Is the turret a person's lookout, a study, a sewing room?
-3. ~~Real time or a compressed loop?~~ Decided 2026-11-28: real times of day all season, run by the board itself.
-4. ~~Same story every night?~~ Decided: a weeknight story and a weekend story, plus Christmas Eve and Christmas Day.
-5. Is the Christmas Eve / Christmas Day version above right? (Morning lights on Christmas Day, the children
-   peeking after Santa.) New Year's Eve is a new draft too.
-6. Season dates: Nov 25 to Jan 6 in `village.yaml`. Change to when the village actually goes up and comes down.
+1. **Who lives here:** the Whitlock family, three generations.
+2. **Who sleeps where:** parents in the right bedroom (two windows, last ones up), children in the center
+   (the most visible window, where they peek on Christmas Eve), grandmother on the left with her candle. The
+   turret is the eldest child's lookout.
+3. **Lights out:** on weeknights the last bedroom goes dark at 10:30 PM and the turret at midnight. Weekends
+   and the special nights run to 1:30 AM.
+4. **Dusk:** the turret lamp at actual sunset, everyone home at 5:30 PM (sunset in Eagle Mountain is 5:02 to
+   5:17 PM over the season).
+5. **Special nights:** Christmas Eve, Christmas Day and New Year's Eve as written above. Santa's visit itself
+   is being designed village-wide (see "Ties to the rest of the village").
+6. **Season:** Nov 25 to Jan 6 (Twelfth Night).
+7. **When no story is playing** (just powered up, daytime, lost): the children's one-pixel nightlight.
+8. Real times of day all season, run by the board itself. Ordinary nights have plain "supper"; only Dec 24 is
+   Christmas Eve.

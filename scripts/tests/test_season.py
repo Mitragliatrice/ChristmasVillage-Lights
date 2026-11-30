@@ -82,13 +82,16 @@ def test_a_rebooted_board_rejoins_the_story_at_the_next_catch_up():
     pl = c.presets[str(_fired(c, s, dt.datetime(2026, 12, 9, 21, 0)))]
     snapshot = c.presets[str(pl["playlist"]["ps"][0])]
     by_room = {house.segments[seg["id"]].name: seg for seg in snapshot["seg"]}
-    assert by_room["bed_left"]["on"] and by_room["bed_center"]["bri"] == 18 and not by_room["dining"]["on"]
+    assert by_room["bed_left"]["on"] and by_room["bed_center"]["bri"] == 80 and not by_room["dining"]["on"]
+    assert (by_room["bed_center"]["grp"], by_room["bed_center"]["spc"]) == (1, 1)   # one pixel of the two
+    assert (by_room["bed_left"]["grp"], by_room["bed_left"]["spc"]) == (1, 0)       # other looks fill the room
     assert snapshot["on"] is True and snapshot["bri"] == house.default_bri
     assert pl["playlist"]["dur"][0] == 15 * 600          # next scene is 9:15 PM
-    assert sum(pl["playlist"]["dur"]) == 4 * 60 * 600    # and it plays on to the 1 AM end
+    assert sum(pl["playlist"]["dur"]) == 3 * 60 * 600    # and it plays on to the midnight end
     # after midnight the timer belongs to the next calendar day, and to the next weekday
     after = [t for t in c.timers if t["hour"] == 0 and t["dow"] != 127][0]
-    assert after["start"] == {"mon": 11, "day": 26} and after["dow"] == 0b0011111   # Tue-Fri + Mon mornings
+    # (weeknights end at midnight, so the only catch-ups after midnight are the weekend story's)
+    assert after["start"] == {"mon": 11, "day": 26} and after["dow"] == 0b1100000   # Sat + Sun mornings
 
 
 def test_catch_up_spacing_widens_until_the_timers_fit(monkeypatch):
@@ -143,7 +146,9 @@ def test_boot_preset_is_the_idle_look_not_every_room_on(tmp_path):
     house = _vic()
     boot = _compiled().presets[str(wled.BOOT_PRESET_ID)]
     lit = [seg["n"] for seg in boot["seg"] if seg["on"]]
-    assert lit == ["family"] and boot["seg"][0]["bri"] == 18      # the weeknight ends dark: one nightlight
+    night = next(seg for seg in boot["seg"] if seg["on"])
+    # story.yaml `idle:`: the children's nightlight, one pixel of the center gable's two
+    assert lit == ["bed_center"] and (night["bri"], night["grp"], night["spc"]) == (80, 1, 1)
     assert [(seg["start"], seg["stop"]) for seg in boot["seg"]] == [(x.start, x.stop) for x in house.segments]
     assert boot["on"] is True
     p = tmp_path / "story.yaml"

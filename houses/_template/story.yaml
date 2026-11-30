@@ -9,7 +9,7 @@
 #          automatically on its night.
 #
 # idle:    optional, rooms -> looks shown when no story is playing (after a power-up, in the daytime).
-#          Default: how a weeknight ends, or one dim nightlight if that is a dark house.
+#          Default: how a weeknight ends, or a one-pixel nightlight if that is a dark house.
 #
 # at:    story clock, HH:MM. Past midnight keep counting ("24:30" = 12:30 AM). Scenes must be in order.
 #        A night's first scene can be `sunset` (or sunset+10, sunset-15 in minutes): the board works out

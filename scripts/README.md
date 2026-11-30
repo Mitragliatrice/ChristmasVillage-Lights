@@ -57,7 +57,7 @@ and Santa's sweep (`village.yaml` `season.santa`) is added to Christmas Eve.
   someone changed in the app, is back in its story at the next one. `auto` uses the closest spacing that fits
   WLED's 64 timers per board; `season.py --dry-run` shows the spacing and the timer count.
 - **Idle look.** When no story is playing (just powered up, daytime, outside the season) a house shows its
-  idle look: `idle:` in story.yaml, else how a weeknight ends, else one dim nightlight. It is boot preset 1.
+  idle look: `idle:` in story.yaml, else how a weeknight ends, else a one-pixel nightlight. It is boot preset 1.
 - **A copy somewhere else.** `village.local.yaml` (gitignored, next to village.yaml) overrides anything under
   `season:` for that copy: `season: {timezone: US-CST, city: Chicago, latitude: 41.9, longitude: -87.6}`.
 
