@@ -170,8 +170,8 @@ Santa's bag was half empty when he went in. Look how bright it's getting. And no
 every kid in the world.
 
 **9. School, library, general store.** Then quick as anything. The school: new chalk for the teacher. The
-library: one new book. There is always exactly one new book on Christmas morning, and nobody knows who put it
-there.
+library: one new book. The librarian leaves a space on the shelf, just one book wide. She says it's for
+dusting. There is always exactly one new book on Christmas morning, and nobody knows who put it there.
 
 And the general store, which is also the post office. That's where the village kids mailed their letters.
 Santa checks that he didn't miss any. Nope. Got them all.

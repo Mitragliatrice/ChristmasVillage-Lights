@@ -1,48 +1,336 @@
-# Timed scenes for this house's STORY.md.
-# Loaded onto the board for the season: python scripts/season.py <slug>
-# Preview without lights:            python scripts/show.py story <slug> --dry-run [--date 12-24]
-#
-# nightly: the scenes for every night of the season (village.yaml season.start..end)
-# weekend: optional, replaces nightly on weekend nights (village.yaml season.weekend_nights, default Fri + Sat)
-# dates:   MM-DD -> {name, scenes} replacing the nightly scenes that night (Christmas Eve, Christmas Day).
-#          A night belongs to the date it starts on. Santa's sweep (village.yaml season.santa) is added
-#          automatically on its night.
-#
-# idle:    optional, rooms -> looks shown when no story is playing (after a power-up, in the daytime).
-#          Default: how a weeknight ends, or a one-pixel nightlight if that is a dark house.
-#
-# at:    story clock, HH:MM. Past midnight keep counting ("24:30" = 12:30 AM). Scenes must be in order.
-#        A night's first scene can be `sunset` (or sunset+10, sunset-15 in minutes): the board works out
-#        the real sunset for its location (village.yaml season.latitude/longitude). Every other scene is a
-#        clock time, so bedtimes stay put while dusk moves through the season.
-# rooms: WLED segment name from village.yaml (or "all") -> a look, or {look: ..., bri: 0-255, color: [r,g,b,w]}
-#        Rooms a scene doesn't mention keep doing what they were doing.
-# fade:  seconds to fade into the scene (default 4)
-#
-# Looks (scripts/story.py): off, warm, dim, nightlight, lamp, candle, fireplace, moonlight, bright
+# Timed scenes for STORY.md. Loaded onto the board for the season by: python scripts/season.py library
+# Preview: python scripts/show.py story library --dry-run [--date 12-24 | --date weekend]
+# Agreed with Colton 2026-11-30: Miss Pennyfeather the librarian. Segment names match village.yaml, where the
+# library's pixels are still placeholders proposed from a photo. See houses/_template/story.yaml for the format.
 
-# PLACEHOLDER: this is the template story, not this building's story. Write STORY.md with Colton first,
-# then replace these scenes. Santa's part is in STORY.md "Santa's visit" and ../../VILLAGE_STORY.md.
 house: library
+
+# When no story is playing (just powered up, daytime, outside the season): the lamp over the door, turned low.
+idle:
+  desk: nightlight
+
+# Weeknights (Sun-Thu) of the season, except the dates below. The library is open until 7.
 nightly:
   - at: sunset
-    name: dusk
+    name: lamplighting, the library is still open
+    fade: 8
     rooms:
-      all: warm
-  - at: "22:00"
-    name: lights out
+      desk: lamp
+      reading: warm
+      children: dim
+
+  - at: "17:30"
+    name: story hour in the children's corner
     rooms:
-      all: off
+      children: bright
+
+  - at: "18:15"
+    name: story hour is over, the children go home
+    fade: 8
+    rooms:
+      children: dim
+
+  - at: "19:00"
+    name: closing time, she shelves the picture books
+    fade: 6
+    rooms:
+      reading: dim
+      children: lamp
+
+  - at: "19:20"
+    name: then the reading room, turning lamps down behind her
+    fade: 6
+    rooms:
+      children: off
+      reading: lamp
+
+  - at: "19:40"
+    name: only the desk, stamping the day's cards
+    fade: 6
+    rooms:
+      reading: off
+
+  - at: "20:00"
+    name: she goes upstairs and leaves the door lamp low
+    fade: 8
+    rooms:
+      desk: nightlight
+      upstairs: lamp
+
+  - at: "21:00"
+    name: reading in bed by candle
+    fade: 8
+    rooms:
+      upstairs: {look: candle, bri: 160}
+
+  - at: "22:30"
+    name: just one more chapter
+    fade: 10
+    rooms:
+      upstairs: {look: candle, bri: 90}
+
+  - at: "23:15"
+    name: the book slides off the quilt, she is asleep
+    fade: 15
+    rooms:
+      upstairs: off
+
+  - at: "23:30"
+    name: the door lamp burns out, the library is dark
+    fade: 20
+    rooms:
+      desk: off
+
+# Friday and Saturday nights: the Book Society meets and the library stays open until 9:30.
+weekend:
+  - at: sunset
+    name: lamplighting, the library is still open
+    fade: 8
+    rooms:
+      desk: lamp
+      reading: warm
+      children: dim
+  - at: "17:30"
+    name: a long story hour, two chapters tonight
+    rooms:
+      children: bright
+  - at: "18:45"
+    name: the children go home
+    fade: 8
+    rooms:
+      children: dim
+  - at: "19:00"
+    name: the Book Society arrives
+    fade: 6
+    rooms:
+      reading: bright
+      children: off
+  - at: "21:00"
+    name: they argue about the ending
+    fade: 8
+    rooms:
+      reading: lamp
+  - at: "21:30"
+    name: closing time, she shelves the picture books
+    fade: 6
+    rooms:
+      reading: dim
+      children: lamp
+  - at: "21:50"
+    name: then the reading room, and the Society's teacups
+    fade: 6
+    rooms:
+      children: off
+      reading: lamp
+  - at: "22:10"
+    name: she goes upstairs and leaves the door lamp low
+    fade: 8
+    rooms:
+      reading: off
+      desk: nightlight
+      upstairs: lamp
+  - at: "23:00"
+    name: reading in bed, no work tomorrow
+    fade: 8
+    rooms:
+      upstairs: {look: candle, bri: 160}
+  - at: "24:30"
+    name: just one more chapter
+    fade: 10
+    rooms:
+      upstairs: {look: candle, bri: 90}
+  - at: "25:00"
+    name: asleep at last, the library is dark
+    fade: 20
+    rooms:
+      upstairs: off
+      desk: off
 
 dates:
   "12-24":
     name: Christmas Eve
     scenes:
+      # The library closed at 4 and Miss Pennyfeather is at the church (VILLAGE_STORY.md: houses dim during
+      # the service). The service is 5:30 to 6:30 PM (proposed in houses/church/STORY.md), so she is home by 6:45.
       - at: sunset
-        name: dusk
+        name: closed early, only the door lamp while she is at church
+        fade: 8
         rooms:
-          all: warm
-      - at: "24:30"
-        name: lights out after Santa
+          desk: {look: lamp, bri: 90}
+      - at: "18:45"
+        name: home from the service
+        fade: 6
+        rooms:
+          upstairs: lamp
+      - at: "19:45"
+        name: she makes the gap on the children's shelf, one book wide
+        fade: 6
+        rooms:
+          children: lamp
+          desk: lamp
+      - at: "20:15"
+        name: lamps out downstairs, up to bed early
+        fade: 10
+        rooms:
+          children: off
+          desk: nightlight
+          upstairs: {look: candle, bri: 140}
+      - at: "21:15"
+        name: no extra chapter tonight
+        fade: 15
+        rooms:
+          upstairs: off
+      - at: "22:00"
+        name: the door lamp goes out, dark for the hush
+        fade: 20
+        rooms:
+          desk: off
+      # Village story part 9, "School, library, general store": 12:03:25 to 12:04:05 AM, three quick glows in
+      # a row. The library is the middle one. Scenes marked `santa: true` are Santa at this building.
+      - at: "24:03:38"
+        name: Santa is inside, his bag opens in the children's corner
+        santa: true
+        fade: 1.5
+        rooms:
+          children: santa_red
+      - at: "24:03:43"
+        name: one new book goes into the gap on the shelf
+        santa: true
+        fade: 3
+        rooms:
+          children: santa_gold
+          desk: {look: santa_gold, bri: 120}
+      - at: "24:03:49"
+        name: gone
+        santa: true
+        fade: 3
+        rooms:
+          children: off
+          desk: off
+      # Part 12, "Goodnight": every building settles into a soft Christmas glow that stays all night.
+      - at: "24:05:05"
+        name: a soft glow where the new book is, until morning
+        fade: 20
+        rooms:
+          children: nightlight
+
+  "12-25":
+    name: Christmas Day
+    scenes:
+      - at: "07:00"
+        name: Miss Pennyfeather wakes
+        rooms:
+          upstairs: lamp
+      - at: "07:10"
+        name: she comes down and finds the new book
+        fade: 2
+        rooms:
+          children: bright
+          desk: lamp
+      - at: "07:30"
+        name: she reads it first, in the best chair
+        fade: 8
+        rooms:
+          children: dim
+          reading: lamp
+          upstairs: off
+      - at: "09:30"
+        name: daylight
+        fade: 30
         rooms:
           all: off
+      - at: "16:00"
+        name: the door is unlocked for one hour, come and see which book it is
+        fade: 6
+        rooms:
+          children: bright
+          desk: lamp
+          reading: dim
+      - at: "17:15"
+        name: she locks up and goes to Christmas dinner at the Whitlocks'
+        fade: 10
+        rooms:
+          children: off
+          reading: off
+          desk: nightlight
+      - at: "20:00"
+        name: home again
+        rooms:
+          upstairs: lamp
+      - at: "20:30"
+        name: in bed with the new book
+        fade: 8
+        rooms:
+          upstairs: {look: candle, bri: 160}
+      - at: "22:30"
+        name: asleep, the library is dark
+        fade: 20
+        rooms:
+          upstairs: off
+          desk: off
+
+  "12-31":
+    name: New Year's Eve
+    scenes:
+      - at: sunset
+        name: lamplighting
+        fade: 8
+        rooms:
+          desk: lamp
+          reading: warm
+          children: dim
+      - at: "17:30"
+        name: the last story hour of the year
+        rooms:
+          children: bright
+      - at: "18:30"
+        name: a quiet evening before the Read-In
+        fade: 8
+        rooms:
+          children: dim
+          reading: lamp
+      - at: "20:00"
+        name: the Read-In begins, everyone brings the book they never finished
+        fade: 6
+        rooms:
+          reading: bright
+          children: lamp
+          upstairs: dim
+      - at: "22:00"
+        name: the little ones fall asleep on the cushions
+        fade: 15
+        rooms:
+          children: dim
+      - at: "23:55"
+        name: everyone turns to the last page
+        fade: 20
+        rooms:
+          reading: lamp
+          upstairs: off
+      - at: "24:00"
+        name: Happy New Year! every window blazes
+        fade: 0
+        rooms:
+          all: bright
+      - at: "24:02"
+        name: they close their books
+        fade: 6
+        rooms:
+          reading: warm
+          children: dim
+          desk: lamp
+          upstairs: off
+      - at: "24:30"
+        name: everyone goes home, the shelving can wait
+        fade: 10
+        rooms:
+          reading: off
+          children: off
+          desk: nightlight
+          upstairs: lamp
+      - at: "25:00"
+        name: one page of something new, then asleep
+        fade: 20
+        rooms:
+          upstairs: off
+          desk: off
