@@ -25,7 +25,7 @@ upstairs bedrooms are baffled from each other, with a floor shelf between the fl
 
 | Room (segment) | Pixels | Whose / what it is | Notes for lighting |
 |---|---|---|---|
-| `family` (ground left) | 0-4 | Family room with the fireplace | Front bay and door; pixel 4 (on the left wing) lights the left six-pane window. Open plan with the dining room (no baffle downstairs): when one is lit the other glows a little, which reads as real open-plan light. |
+| `family` (ground left) | 0-4 | Family room with the fireplace | Front bay and door; pixel 0 (on the left wing) lights the left six-pane window. Open plan with the dining room (no baffle downstairs): when one is lit the other glows a little, which reads as real open-plan light. |
 | `dining` (ground right) | 5-7 | Dining room / sunroom | Same open space as the family room. Only shows through the right-side bay. The front-row pixels sit behind the solid front panels as room fill; the wing pixel aims out the side bay. Seen from the side, so a strong candle look reads better than a dim one. |
 | `bed_right` (upstairs right gable) | 8-10 | Parents' room | Front right gable; glows out the right-side gable window. |
 | `bed_center` (center gable) | 11-12 | Children's room | Center front window, the most visible: the nightlight lives here. |
