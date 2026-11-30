@@ -1,14 +1,13 @@
 # The school: story
 
-**Draft 1 (2026-11-30), merged with Colton's go-ahead. The questions at the bottom are still open, and what they ask about is a placeholder until he answers.** Colton is building the lights one building at a time. When he gets to the school there will be better photos, measurements and the lighting specs, and the zones, pixel counts and this story get finalized then. `story.yaml` is the same
+**Agreed with Colton 2026-11-30** (he took every suggested answer; see "Decisions" at the bottom). Colton is building the lights one building at a time. When he gets to the school there will be better photos, measurements and the lighting specs, and the zones and pixel counts get finalized then. `story.yaml` is the same
 story as timed scenes, and `python scripts/season.py school` loads the whole December season onto the board
 (preview any night with `python scripts/show.py story school --dry-run --date 12-23`). Brightness and colors
-are guesses until the first-house bench test. Only the "Santa's visit" section was agreed before this draft
-(Colton, 2026-11-29).
+are guesses until the first-house bench test.
 
 The season runs from Nov 25 to Jan 6 (`village.yaml` `season:`). One story repeats on weeknights (Sunday to
 Thursday), another on weekend nights (Friday and Saturday), and the last day of school, Christmas Eve,
-Christmas Day and New Year's Eve have their own.
+Christmas Day, the Christmas break and New Year's Eve have their own.
 
 ## What it looks like
 
@@ -114,12 +113,17 @@ ready.
 
 The midnight scene fires at the same minute as the Victorian's and the church's.
 
-## Christmas break (Dec 26 to Jan 6): not built yet
+## Christmas break (Dec 26 to Jan 6)
 
-School should be out. The story format has no way to give a run of dates its own story without spending the
-board's timers on every date, so **for now these nights replay the weeknight and weekend stories** (question
-1). What it should be, once the season tool can take a date range: each evening at 6:00 Miss Bell stops in for
-twenty minutes to feed the stove so the ink doesn't freeze, and the school is dark by 7:00.
+School is out. One story covers the whole run of dates (New Year's Eve, in the middle of it, has its own
+night above).
+
+| Story time | Scene | What the windows show |
+|---|---|---|
+| Sunset + 5 min | School is out for the holiday | Dark |
+| 6:00 PM | Miss Bell stops in to feed the stove so the ink doesn't freeze | Her lantern (one pixel at the desk end) and the stove |
+| 6:20 PM | She goes home | Only the stove, lower |
+| 6:55 PM | Embers out, the schoolhouse sleeps | Dark |
 
 ## Ties to the rest of the village
 
@@ -148,7 +152,7 @@ kids. This building's own story must not contradict these, and should build on t
 
 - Dark on Christmas Eve: school is out.
 
-**How this story builds on it (proposed, questions 4 and 5):**
+**How this story builds on it (agreed 2026-11-30):**
 
 - The teacher has a name, Miss Bell, and she finds the chalk on Christmas Day.
 - The school has no chimney, so Santa comes down the bell rope. The quick glow becomes: the cupola lights as
@@ -173,28 +177,19 @@ If this building's story changes any of this, change its part in `VILLAGE_STORY.
 
 ## The board
 
-`python scripts/season.py school --dry-run` (2026-11-30): 54 of 64 timers with hourly catch-up, 91 presets.
-The Christmas break as a date range would take about 9 more timers.
+`python scripts/season.py school --dry-run` (2026-11-30): 63 of 64 timers with hourly catch-up, 100 presets.
+That is nearly all of them: another special date here would push catch-up out to every 90 minutes.
 
-## Open questions for Colton (suggested answers in bold)
+## Decisions (Colton, 2026-11-30)
 
-1. **Christmas break.** Should the school go quiet from Dec 26 to Jan 6 (a twenty-minute visit to feed the
-   stove, then dark)? That needs a small addition to the season tool so a run of dates can share one story.
-   **Suggested: yes, as a follow-up.** Until then those nights replay the term-time stories.
-2. **The zones.** Eight pixels: four for the classroom, two for the desk end, one stove, one up the cupola.
-   **Suggested: yes, and confirm when the school is measured.** Things to check on the ceramic: does the other
-   long wall have three windows too, is there a window in the back wall, and is the cupola open to the inside
-   so a light can shine up it?
-3. **A light in the bell cupola**, treated like a chimney light (low when the bell rings, bright only for
-   Santa). **Suggested: yes, if the cupola is open to the inside.** If it is not, drop the `chimney_bell` zone and the
-   story still works.
-4. **The teacher's name: Miss Bell.** **Suggested: keep it.** The kids will remember it.
-5. **Santa comes down the bell rope**, and the line for the bedtime story above. **Suggested: yes.**
-6. **Lit before the turret?** Rehearsal would look longer if the lamps came on 30 minutes before sunset, but
-   then the school, not the Victorian's turret, would be the first light in the village.
-   **Suggested: keep the turret first.**
-7. **Moonlight.** After Miss Bell goes home the empty room shows a faint blue until 10:30 PM (11:30 on
-   weekends). **Suggested: keep it, and judge it on the real house.** The other choice is plain dark from
-   7:30 PM.
-8. **Christmas morning.** The soft glow after Santa stays on, faintly, until Miss Bell arrives at dusk.
-   Turning it off at 8 AM costs about ten timers. **Suggested: leave it.**
+1. **Christmas break:** quiet from Dec 26 to Jan 6. Miss Bell feeds the stove at 6:00 PM, dark by 7:00.
+2. **Zones:** eight pixels (classroom 4, desk end 2, stove 1, cupola 1) for now. To confirm when the school is
+   built: does the other long wall have three windows too, is there a window in the back wall, and is the
+   cupola open to the inside?
+3. **A light in the bell cupola,** treated as a chimney light, if the cupola is open to the inside. If it is
+   not, drop the `chimney_bell` zone and the story still works.
+4. **The teacher is Miss Bell.**
+5. **Santa comes down the bell rope,** and the bedtime story says so.
+6. **The turret stays the first light in the village:** the school lights five minutes after sunset, not before.
+7. **Moonlight** in the empty room after Miss Bell goes home, to be judged on the real building.
+8. **Christmas morning:** the soft glow after Santa stays on, faintly, until Miss Bell arrives at dusk.

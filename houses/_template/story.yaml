@@ -5,6 +5,8 @@
 # nightly: the scenes for every night of the season (village.yaml season.start..end)
 # weekend: optional, replaces nightly on weekend nights (village.yaml season.weekend_nights, default Fri + Sat)
 # dates:   MM-DD -> {name, scenes} replacing the nightly scenes that night (Christmas Eve, Christmas Day).
+#          "MM-DD..MM-DD" gives a run of dates one story (it may wrap past New Year, and a single date
+#          inside the run keeps its own night). A run costs the board's timers once, not once per date.
 #          A night belongs to the date it starts on. Santa's sweep (village.yaml season.santa) is added
 #          automatically on its night, unless that night has scenes marked `santa: true`.
 #

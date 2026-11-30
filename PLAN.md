@@ -200,7 +200,9 @@ Decided in the planning conversation on 2026-11-27. Each item says what we chose
   sets every room to where the story is and plays on, so a rebooted or fiddled-with board rejoins within the
   hour. Regular nights use season-long timers; special dates are listed after them and win on their date
   (WLED applies the last matching timer in a minute), which keeps the Victorian at 60 timers with hourly
-  catch-up. **Idle look (2026-11-28, Colton):** boot preset 1 is a dim nightlight (the story's `idle:`, else
+  catch-up. **Runs of dates (2026-11-30, for the school's Christmas break):** a `dates` key like
+  `"12-26..01-06"` gives a run of dates one story, compiled as one set of timers over the run (listed before
+  single dates, so a single date inside the run still wins on its night). **Idle look (2026-11-28, Colton):** boot preset 1 is a dim nightlight (the story's `idle:`, else
   how a weeknight ends), not every room on. **Nightlight look (2026-11-29, Colton):** one pixel of the room at a
   moderate level (segment spacing), not the whole room at minimum, because very dim levels step visibly. **Other locations:** a copy of the village overrides time zone
   and location in a gitignored `village.local.yaml`.
@@ -236,7 +238,7 @@ Decided in the planning conversation on 2026-11-27. Each item says what we chose
   buildings exist as placeholders in `houses/` and `village.yaml`). Colton's village: three houses (Victorian, blue house, cottage), school,
   church, general store / post office, library, toy shoppe, train station, farm, town tree. The story gets
   fleshed out as each building's own story is written. **Chimney lights (Colton, 2026-11-30; the ceramic chimneys are hollow):** one pixel shining up each chimney, shielded
-  from the rooms, as a shared lib part. Same rule as the tree: low or moderate all month, really bright only
+  from the rooms, as a shared lib part. The school has no chimney, so its open bell cupola gets the light (`chimney_bell`) under the same rule, and Santa comes down the bell rope (Colton, 2026-11-30). Same rule as the tree: low or moderate all month, really bright only
   during Santa's visit, so the bright moments mean something. **In the scripts (2026-11-30):** a chimney light is
   a WLED segment whose name starts with `chimney`, wired last in the chain. `story.py` refuses a chimney above
   120 of 255 outside a scene marked `santa: true`, and `all` never lights one. Until the shared visit is built,

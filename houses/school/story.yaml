@@ -1,6 +1,6 @@
 # Timed scenes for STORY.md. Loaded onto the board for the season by: python scripts/season.py school
 # Preview: python scripts/show.py story school --dry-run [--date 12-23]
-# DRAFT 1 (2026-11-30), waiting on Colton's answers to the questions in STORY.md. Segment names match
+# Agreed with Colton 2026-11-30 (Miss Bell's school). Segment names match
 # village.yaml; the pixel counts there are proposed from a photo, not measured.
 # See houses/_template/story.yaml for the format.
 #
@@ -236,6 +236,33 @@ dates:
         fade: 10
         rooms:
           all: off
+
+  # Christmas break: school is out. One story for the whole run of dates (New Year's Eve, inside the run,
+  # keeps its own night). Each evening Miss Bell stops in to feed the stove so the ink doesn't freeze.
+  "12-26..01-06":
+    name: Christmas break
+    scenes:
+      - at: sunset+5
+        name: school is out for the holiday, the room is dark
+        rooms:
+          all: off
+      - at: "18:00"
+        name: Miss Bell stops in to feed the stove
+        fade: 6
+        rooms:
+          desk: nightlight              # her lantern, one pixel
+          stove: fireplace
+      - at: "18:20"
+        name: she goes home, the stove keeps the ink from freezing
+        fade: 10
+        rooms:
+          desk: off
+          stove: {look: fireplace, bri: 90}
+      - at: "18:55"
+        name: embers out, the schoolhouse sleeps
+        fade: 30
+        rooms:
+          stove: off
 
   "12-31":
     name: New Year's Eve

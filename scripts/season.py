@@ -104,7 +104,7 @@ def nights_with_santa(story: storylib.Story, season: dict, year: int | None = No
     if date and date not in nights:
         year = year or season_year()
         d = dt.date(year if int(date[:2]) >= 7 else year + 1, int(date[:2]), int(date[3:]))
-        base = story.night_for(None, weekend=is_weekend(d, season))
+        base = story.night_for(date, weekend=is_weekend(d, season))
         nights[date] = storylib.Night(date, f"{base.name} + Santa", base.scenes)
     return nights
 
@@ -200,7 +200,7 @@ def _compile(house, story, season, fx_ids, year, every: int) -> Compiled:
 
     # Which night runs on each date of the season (real weekdays for this season's year).
     dates = season_dates(season["start"], season["end"], year)
-    out.calendar = [(d, nights.get(mmdd(d)) or story.night_for(None, weekend=is_weekend(d, season)))
+    out.calendar = [(d, nights.get(mmdd(d)) or story.night_for(mmdd(d), weekend=is_weekend(d, season)))
                     for d in dates]
     for (d, night), (_, nxt) in zip(out.calendar, out.calendar[1:]):
         if night.end - DAY > nxt.start:
@@ -242,7 +242,9 @@ def _compile(house, story, season, fx_ids, year, every: int) -> Compiled:
 
     # One preset per scene, plus Santa's flash. `events` = (story minutes, preset id, transition).
     regular = [n.key for n in story.regular_nights()]
-    order = regular + sorted(k for k in nights if k not in regular)
+    # Runs of dates ("12-26..01-06") before single dates: a single date inside a run has to win on its night,
+    # and WLED applies the later timer.
+    order = regular + sorted((k for k in nights if k not in regular), key=lambda k: (".." not in k, k))
     events: dict[str, list[tuple[float, int, int]]] = {}
     for key in order:
         night = nights[key]
@@ -361,16 +363,26 @@ def _compile(house, story, season, fx_ids, year, every: int) -> Compiled:
                 base_trigs.append(trig)
         out.playlists[key] = own_preset(key, [t for t in triggers(key) if t[0] == "clock"][0]) \
             if any(t[0] == "clock" for t in triggers(key)) else events[key][0][1]
+    # A run of dates is one set of timers over its first to last date (a single date inside it comes later
+    # in the list and answers the run's timers too, so it wins on its own night).
+    run_trigs: dict[str, list[tuple[str, int]]] = {}
     for key in [k for k in order if k not in regular]:
         if key not in nights_dates:
             continue  # a special date outside the season
-        d = nights_dates[key][0]
+        d, last = nights_dates[key][0], nights_dates[key][-1]
         own = triggers(key)
-        for trig in own + [t for t in base_trigs if t not in own]:
+        answer = list(base_trigs)
+        if ".." in key:
+            run_trigs[key] = own
+        else:
+            around = story.range_for(key)
+            answer += run_trigs.get(around.key, []) if around else []
+        for trig in own + [t for i, t in enumerate(answer) if t not in own and t not in answer[:i]]:
             preset = own_preset(key, trig)
             if preset is None:  # a regular night's sunset timer, on a date whose own story has no sunset scene
+                # (for a run of dates: worked out for its first date; sunset moves a few minutes over a run)
                 preset = resume(key, sunset_on(d) + trig[1]) if loc else wled.BOOT_PRESET_ID
-            timer(trig, preset, d, d, all_days)
+            timer(trig, preset, d, last, all_days)
         clock = [t for t in own if t[0] == "clock"]
         out.playlists[key] = own_preset(key, clock[0]) if clock else events[key][0][1]
 
@@ -381,6 +393,8 @@ def _compile(house, story, season, fx_ids, year, every: int) -> Compiled:
     runs: list[list] = []
     for d, night in out.calendar:
         if night.key in regular and runs and runs[-1][2] is None:
+            runs[-1][1] = d
+        elif ".." in night.key and runs and runs[-1][2] is night:
             runs[-1][1] = d
         else:
             runs.append([d, d, None if night.key in regular else night])
