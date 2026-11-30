@@ -95,7 +95,7 @@ village's service runs 5:30 to 6:30 PM (set by the church's story).
 | 8:30 PM | June asleep. Ben ties the bow on the cradle | Nursery nightlight, attic lamp |
 | 9:00 PM | The cradle is carried down and set by the tree | Attic dark, parlor steady lamp |
 | 9:15 PM | Early to bed: "there goes the blue house" | Parlor and hall fade out. Only the nightlight and chimney embers |
-| 11:30 PM | The hush | Nightlight and embers out. Not a light in the house |
+| 10:40 PM | The hush | Nightlight and embers out. Not a light in the house |
 | 12:02:05 AM | **Santa**, quick as a wink down the chimney | Chimney flashes bright |
 | 12:02:08 AM | His bag opens in the parlor | Parlor red, chimney gold |
 | 12:02:13 AM | Tiptoe to the front door, he leaves something there | Parlor gold, hall gold |
@@ -145,7 +145,7 @@ New parents trying to stay up until midnight.
 - **The church:** the house is down to its hall lamp during the Christmas Eve service.
 - **Bedtime order on Christmas Eve:** the cottage goes dark first, then the blue house at 9:15 PM. The
   cottage's story needs to go dark before that.
-- **The hush:** from 11:30 PM on Christmas Eve the house is completely dark, the nightlight too.
+- **The hush:** from 10:40 PM (the village hush, set by the church) on Christmas Eve the house is completely dark, the nightlight too.
 - **New Year's midnight** fires at the same minute as the Victorian's.
 
 ## Santa's visit (agreed, keep these)
