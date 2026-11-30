@@ -1,6 +1,6 @@
 # Timed scenes for STORY.md. Loaded onto the board for the season by: python scripts/season.py cottage
 # Preview: python scripts/show.py story cottage --dry-run [--date 12-24 | --date weekend]
-# DRAFT 1 (2026-11-30): Amos and Clara Birdwell, the village baker and her woodcarver husband.
+# DRAFT 1 (2026-11-30): Walter and Nell Birdwell, the village baker and her woodcarver husband.
 # Rooms and pixel counts are proposed from a photo and are placeholders until the cottage is measured.
 # See houses/_template/story.yaml for the format.
 #
@@ -9,7 +9,7 @@
 
 house: cottage
 
-# When no story is playing (just powered up, daytime, outside the season): the small lamp Clara leaves in
+# When no story is playing (just powered up, daytime, outside the season): the small lamp Nell leaves in
 # the kitchen window, one pixel.
 idle:
   kitchen: nightlight
@@ -17,14 +17,14 @@ idle:
 # Weeknights (Sun-Thu) of the season, except the dates below. Early to bed, and up before dawn to bake.
 nightly:
   - at: sunset
-    name: dusk, Clara starts supper
+    name: dusk, Nell starts supper
     fade: 8
     rooms:
       kitchen: warm
       chimney_kitchen: {look: fireplace, bri: 60}
 
   - at: "17:30"
-    name: Amos brings in wood and lights the parlor fire
+    name: Walter brings in wood and lights the parlor fire
     fade: 8
     rooms:
       parlor: {look: fireplace, bri: 170}
@@ -52,7 +52,7 @@ nightly:
       chimney_parlor: {look: fireplace, bri: 75}
 
   - at: "20:15"
-    name: Clara checks the dough and turns down the kitchen lamp
+    name: Nell checks the dough and turns down the kitchen lamp
     fade: 10
     rooms:
       kitchen: off
@@ -74,7 +74,7 @@ nightly:
 
   # The cottage is the first house up in the village.
   - at: "29:00"
-    name: Clara lights the stove (5 AM)
+    name: Nell lights the stove (5 AM)
     fade: 6
     rooms:
       kitchen: lamp
@@ -88,13 +88,13 @@ nightly:
       chimney_kitchen: {look: fireplace, bri: 90}
 
   - at: "29:55"
-    name: bread's out, Clara carries it to the general store
+    name: bread's out, Nell carries it to the general store
     fade: 20
     rooms:
       kitchen: off
       chimney_kitchen: off
 
-# Friday and Saturday nights (village.yaml season.weekend_nights): Clara baked double in the afternoon,
+# Friday and Saturday nights (village.yaml season.weekend_nights): Nell baked double in the afternoon,
 # so they stay up for checkers and pie, and nobody gets up at 5.
 weekend:
   - at: sunset
@@ -104,7 +104,7 @@ weekend:
       kitchen: warm
       chimney_kitchen: {look: fireplace, bri: 85}
   - at: "17:30"
-    name: Amos lights the parlor fire
+    name: Walter lights the parlor fire
     fade: 8
     rooms:
       parlor: {look: fireplace, bri: 170}
@@ -150,7 +150,7 @@ weekend:
 
 dates:
   # Fits VILLAGE_STORY.md: church first (houses dim), walk home, early bed, dark for the hush.
-  # ASSUMED: the service runs about 6 to 7 PM (the village story has not set the time yet).
+  # The service runs 5:30 to 6:30 PM (proposed in houses/church/STORY.md); the bell calls at sunset.
   "12-24":
     name: Christmas Eve
     scenes:
@@ -160,27 +160,27 @@ dates:
         rooms:
           kitchen: bright
           chimney_kitchen: {look: fireplace, bri: 90}
-      - at: "17:40"
+      - at: "17:20"
         name: off to church, one lamp left in the kitchen window
         fade: 10
         rooms:
           kitchen: nightlight
           chimney_kitchen: {look: fireplace, bri: 35}
-      - at: "19:15"
-        name: home through the snow, Amos lights the parlor fire
+      - at: "18:45"
+        name: home through the snow, Walter lights the parlor fire
         fade: 8
         rooms:
           parlor: {look: fireplace, bri: 190}
           chimney_parlor: {look: fireplace, bri: 75}
           kitchen: warm
-      - at: "19:45"
+      - at: "19:15"
         name: gingerbread on the parlor mantel and a candle in the window
         fade: 6
         rooms:
           parlor: candle
           kitchen: dim
       - at: "20:30"
-        name: Clara lets the kitchen stove go stone cold, on purpose
+        name: Nell lets the kitchen stove go stone cold, on purpose
         fade: 15
         rooms:
           kitchen: off
@@ -209,7 +209,7 @@ dates:
     name: Christmas Day
     scenes:
       - at: "06:30"
-        name: Clara is up, cinnamon rolls instead of bread
+        name: Nell is up, cinnamon rolls instead of bread
         fade: 6
         rooms:
           parlor: off
@@ -242,7 +242,7 @@ dates:
           kitchen: {look: candle, bri: 255}
           parlor: dim
       - at: "19:00"
-        name: Amos tells stories by the fire
+        name: Walter tells stories by the fire
         fade: 8
         rooms:
           parlor: fireplace
@@ -274,7 +274,7 @@ dates:
           kitchen: warm
           chimney_kitchen: {look: fireplace, bri: 70}
       - at: "17:30"
-        name: Amos lights the parlor fire
+        name: Walter lights the parlor fire
         fade: 8
         rooms:
           parlor: {look: fireplace, bri: 170}
@@ -312,7 +312,7 @@ dates:
           parlor: bright
           kitchen: bright
       - at: "24:02"
-        name: Clara bangs a pot on the step
+        name: Nell bangs a pot on the step
         fade: 3
         rooms:
           parlor: warm
