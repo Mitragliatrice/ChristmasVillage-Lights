@@ -5,7 +5,7 @@
 # See houses/_template/story.yaml for the format.
 #
 # Chimney lights (chimney_parlor, chimney_kitchen) follow the village rule: a faint fire glow only while
-# that fire is lit, never above bri 90 here. They go bright only in Santa's visit, which is not in this file.
+# that fire is lit, never above bri 90 here. They go bright only in the `santa: true` scenes on Christmas Eve.
 
 house: cottage
 
@@ -197,9 +197,55 @@ dates:
         rooms:
           parlor: off
           chimney_parlor: off
-      # Dark through the hush. Santa's visit runs at midnight (stop 2; see STORY.md "Santa's visit").
-      - at: "24:10"
-        name: a soft Christmas glow for the rest of the night
+      # Dark through the hush. Santa's visit: the cottage is stop 2, 12:00:35 to 12:01:15 AM in the midnight
+      # timetable (VILLAGE_STORY.md). `santa: true` scenes run at full master brightness and are the only
+      # ones where a chimney may go bright.
+      - at: "24:00:38"
+        name: Santa picks the wrong chimney. Again
+        santa: true
+        fade: 0.5
+        rooms:
+          chimney_kitchen: {look: bright, bri: 255}
+      - at: "24:00:42"
+        name: not that one (the stove is cold this year, no harm done)
+        santa: true
+        fade: 0.5
+        rooms:
+          chimney_kitchen: off
+      - at: "24:00:47"
+        name: the right chimney, the glow up high
+        santa: true
+        fade: 2
+        rooms:
+          chimney_parlor: {look: santa_gold, bri: 255}
+      - at: "24:00:52"
+        name: down into the parlor, his bag opens
+        santa: true
+        fade: 1.5
+        rooms:
+          parlor: santa_red
+          chimney_parlor: {look: santa_gold, bri: 120}
+      - at: "24:00:58"
+        name: he finds the gingerbread on the mantel
+        santa: true
+        fade: 5
+        rooms:
+          parlor: santa_gold
+      - at: "24:01:06"
+        name: up the chimney
+        santa: true
+        fade: 3
+        rooms:
+          parlor: off
+          chimney_parlor: {look: bright, bri: 255}   # the flare as he leaves
+      - at: "24:01:11"
+        name: and he's gone                         # not a santa scene: master brightness goes back to normal
+        fade: 3
+        rooms:
+          chimney_parlor: off
+      # Village story part 12, "Goodnight": every building in a soft glow that stays until morning.
+      - at: "24:05:05"
+        name: goodnight, a soft Christmas glow
         fade: 20
         rooms:
           parlor: {look: fireplace, bri: 60}

@@ -47,7 +47,8 @@ There is no bedroom segment: the bedroom is at the back, and back windows don't 
 shows as the parlor fire burning down and going out.
 
 **Chimney rule.** On every night in `story.yaml` a chimney only flickers while its fire is lit, and never
-above 90 of 255 (most of the time 35 to 75). The chimneys go bright only in Santa's visit.
+above 90 of 255 (most of the time 35 to 75). The chimneys go bright only in Santa's visit (the scripts cap a
+chimney at 120 outside scenes marked `santa: true`).
 
 ## Weeknights (Sunday to Thursday)
 
@@ -96,8 +97,8 @@ Fits the village's Christmas Eve in `VILLAGE_STORY.md`. The service runs 5:30 to
 | 8:30 PM | Nell lets the stove go stone cold, on purpose | Kitchen and its chimney dark |
 | 8:45 PM | Candle out, the fire burns down | Parlor low firelight |
 | 9:00 PM | "There goes the cottage" | House dark, first in the village, and dark through the hush |
-| 12:00 AM | **Santa's visit** (below) | Wrong chimney, right chimney, parlor red and gold |
-| 12:10 AM | A soft Christmas glow for the rest of the night | Parlor low firelight, parlor chimney faint |
+| 12:00:35 AM | **Santa's visit** (below), 40 seconds | Wrong chimney, right chimney, parlor red and gold |
+| 12:05:05 AM | Goodnight: a soft Christmas glow for the rest of the night | Parlor low firelight, parlor chimney faint |
 
 ## Christmas Day
 
@@ -161,19 +162,22 @@ moderate all month (a faint fire glow when a fire is lit) and goes really bright
 
 If this building's story changes any of this, change its part in `VILLAGE_STORY.md` and the bedtime story too.
 
-### Proposed cue detail for the cottage's part (draft, about 40 s)
+### The cottage's 40 seconds (in `story.yaml`, Christmas Eve)
 
-For whoever builds the visit. It only adds detail to what is agreed above.
+The cottage's slot in the midnight timetable (`VILLAGE_STORY.md`) is 12:00:35 to 12:01:15 AM. These scenes are
+marked `santa: true`: the board runs at full brightness for them, and they are the only scenes where a chimney
+goes bright.
 
-| About | Lights | In the story |
+| Time | Lights | In the story |
 |---|---|---|
-| 0 s | Cottage dark | "First house: the little cottage with the green door." |
-| 6 s | `chimney_kitchen` snaps to full | He picks the wrong one. Again. |
-| 9 s | `chimney_kitchen` out, quickly. The kitchen window stays dark | The stove is cold this year, so no harm done |
-| 13 s | `chimney_parlor` rises to full | "The glow up high" |
-| 17 s | `chimney_parlor` drops to low, `parlor` turns red and gold with a slow shimmer | "See the room glow? That's the magic from his bag." |
-| 30 s | `parlor` fades out | He takes the gingerbread |
-| 33 s | `chimney_parlor` flares to full, then out | "And he's gone." |
+| 12:00:35 | Cottage dark | "First house: the little cottage with the green door." |
+| 12:00:38 | `chimney_kitchen` snaps to full | He picks the wrong one. Again. |
+| 12:00:42 | `chimney_kitchen` out. The kitchen window stays dark | The stove is cold this year, so no harm done |
+| 12:00:47 | `chimney_parlor` rises to full gold | "The glow up high" |
+| 12:00:52 | `parlor` turns red, `chimney_parlor` drops back | "See the room glow? That's the magic from his bag." |
+| 12:00:58 | `parlor` turns slowly to gold | He finds the gingerbread |
+| 12:01:06 | `parlor` fades out, `chimney_parlor` flares white | Up the chimney |
+| 12:01:11 | `chimney_parlor` out, cottage dark | "And he's gone." |
 
 ## Ideas, not decided
 
@@ -201,4 +205,3 @@ Colton's answer to all seven draft questions was to follow the suggested answers
 
 - The photo shows only the front. If measuring the cottage finds a window on an end wall or the back, it
   joins the room on that side.
-- The Santa cue table above becomes timed scenes once the shared Santa timetable is in the scripts.
