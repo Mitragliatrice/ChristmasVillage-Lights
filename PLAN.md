@@ -215,8 +215,16 @@ Decided in the planning conversation on 2026-11-27. Each item says what we chose
   (the real one), and on demand as a told story. The on-demand story is started from a phone and **advances
   on a tap**, part by part; each part plays Colton's recorded voice, music and sound effects from the phone
   (to a Bluetooth speaker behind the tree) while the village acts it out. The story page is meant to be
-  served from a village board along with the village app; the audio is too big for a board's storage, so it
-  stays on the phone. There is no 9 PM run. The village sits in clusters under the tree, not along a
+  served from a village board along with the village app, and the whole event should be contained on the
+  boards so it works for other families. Voice: we write the script and Colton generates it with ElevenLabs
+  (his trained voice), one clip per part. **Each building carries its own chapter (agreed 2026-11-29):** a
+  board has 960 KB of file storage (WLED 16.0.1 `spiffs` partition) and serves files kept there, so each
+  building's board holds its own part's clip, shared parts and a music loop sit on the tree or church board,
+  and the page assembles the story from the buildings present; the phone plays the sound. Check on hardware:
+  free space after presets and how fast a board serves a clip. **Second phase:** a separate "village voice"
+  sound module (own amp and speaker, own firmware) that plays the same clips and month-long sounds without a
+  phone; the XIAO ESP32-C3 has Bluetooth LE only, so it cannot play to a Bluetooth speaker. There is no 9 PM
+  run. The village sits in clusters under the tree, not along a
   street, so the visit follows an ordered **route** of buildings, not the left-to-right `show.x`. The visit is
   defined once for the village as named beats with a default reaction for any building, and a building's
   story may override its part, so it works for any set of buildings. The **town tree** (ceramic, plastic
