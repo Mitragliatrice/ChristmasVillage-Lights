@@ -201,7 +201,8 @@ Decided in the planning conversation on 2026-11-27. Each item says what we chose
   hour. Regular nights use season-long timers; special dates are listed after them and win on their date
   (WLED applies the last matching timer in a minute), which keeps the Victorian at 60 timers with hourly
   catch-up. **Idle look (2026-11-28, Colton):** boot preset 1 is a dim nightlight (the story's `idle:`, else
-  how a weeknight ends), not every room on. **Other locations:** a copy of the village overrides time zone
+  how a weeknight ends), not every room on. **Nightlight look (2026-11-29, Colton):** one pixel of the room at a
+  moderate level (segment spacing), not the whole room at minimum, because very dim levels step visibly. **Other locations:** a copy of the village overrides time zone
   and location in a gitignored `village.local.yaml`.
   Stories never switch the board's master power off (WLED pauses playlists while it is off) and each night's
   first scene resets master brightness, so one odd night can't carry into the next. Turning a house off in the

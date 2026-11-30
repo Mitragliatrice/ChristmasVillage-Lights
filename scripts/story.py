@@ -39,7 +39,8 @@ LOOKS: dict[str, dict] = {
     "off": {"on": False},
     "warm": {"on": True, "bri": 255, "col": [0, 0, 0, 255], "fx": "Solid"},
     "dim": {"on": True, "bri": 90, "col": [0, 0, 0, 255], "fx": "Solid"},
-    "nightlight": {"on": True, "bri": 18, "col": [0, 0, 0, 255], "fx": "Solid"},
+    # One pixel at a moderate level, not the whole room at minimum: very dim levels step visibly on these LEDs.
+    "nightlight": {"on": True, "bri": 80, "col": [0, 0, 0, 255], "fx": "Solid", "_pixels": 1},
     "lamp": {"on": True, "bri": 200, "col": [60, 20, 0, 255], "fx": "Solid"},
     "candle": {"on": True, "bri": 220, "col": [255, 90, 0, 120], "fx": "Candle", "sx": 96, "ix": 224},
     "fireplace": {"on": True, "bri": 230, "col": [255, 60, 0, 60], "fx": "Fire Flicker", "sx": 110, "ix": 160},
@@ -235,7 +236,7 @@ def idle_rooms(house: vlib.House, story: Story) -> dict[str, dict]:
     """What the house shows when no story is playing: after a reboot, in the daytime, outside the season.
 
     story.yaml `idle:` if given. Otherwise how a weeknight ends (the overnight look), so a reboot in the
-    small hours changes nothing. If that is a completely dark house, one dim nightlight in the first room,
+    small hours changes nothing. If that is a completely dark house, a one-pixel nightlight in the first room,
     so a board that just powered up still shows it is alive.
     """
     seg_names = [s.name for s in house.segments] or [house.slug]
@@ -289,10 +290,16 @@ def scene_payload(house: vlib.House, scene: Scene, first: bool = False) -> dict:
     off here: rooms go dark by segment, because WLED pauses playlists while the light is off.
     """
     seg_names = [s.name for s in house.segments] or [house.slug]
+    seg_lens = [s.stop - s.start for s in house.segments] or [house.pixel_count]
     segs = [{"id": i, "on": False} for i, n in enumerate(seg_names) if first and n not in scene.rooms]
     for room, look in scene.rooms.items():
         seg = {"id": seg_names.index(room)}
         seg.update({k: v for k, v in look.items() if not k.startswith("_")})
+        if seg.get("on"):
+            # A look with `_pixels: n` lights only the room's first n pixels (WLED segment spacing: groups
+            # of n lit pixels with the rest of the room as the gap). Every other look lights the whole room.
+            n = min(int(look.get("_pixels") or 0), seg_lens[seg["id"]])
+            seg["grp"], seg["spc"] = (n, seg_lens[seg["id"]] - n) if n else (1, 0)
         if "col" in seg:
             # secondary color black: Candle blends between secondary and primary
             seg["col"] = [_color_for(house, seg["col"]), [0, 0, 0, 0]]
