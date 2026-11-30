@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 470" font-family="Helvetica, Arial, sans-serif">
+  <rect width="760" height="470" fill="#fbf8f2"/>
+  <text x="380" y="34" text-anchor="middle" font-size="22" font-weight="bold" fill="#333">The school: proposed light zones (looking down, roof off)</text>
+  <text x="380" y="58" text-anchor="middle" font-size="14" fill="#666">8 pixels in 4 zones. Proposed from the photo, not measured.</text>
+  <!-- walls -->
+  <rect x="150" y="110" width="420" height="230" fill="#fff" stroke="#b3202a" stroke-width="12"/>
+  <!-- porch -->
+  <rect x="570" y="185" width="50" height="80" fill="#fff" stroke="#999" stroke-width="3"/>
+  <text x="640" y="222" font-size="14" fill="#555">front door</text>
+  <text x="640" y="240" font-size="14" fill="#555">and porch</text>
+  <!-- zones -->
+  <rect x="160" y="120" width="130" height="210" fill="#f7c948" opacity=".35"/>
+  <rect x="290" y="120" width="270" height="210" fill="#f2a65a" opacity=".22"/>
+  <line x1="290" y1="120" x2="290" y2="330" stroke="#999" stroke-dasharray="6 5"/>
+  <!-- windows -->
+  <g fill="#9fd3f5" stroke="#333" stroke-width="1.5">
+    <rect x="195" y="102" width="50" height="16"/><rect x="330" y="102" width="50" height="16"/><rect x="465" y="102" width="50" height="16"/>
+    <rect x="195" y="332" width="50" height="16"/><rect x="330" y="332" width="50" height="16"/><rect x="465" y="332" width="50" height="16"/>
+  </g>
+  <!-- pixels -->
+  <g stroke="#333" stroke-width="1.5" font-size="13" font-weight="bold" text-anchor="middle">
+    <g fill="#f2a65a"><circle cx="490" cy="145" r="13"/><circle cx="355" cy="145" r="13"/><circle cx="355" cy="305" r="13"/><circle cx="490" cy="305" r="13"/></g>
+    <g fill="#f7c948"><circle cx="220" cy="145" r="13"/><circle cx="220" cy="305" r="13"/></g>
+    <circle cx="330" cy="225" r="13" fill="#e4572e"/>
+    <circle cx="470" cy="225" r="13" fill="#7cc6fe"/>
+    <g fill="#222" stroke="none"><text x="490" y="150">0</text><text x="355" y="150">1</text><text x="355" y="310">2</text><text x="490" y="310">3</text><text x="220" y="150">4</text><text x="220" y="310">5</text><text x="330" y="230">6</text><text x="470" y="230">7</text></g>
+  </g>
+  <rect x="440" y="195" width="60" height="60" fill="none" stroke="#b3202a" stroke-width="2" stroke-dasharray="5 4"/>
+  <text x="470" y="275" text-anchor="middle" font-size="13" fill="#b3202a">bell cupola above</text>
+  <text x="330" y="258" text-anchor="middle" font-size="13" fill="#a33">stove</text>
+  <text x="225" y="218" text-anchor="middle" font-size="15" font-weight="bold" fill="#7a5a00">desk</text>
+  <text x="225" y="236" text-anchor="middle" font-size="12" fill="#7a5a00">Miss Bell's end</text>
+  <text x="400" y="190" text-anchor="middle" font-size="15" font-weight="bold" fill="#8a4a10">class</text>
+  <text x="80" y="230" text-anchor="middle" font-size="14" fill="#555">back wall</text>
+  <text x="360" y="92" text-anchor="middle" font-size="13" fill="#555">right side wall, three windows (assumed to match the left)</text>
+  <text x="360" y="368" text-anchor="middle" font-size="13" fill="#555">left side wall, three windows (the side in the photo)</text>
+  <!-- legend -->
+  <g font-size="14" fill="#333">
+    <circle cx="60" cy="400" r="9" fill="#f2a65a" stroke="#333"/><text x="76" y="405">class, pixels 0-3: the pupils' benches, front and middle windows</text>
+    <circle cx="60" cy="425" r="9" fill="#f7c948" stroke="#333"/><text x="76" y="430">desk, pixels 4-5: the teacher's lamp, back pair of windows</text>
+    <circle cx="470" cy="400" r="9" fill="#e4572e" stroke="#333"/><text x="486" y="405">stove, pixel 6: fire glow, aimed low</text>
+    <circle cx="470" cy="425" r="9" fill="#7cc6fe" stroke="#333"/><text x="486" y="430">bell, pixel 7: shines up the cupola</text>
+  </g>
+  <text x="380" y="458" text-anchor="middle" font-size="12" fill="#777">Pixel numbers are WLED order, not the wiring route. The route is set when the school is measured.</text>
+</svg>

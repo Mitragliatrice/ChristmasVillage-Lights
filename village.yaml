@@ -116,12 +116,16 @@ houses:
     show: {x: 0.50}
   - slug: school               # The school
     hostname: village-school
+    extras: [bell]           # a light shining up the open bell cupola (the school has no chimney); not placed yet
     status: planned
     placeholder: true
-    pixel_count: 3           # PLACEHOLDER
+    pixel_count: 8           # PLACEHOLDER: proposed from the photo (houses/school/STORY.md "Rooms"), not measured
     abl_ma: 500
-    segments:
-      - {name: main, start: 0, stop: 3}
+    segments:                # one room, lit as zones; stop is exclusive
+      - {name: class, start: 0, stop: 4}   # the pupils' benches: front and middle windows, both sides
+      - {name: desk, start: 4, stop: 6}    # the teacher's end: the back pair of windows
+      - {name: stove, start: 6, stop: 7}   # the potbelly stove, one pixel low in the middle
+      - {name: chimney_bell, start: 7, stop: 8}   # up the bell cupola, wired last; a chimney light by name, so the chimney rules apply
     show: {x: 0.60}
   - slug: library               # The library
     hostname: village-library
