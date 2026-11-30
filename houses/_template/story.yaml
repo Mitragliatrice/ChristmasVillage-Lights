@@ -20,7 +20,9 @@
 #        Rooms a scene doesn't mention keep doing what they were doing.
 # fade:  seconds to fade into the scene (default 4)
 # santa: true on the scenes where Santa is at this building (times from VILLAGE_STORY.md "The midnight
-#        timetable"). Only these scenes may take a chimney light above 120.
+#        timetable"). They run at full master brightness (everything else all season runs at about a
+#        third), and rooms they don't mention keep looking as they were. Only these scenes may take a
+#        chimney light above 120. Leave it off the scene that returns the building to normal.
 #
 # Chimney lights: a segment named chimney (or chimney_left, ...) is a light up the chimney, not a room.
 #        Give it a faint glow while a fire is lit, e.g. chimney: {look: fireplace, bri: 90}. `all` skips it,

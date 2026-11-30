@@ -61,6 +61,11 @@ DEFAULT_FADE = 4.0
 # `all` never lights one (`all: off` does put it out).
 CHIMNEY_PREFIX = "chimney"
 CHIMNEY_MAX_BRI = 120
+# Stories run at the house's default_bri (about a third of full). `santa: true` scenes raise the board's
+# master brightness to this, so Santa's moments really are the brightest of the season. Rooms those scenes
+# don't mention are turned down by the same factor and stay looking as they were; the first scene after
+# Santa puts the master back.
+SANTA_MASTER_BRI = 255
 # Where an `at: sunset` scene sits on the story clock for previews and for ordering. On the board the
 # scene is started by a WLED sunset timer, at the real sunset for the board's location.
 SUNSET_NOMINAL = 16 * 60 + 30
@@ -292,14 +297,52 @@ def room_states(house: vlib.House, scenes: list[Scene], minutes: float) -> dict[
     return state
 
 
-def full_payload(house: vlib.House, rooms: dict[str, dict], fade: float = 1.0) -> dict:
+def full_payload(house: vlib.House, rooms: dict[str, dict], fade: float = 1.0, master: int | None = None) -> dict:
     """Payload that sets every room explicitly and puts master brightness back (used after Santa).
 
     Master stays ON even when every room is dark: WLED pauses a running playlist while the light is off
     (playlist.cpp: `if (bri == 0) return`), which would freeze the rest of the night's story.
     """
     sc = Scene("", 0, "", fade, rooms)
-    return dict(scene_payload(house, sc), on=True, bri=house.default_bri)
+    return dict(scene_payload(house, sc), on=True, bri=house.default_bri if master is None else master)
+
+
+def _turned_down(house: vlib.House, look: dict) -> dict:
+    """The same look as seen at default_bri, for while the master is at SANTA_MASTER_BRI."""
+    if not look.get("on"):
+        return look
+    return dict(look, bri=max(1, round(look.get("bri", 255) * house.default_bri / SANTA_MASTER_BRI)))
+
+
+def board_states(house: vlib.House, scenes: list[Scene], minutes: float = float("inf")) -> tuple[dict[str, dict], int]:
+    """What the board holds after all scenes up to `minutes`: every room's segment look, and master brightness.
+
+    Outside Santa's scenes that is room_states() at default_bri. During a run of `santa: true` scenes the
+    master is SANTA_MASTER_BRI: rooms those scenes set are as written, every other room is turned down to match.
+    """
+    state = room_states(house, scenes, minutes)
+    past = [sc for sc in scenes if sc.minutes <= minutes]
+    if not past or not past[-1].santa:
+        return state, house.default_bri
+    by_santa: set[str] = set()
+    for sc in reversed(past):
+        if not sc.santa:
+            break
+        by_santa.update(sc.rooms)
+    return {r: look if r in by_santa else _turned_down(house, look) for r, look in state.items()}, SANTA_MASTER_BRI
+
+
+def night_scene_payload(house: vlib.House, scenes: list[Scene], n: int) -> dict:
+    """scene_payload() for scene n of a night, with the master brightness changes around Santa's scenes."""
+    sc = scenes[n]
+    was_santa = n > 0 and scenes[n - 1].santa
+    if sc.santa == was_santa:
+        return scene_payload(house, sc, first=(n == 0))
+    # Entering or leaving Santa's scenes: also re-level every lit room the scene doesn't mention.
+    rooms, master = board_states(house, scenes[:n + 1])
+    others = {r: look for r, look in rooms.items() if look.get("on") and r not in sc.rooms}
+    both = Scene(sc.at, sc.minutes, sc.name, sc.fade, {**others, **{r: rooms[r] for r in sc.rooms}})
+    return dict(scene_payload(house, both, first=(n == 0)), on=True, bri=master)
 
 
 RGB_WARM = (255, 160, 60)  # what the warm-white chip is approximated by on RGB-only strips (the tree)
