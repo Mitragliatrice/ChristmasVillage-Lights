@@ -1,7 +1,6 @@
 # Timed scenes for STORY.md. Loaded onto the board for the season by: python scripts/season.py tree
 # Preview: python scripts/show.py story tree --dry-run [--date 12-24]
-# Draft 2026-11-30, waiting on Colton's answers (STORY.md "Open questions"). See houses/_template/story.yaml
-# for the format.
+# Agreed with Colton 2026-11-30. See houses/_template/story.yaml for the format.
 #
 # The tree is one light behind colored pegs, so the whole story is told with level and shimmer:
 #   watch light  one pixel, all night (also the idle look)

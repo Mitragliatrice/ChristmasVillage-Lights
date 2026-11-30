@@ -1,6 +1,6 @@
 # The town tree: story
 
-**Draft 2026-11-30, waiting on Colton's answers** (see "Open questions"). `story.yaml` is the same story as
+**Agreed with Colton 2026-11-30.** `story.yaml` is the same story as
 timed scenes, and `python scripts/season.py tree` loads the whole season onto the board (preview any night with
 `python scripts/show.py story tree --dry-run --date 12-24`). Levels are guesses until the tree is on the bench.
 When the story changes, change both files.
@@ -152,8 +152,8 @@ If this building's story changes any of this, change its part in `VILLAGE_STORY.
 
 - The tree turning itself up is the village's own legend (the rule of the tree, above), which is why
   "the tree only shines like that one night a year".
-- A line the bedtime story could gain in part 11 (not added to `VILLAGE_STORY.md` yet, Colton's call):
-  "Nobody turns it up. Not even Walt, and he's the one who looks after it. It just knows."
+- Part 11 of the bedtime story says so: "Nobody turns it up. Not even Walt, and he's the one who looks after
+  it. It just knows."
 
 **Not built yet:** the visit itself. Until it is, the old midnight sweep still flashes the tree for a second
 and a half at 12:00, and "full" is the tree segment at 100% under the board's normal master level. When the
@@ -166,15 +166,13 @@ part 11 really lands.
 - An Advent build: the tree a touch brighter each Sunday of December. It would need a small addition to
   `season.py` (date ranges inside a story), so it is left out for now.
 
-## Open questions
+## Decisions (Colton, 2026-11-30)
 
-1. The keepers: Walt and Ada Pruitt, the couple figurine beside the tree, who planted it and light it every
-   dusk. Keep, rename or replace?
-2. One bulb for every child in the village. Keep?
-3. The tree is never fully dark: a single small watch light overnight, which is also its lost/idle look. Or
-   should it go dark at bedtime like the houses?
-4. Ordinary nights top out at 55% and New Year's midnight at 70%. Low enough to keep Christmas Eve special?
-5. After the finale it stays at full through Christmas morning until 9:30 AM, then never again. Right, or
-   should it drop at dawn?
-6. Christmas Day evening is a soft shimmer at 60%. Or back to an ordinary night?
-7. Add the "nobody turns it up" line to the bedtime story?
+1. **The keepers:** Walt and Ada Pruitt, the couple figurine beside the tree. They planted it and light it
+   every dusk.
+2. **The bulbs:** one for every child in the village.
+3. **Never dark:** a single small watch light overnight, which is also the lost / idle look.
+4. **Levels:** ordinary nights top out at 55% and New Year's midnight at 70%. Tune on the bench.
+5. **Christmas morning:** the tree stays at full until 9:30 AM, so the children wake up to it, then never again.
+6. **Christmas Day evening:** a soft shimmer at 60%.
+7. **Bedtime story:** the "nobody turns it up" line is in part 11.
