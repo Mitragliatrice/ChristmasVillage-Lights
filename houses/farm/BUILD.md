@@ -15,7 +15,6 @@
 | 0-1 | Left front window (proposed) | `stalls` |
 | 2-3 | Right front window (proposed) | `coop` |
 | 4 | Up the silo to its window (proposed) | `silo` |
-| 5 | Up into the chimney, shielded, last in the chain (proposed) | `chimney` |
 
 Proposed from `photos/front.jpg` for the story (STORY.md "Rooms"). Not measured.
 

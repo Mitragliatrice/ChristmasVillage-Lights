@@ -12,8 +12,7 @@
 #   lantern   = stalls: lamp            the farmer's lantern hanging on its nail
 #   brooder   = coop: nightlight in a red-orange color: the lamp that keeps the chicks warm, one pixel
 #   owl       = silo: moonlight         moonlight in the silo window, the owl is up
-#   loft      = chimney: lamp, bri 110 at most. The chimney follows the chimney rule: low or moderate all month,
-#               bright only on Christmas Eve when Santa is at the farm.
+#   The barn has NO chimney light (Colton, 2026-11-30): the box on the roof is the roost and shows no light.
 
 house: farm
 
@@ -39,13 +38,12 @@ nightly:
   - at: "18:15"
     name: up the ladder to fork down hay
     rooms:
-      chimney: {look: lamp, bri: 110}
+      stalls: bright
 
   - at: "18:45"
     name: chores done, the farmer goes in to supper
     fade: 8
     rooms:
-      chimney: off
       stalls: dim
       coop: {look: nightlight, color: [255, 70, 0, 60]}
 
@@ -85,14 +83,12 @@ nightly:
     fade: 6
     rooms:
       stalls: warm
-      chimney: {look: lamp, bri: 110}
 
   - at: "29:55"
     name: milk cans carried down to the general store, alongside the bread
     fade: 15
     rooms:
       stalls: off
-      chimney: off
       coop: {look: nightlight, color: [255, 70, 0, 60]}
 
 # Friday and Saturday nights: sleigh rides for the village.
@@ -114,14 +110,12 @@ weekend:
     name: harnessing the horse, bells and blankets down from the loft
     rooms:
       stalls: bright
-      chimney: {look: lamp, bri: 110}
 
   - at: "18:30"
     name: the sleigh is out giving rides
     fade: 10
     rooms:
       stalls: dim
-      chimney: off
       coop: {look: nightlight, color: [255, 70, 0, 60]}
 
   - at: "19:30"
@@ -184,14 +178,12 @@ dates:
         name: fresh straw and extra oats for everybody
         rooms:
           stalls: bright
-          chimney: {look: lamp, bri: 110}
 
       - at: "17:15"
         name: the church bell has rung, the farmer leaves for the 5:30 service, one lantern left for the cows
         fade: 10
         rooms:
           stalls: {look: lamp, bri: 60}
-          chimney: off
           coop: {look: nightlight, color: [255, 70, 0, 60]}
 
       - at: "18:45"
@@ -199,13 +191,11 @@ dates:
         fade: 6
         rooms:
           stalls: warm
-          chimney: {look: lamp, bri: 110}
 
       - at: "19:10"
         name: hay set out by the barn doors, last rounds
         fade: 8
         rooms:
-          chimney: off
           stalls: {look: lamp, bri: 150}
 
       - at: "19:30"
@@ -232,11 +222,11 @@ dates:
       # Santa's stop, village story part 4, "The farm": 12:00:00 to 12:00:35 AM (VILLAGE_STORY.md timetable).
       # He lands on the roof and never goes inside, so there is no red and gold in the barn: only the animals.
       - at: "24:00:00"
-        name: Santa lands on the barn roof
+        name: Santa lands on the barn roof, the owl in the silo sees him first
         santa: true
         fade: 2
         rooms:
-          chimney: {look: santa_gold, bri: 255}
+          silo: {look: moonlight, bri: 255}   # no chimney on the barn: the owl sees him first
 
       - at: "24:00:07"
         name: the cows wake up
@@ -244,7 +234,7 @@ dates:
         fade: 3
         rooms:
           stalls: {look: candle, bri: 200}
-          chimney: {look: santa_gold, bri: 120}
+          silo: {look: moonlight, bri: 120}
 
       - at: "24:00:14"
         name: the rooster wants to crow
@@ -265,14 +255,16 @@ dates:
         santa: true
         fade: 1
         rooms:
-          chimney: {look: bright, bri: 255}   # the flare as he leaves
+          stalls: {look: bright, bri: 255}    # everybody at the windows as the sleigh lifts off
+          coop: {look: lamp, bri: 200, color: [255, 70, 0, 60]}
 
       - at: "24:00:31"
         name: gone, the animals settle       # not a santa scene: master brightness goes back to normal
         fade: 4
         rooms:
-          chimney: off
           stalls: {look: candle, bri: 120}
+          coop: {look: lamp, bri: 70, color: [255, 70, 0, 60]}
+          silo: off
 
       # Village story part 12, "Goodnight": the soft glow every building keeps for the rest of the night.
       - at: "24:05:05"
@@ -281,7 +273,6 @@ dates:
         rooms:
           stalls: {look: dim, bri: 70}
           coop: {look: nightlight, color: [255, 70, 0, 60]}
-          chimney: {look: lamp, bri: 60}
 
   "12-25":
     name: Christmas Day
@@ -299,14 +290,12 @@ dates:
         fade: 6
         rooms:
           stalls: bright
-          chimney: {look: lamp, bri: 110}
 
       - at: "07:00"
         name: chores done, the farmer goes in to his own Christmas
         fade: 10
         rooms:
           stalls: dim
-          chimney: off
 
       - at: "07:45"
         name: daylight
@@ -363,14 +352,12 @@ dates:
         fade: 6
         rooms:
           stalls: warm
-          chimney: {look: lamp, bri: 110}
 
       - at: "29:55"
         name: the farmer goes in to breakfast
         fade: 15
         rooms:
           stalls: off
-          chimney: off
           coop: {look: nightlight, color: [255, 70, 0, 60]}
 
   "12-31":
@@ -392,13 +379,12 @@ dates:
       - at: "18:15"
         name: up the ladder to fork down hay
         rooms:
-          chimney: {look: lamp, bri: 110}
+          stalls: bright
 
       - at: "18:45"
         name: chores done, supper
         fade: 8
         rooms:
-          chimney: off
           stalls: dim
           coop: {look: nightlight, color: [255, 70, 0, 60]}
 
@@ -427,7 +413,6 @@ dates:
           coop: {look: lamp, bri: 120, color: [255, 70, 0, 60]}
 
       # Every building's midnight scene fires at the same minute, so the whole village lights up at once.
-      # The loft stays at its usual level: the chimney is only bright on Christmas Eve.
       - at: "24:00"
         name: Happy New Year, he rings the dinner bell
         fade: 1
@@ -435,7 +420,6 @@ dates:
           stalls: bright
           coop: bright
           silo: bright
-          chimney: {look: lamp, bri: 110}
 
       - at: "24:02"
         name: settling the animals after the noise
@@ -444,7 +428,6 @@ dates:
           stalls: warm
           coop: {look: nightlight, color: [255, 70, 0, 60]}
           silo: moonlight
-          chimney: off
 
       - at: "24:20"
         name: lantern out, very late for a farmer

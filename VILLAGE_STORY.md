@@ -62,7 +62,7 @@ The route is an ordered list, and Colton may reorder it to match how the village
   other night.
 - After the finale every building settles into a soft Christmas glow that stays all night.
 - **Chimney lights (Colton, 2026-11-30; he checked, the chimneys are hollow):** every building with a chimney
-  gets a light shining up it (Colton's count after a closer look, 2026-11-30: every building has one except the school and the church. The cottage and the library have two; the Victorian, blue house, toy shoppe, general store, train station and farm one each: ten chimney lights). They follow the same rule as the tree: low or
+  gets a light shining up it (Colton's count after a closer look, 2026-11-30: every building has one except the school, the church and the barn. The cottage and the library have two; the Victorian, blue house, toy shoppe, general store and train station one each: nine chimney lights. The box on the barn roof is the roost, and it shows no light). They follow the same rule as the tree: low or
   moderate all month (a faint fire glow when a fire is lit), and really bright only during Santa's visit, to
   draw the eye to where he is. A chimney lights as he arrives and flares as he leaves. At the cottage the wrong
   chimney lights first; at the toy shoppe color pours out of the big red chimney. At the library he goes down one chimney and up the other. The school has no chimney: its bell cupola gets the
