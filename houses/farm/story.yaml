@@ -1,6 +1,7 @@
 # Timed scenes for STORY.md. Loaded onto the board for the season by: python scripts/season.py farm
 # Preview: python scripts/show.py story farm --dry-run [--date 12-24]
-# Agreed with Colton 2026-11-30 (Tuttle's farm). See STORY.md "Decisions".
+# Tuttle's farm. It is a FARM HOUSE (Colton, 2026-11-30), where Silas Tuttle lives; the barn and the animals
+# are out back, out of sight. See STORY.md "Decisions".
 # Segment names match village.yaml (proposed from the photo, not measured). Brightness and colors are guesses
 # until the first-house bench test. See houses/_template/story.yaml for the format.
 #
@@ -9,45 +10,45 @@
 # Story clock past midnight keeps counting, so "29:00" is 5:00 AM the next morning.
 #
 # Looks used again and again:
-#   lantern   = stalls: lamp            the farmer's lantern hanging on its nail
-#   brooder   = coop: nightlight in a red-orange color: the lamp that keeps the chicks warm, one pixel
+#   lamp      = kitchen: lamp           Silas's kitchen lamp; low when he has left it burning and gone out
+#   brooder   = mudroom: nightlight in a red-orange color: the lamp over the box of chicks, one pixel
 #   owl       = silo: moonlight         moonlight in the silo window, the owl is up
-#   loft      = chimney: lamp, bri 110 at most. The chimney follows the chimney rule: low or moderate all month,
-#               bright only on Christmas Eve when Santa is at the farm.
+#   stove     = chimney: lamp, bri 110 at most: the kitchen stove. The chimney follows the chimney rule: low
+#               or moderate all month, bright only on Christmas Eve when Santa is at the farm.
 
 house: farm
 
 # When no story is playing (just powered up, daytime, outside the season): the brooder lamp.
 idle:
-  coop: {look: nightlight, color: [255, 70, 0, 60]}
+  mudroom: {look: nightlight, color: [255, 70, 0, 60]}
 
 # Weeknights (Sun-Thu) of the season, except the dates below.
 nightly:
   - at: sunset
-    name: dusk, the farmer crosses the yard with his lantern
+    name: dusk, Silas lights the kitchen lamp and goes out to the barn
     fade: 8
     rooms:
-      stalls: {look: lamp, bri: 130}
+      kitchen: {look: lamp, bri: 130}
 
   - at: "17:30"
-    name: evening milking, the hens are shut in
+    name: in from milking with the pail, the chicks' lamp is turned up
     fade: 6
     rooms:
-      stalls: warm
-      coop: {look: lamp, bri: 120, color: [255, 70, 0, 60]}
+      kitchen: warm
+      mudroom: {look: lamp, bri: 120, color: [255, 70, 0, 60]}
 
   - at: "18:15"
-    name: up the ladder to fork down hay
+    name: the stove is stoked for supper
     rooms:
       chimney: {look: lamp, bri: 110}
 
   - at: "18:45"
-    name: chores done, the farmer goes in to supper
+    name: supper done, out to bed the animals down, the lamp left low
     fade: 8
     rooms:
       chimney: off
-      stalls: dim
-      coop: {look: nightlight, color: [255, 70, 0, 60]}
+      kitchen: dim
+      mudroom: {look: nightlight, color: [255, 70, 0, 60]}
 
   - at: "19:30"
     name: the moon is up, the owl wakes in the silo
@@ -56,15 +57,15 @@ nightly:
       silo: moonlight
 
   - at: "21:00"
-    name: last rounds, a pat for each cow
+    name: in from last rounds, a pat for each cow, one cup by the stove
     rooms:
-      stalls: {look: lamp, bri: 150}
+      kitchen: {look: lamp, bri: 150}
 
   - at: "21:15"
-    name: lantern out, the cottage went dark a quarter hour ago
+    name: lamp out, the cottage went dark a quarter hour ago
     fade: 12
     rooms:
-      stalls: off
+      kitchen: off
 
   - at: "22:00"
     name: the owl flies out to hunt
@@ -72,57 +73,57 @@ nightly:
     rooms:
       silo: off
 
-  # Before dawn: only the cottage kitchen (5:00 AM) is up before the barn.
+  # Before dawn: only the cottage kitchen (5:00 AM) is up before the farm house.
   - at: "29:15"
-    name: the baker's window is already lit when the farmer crosses the yard
+    name: Silas is up, the baker's window is already lit
     fade: 6
     rooms:
-      stalls: {look: lamp, bri: 130}
-      coop: {look: lamp, bri: 120, color: [255, 70, 0, 60]}
+      kitchen: {look: lamp, bri: 130}
+      mudroom: {look: lamp, bri: 120, color: [255, 70, 0, 60]}
 
   - at: "29:25"
-    name: morning milking
+    name: stove lit, then out to the barn for the morning milking
     fade: 6
     rooms:
-      stalls: warm
+      kitchen: warm
       chimney: {look: lamp, bri: 110}
 
   - at: "29:55"
     name: milk cans carried down to the general store, alongside the bread
     fade: 15
     rooms:
-      stalls: off
+      kitchen: off
       chimney: off
-      coop: {look: nightlight, color: [255, 70, 0, 60]}
+      mudroom: {look: nightlight, color: [255, 70, 0, 60]}
 
 # Friday and Saturday nights: sleigh rides for the village.
 weekend:
   - at: sunset
-    name: dusk, chores start early tonight
+    name: dusk, the lamp is lit, chores start early tonight
     fade: 8
     rooms:
-      stalls: {look: lamp, bri: 130}
+      kitchen: {look: lamp, bri: 130}
 
   - at: "17:15"
-    name: a quick milking, the hens are shut in
+    name: in from a quick milking, the chicks' lamp is turned up
     fade: 6
     rooms:
-      stalls: warm
-      coop: {look: lamp, bri: 120, color: [255, 70, 0, 60]}
+      kitchen: warm
+      mudroom: {look: lamp, bri: 120, color: [255, 70, 0, 60]}
 
   - at: "18:00"
-    name: harnessing the horse, bells and blankets down from the loft
+    name: sleigh bells and blankets come down from the pegs by the door
     rooms:
-      stalls: bright
+      kitchen: bright
       chimney: {look: lamp, bri: 110}
 
   - at: "18:30"
     name: the sleigh is out giving rides
     fade: 10
     rooms:
-      stalls: dim
+      kitchen: dim
       chimney: off
-      coop: {look: nightlight, color: [255, 70, 0, 60]}
+      mudroom: {look: nightlight, color: [255, 70, 0, 60]}
 
   - at: "19:30"
     name: the moon is up, the owl wakes in the silo
@@ -131,22 +132,22 @@ weekend:
       silo: moonlight
 
   - at: "21:30"
-    name: the sleigh comes home, the horse gets a rubdown
+    name: the sleigh comes home, Silas comes in to warm his hands
     fade: 6
     rooms:
-      stalls: warm
+      kitchen: warm
 
   - at: "22:45"
-    name: last rounds
+    name: in from last rounds
     fade: 8
     rooms:
-      stalls: {look: lamp, bri: 150}
+      kitchen: {look: lamp, bri: 150}
 
   - at: "23:00"
-    name: lantern out
+    name: lamp out
     fade: 12
     rooms:
-      stalls: off
+      kitchen: off
 
   - at: "23:30"
     name: the owl flies out to hunt
@@ -156,156 +157,157 @@ weekend:
 
   # The cows don't know it's the weekend. Half an hour later is all he gets.
   - at: "29:30"
-    name: morning milking, a little late
+    name: stove lit, the morning milking is a little late
     fade: 6
     rooms:
-      stalls: warm
-      coop: {look: lamp, bri: 120, color: [255, 70, 0, 60]}
+      kitchen: warm
+      mudroom: {look: lamp, bri: 120, color: [255, 70, 0, 60]}
 
   - at: "29:55"
-    name: the farmer goes in to breakfast
+    name: out to the barn until daylight
     fade: 15
     rooms:
-      stalls: off
-      coop: {look: nightlight, color: [255, 70, 0, 60]}
+      kitchen: off
+      mudroom: {look: nightlight, color: [255, 70, 0, 60]}
 
 dates:
   "12-24":
     name: Christmas Eve
     scenes:
       - at: "16:15"
-        name: chores start before dusk, so he can go to church
+        name: in from early chores, so he can go to church
         fade: 8
         rooms:
-          stalls: warm
-          coop: {look: lamp, bri: 120, color: [255, 70, 0, 60]}
+          kitchen: warm
+          mudroom: {look: lamp, bri: 120, color: [255, 70, 0, 60]}
 
       - at: "16:45"
-        name: fresh straw and extra oats for everybody
+        name: the stove is stoked, he puts on his good coat
         rooms:
-          stalls: bright
+          kitchen: bright
           chimney: {look: lamp, bri: 110}
 
       - at: "17:15"
-        name: the church bell has rung, the farmer leaves for the 5:30 service, one lantern left for the cows
+        name: the church bell has rung, Silas leaves for the 5:30 service, one lamp left in the window
         fade: 10
         rooms:
-          stalls: {look: lamp, bri: 60}
+          kitchen: {look: lamp, bri: 60}
           chimney: off
-          coop: {look: nightlight, color: [255, 70, 0, 60]}
+          mudroom: {look: nightlight, color: [255, 70, 0, 60]}
 
       - at: "18:45"
-        name: home from church, he forks down hay for the reindeer
+        name: home from church, the stove is stoked
         fade: 6
         rooms:
-          stalls: warm
+          kitchen: warm
           chimney: {look: lamp, bri: 110}
 
       - at: "19:10"
-        name: hay set out by the barn doors, last rounds
+        name: hay set out in the yard for the reindeer, last rounds
         fade: 8
         rooms:
           chimney: off
-          stalls: {look: lamp, bri: 150}
+          kitchen: {look: lamp, bri: 150}
 
       - at: "19:30"
-        name: he sits a while with the cows, as he does every Christmas Eve
+        name: out in the barn he sits a while with the cows, as he does every Christmas Eve, the lamp left low
         fade: 12
         rooms:
-          stalls: {look: lamp, bri: 90}
+          kitchen: {look: lamp, bri: 90}
 
       # After the cottage (9:00 PM), which is the first house dark in the village story.
       - at: "21:10"
-        name: lantern out
+        name: lamp out
         fade: 12
         rooms:
-          stalls: off
+          kitchen: off
 
       # The hush: before Santa the only lights in the village are the turret lamp, the church bell tower
-      # and the town tree (VILLAGE_STORY.md). The farm goes fully dark, the brooder lamp too.
+      # and the town tree (VILLAGE_STORY.md). The farm house goes fully dark, the brooder lamp too.
       - at: "23:00"
-        name: the hush, the hen tucks the chicks under her wing
+        name: the hush, the chicks are asleep in a heap and their lamp is shaded
         fade: 30
         rooms:
-          coop: off
+          mudroom: off
 
       # Santa's stop, village story part 4, "The farm": 12:00:00 to 12:00:35 AM (VILLAGE_STORY.md timetable).
-      # He lands on the roof and never goes inside, so there is no red and gold in the barn: only the animals.
+      # Silas lives here, so Santa goes down the chimney into his kitchen (Colton, 2026-11-30).
       - at: "24:00:00"
-        name: Santa lands on the barn roof
+        name: Santa lands on the farm house roof
         santa: true
         fade: 2
         rooms:
           chimney: {look: santa_gold, bri: 255}
 
       - at: "24:00:07"
-        name: the cows wake up
+        name: down the chimney, into Silas's kitchen
         santa: true
         fade: 3
         rooms:
-          stalls: {look: candle, bri: 200}
+          kitchen: santa_red
           chimney: {look: santa_gold, bri: 120}
 
       - at: "24:00:14"
-        name: the rooster wants to crow
+        name: out in the yard the rooster wants to crow, the chicks wake in their box
         santa: true
         fade: 0.5
         rooms:
-          coop: {look: lamp, bri: 255, color: [255, 70, 0, 60]}
+          kitchen: santa_gold
+          mudroom: {look: lamp, bri: 255, color: [255, 70, 0, 60]}
 
       - at: "24:00:17"
         name: the hen tells him to hush
         santa: true
         fade: 1
         rooms:
-          coop: {look: lamp, bri: 70, color: [255, 70, 0, 60]}
+          mudroom: {look: lamp, bri: 70, color: [255, 70, 0, 60]}
 
       - at: "24:00:26"
-        name: the reindeer have had their hay, up goes the sleigh
+        name: back up the chimney, the reindeer have had their hay
         santa: true
         fade: 1
         rooms:
+          kitchen: off
           chimney: {look: bright, bri: 255}   # the flare as he leaves
 
       - at: "24:00:31"
-        name: gone, the animals settle       # not a santa scene: master brightness goes back to normal
+        name: gone, embers in the stove      # not a santa scene: master brightness goes back to normal
         fade: 4
         rooms:
           chimney: off
-          stalls: {look: candle, bri: 120}
+          kitchen: {look: candle, bri: 120}
 
       # Village story part 12, "Goodnight": the soft glow every building keeps for the rest of the night.
       - at: "24:05:05"
         name: a Christmas glow for the night
         fade: 20
         rooms:
-          stalls: {look: dim, bri: 70}
-          coop: {look: nightlight, color: [255, 70, 0, 60]}
+          kitchen: {look: dim, bri: 70}
+          mudroom: {look: nightlight, color: [255, 70, 0, 60]}
           chimney: {look: lamp, bri: 60}
 
   "12-25":
     name: Christmas Day
     scenes:
-      # Cows need milking on Christmas too.
       - at: "05:30"
-        name: Christmas morning chores, the hay by the doors is gone
+        name: Christmas morning, the hay in the yard is gone
         fade: 6
         rooms:
-          stalls: {look: lamp, bri: 130}
-          coop: {look: lamp, bri: 120, color: [255, 70, 0, 60]}
+          kitchen: {look: lamp, bri: 130}
+          mudroom: {look: lamp, bri: 120, color: [255, 70, 0, 60]}
 
       - at: "05:45"
-        name: milking, and an apple for everybody
+        name: stove lit, and there is something on the kitchen table
         fade: 6
         rooms:
-          stalls: bright
+          kitchen: bright
           chimney: {look: lamp, bri: 110}
 
       - at: "07:00"
-        name: chores done, the farmer goes in to his own Christmas
+        name: out to the barn, milking and an apple for everybody
         fade: 10
         rooms:
-          stalls: dim
+          kitchen: dim
           chimney: off
 
       - at: "07:45"
@@ -315,18 +317,18 @@ dates:
           all: off
 
       - at: "16:00"
-        name: early chores, so he can go to Christmas dinner
+        name: in from early chores, so he can go to Christmas dinner
         fade: 8
         rooms:
-          stalls: warm
-          coop: {look: lamp, bri: 120, color: [255, 70, 0, 60]}
+          kitchen: warm
+          mudroom: {look: lamp, bri: 120, color: [255, 70, 0, 60]}
 
       - at: "16:45"
-        name: off to Christmas dinner at the Calloways' over the general store, one lantern left for the cows
+        name: off to Christmas dinner at the Calloways' over the general store, one lamp left in the window
         fade: 10
         rooms:
-          stalls: {look: lamp, bri: 60}
-          coop: {look: nightlight, color: [255, 70, 0, 60]}
+          kitchen: {look: lamp, bri: 60}
+          mudroom: {look: nightlight, color: [255, 70, 0, 60]}
 
       - at: "19:30"
         name: the moon is up, the owl wakes in the silo
@@ -337,13 +339,13 @@ dates:
       - at: "21:30"
         name: home, full of pie, last rounds
         rooms:
-          stalls: {look: lamp, bri: 150}
+          kitchen: {look: lamp, bri: 150}
 
       - at: "21:45"
-        name: lantern out
+        name: lamp out
         fade: 12
         rooms:
-          stalls: off
+          kitchen: off
 
       - at: "22:00"
         name: the owl flies out to hunt
@@ -352,55 +354,55 @@ dates:
           silo: off
 
       - at: "29:15"
-        name: the baker's window is already lit when the farmer crosses the yard
+        name: Silas is up, the baker's window is already lit
         fade: 6
         rooms:
-          stalls: {look: lamp, bri: 130}
-          coop: {look: lamp, bri: 120, color: [255, 70, 0, 60]}
+          kitchen: {look: lamp, bri: 130}
+          mudroom: {look: lamp, bri: 120, color: [255, 70, 0, 60]}
 
       - at: "29:25"
-        name: morning milking
+        name: stove lit, then out to the barn for the morning milking
         fade: 6
         rooms:
-          stalls: warm
+          kitchen: warm
           chimney: {look: lamp, bri: 110}
 
       - at: "29:55"
-        name: the farmer goes in to breakfast
+        name: out to the barn until daylight
         fade: 15
         rooms:
-          stalls: off
+          kitchen: off
           chimney: off
-          coop: {look: nightlight, color: [255, 70, 0, 60]}
+          mudroom: {look: nightlight, color: [255, 70, 0, 60]}
 
   "12-31":
     name: New Year's Eve
     scenes:
       - at: sunset
-        name: dusk, the farmer crosses the yard with his lantern
+        name: dusk, Silas lights the kitchen lamp and goes out to the barn
         fade: 8
         rooms:
-          stalls: {look: lamp, bri: 130}
+          kitchen: {look: lamp, bri: 130}
 
       - at: "17:30"
-        name: evening milking, the hens are shut in
+        name: in from milking with the pail, the chicks' lamp is turned up
         fade: 6
         rooms:
-          stalls: warm
-          coop: {look: lamp, bri: 120, color: [255, 70, 0, 60]}
+          kitchen: warm
+          mudroom: {look: lamp, bri: 120, color: [255, 70, 0, 60]}
 
       - at: "18:15"
-        name: up the ladder to fork down hay
+        name: the stove is stoked for supper
         rooms:
           chimney: {look: lamp, bri: 110}
 
       - at: "18:45"
-        name: chores done, supper
+        name: supper done, out to bed the animals down
         fade: 8
         rooms:
           chimney: off
-          stalls: dim
-          coop: {look: nightlight, color: [255, 70, 0, 60]}
+          kitchen: dim
+          mudroom: {look: nightlight, color: [255, 70, 0, 60]}
 
       - at: "19:30"
         name: the moon is up, the owl wakes in the silo
@@ -409,48 +411,48 @@ dates:
           silo: moonlight
 
       - at: "20:30"
-        name: last rounds, he says he'll stay up this year
+        name: in from last rounds, he says he'll stay up this year
         rooms:
-          stalls: {look: lamp, bri: 150}
+          kitchen: {look: lamp, bri: 150}
 
       - at: "21:15"
-        name: he falls asleep on a hay bale, the lantern burns low
+        name: he falls asleep in his chair by the stove, the lamp burns low
         fade: 30
         rooms:
-          stalls: {look: lamp, bri: 60}
+          kitchen: {look: lamp, bri: 60}
 
       - at: "23:55"
-        name: the rooster wakes him just in time
+        name: out in the barn the rooster crows and wakes him just in time
         fade: 3
         rooms:
-          stalls: {look: lamp, bri: 150}
-          coop: {look: lamp, bri: 120, color: [255, 70, 0, 60]}
+          kitchen: {look: lamp, bri: 150}
+          mudroom: {look: lamp, bri: 120, color: [255, 70, 0, 60]}
 
       # Every building's midnight scene fires at the same minute, so the whole village lights up at once.
-      # The loft stays at its usual level: the chimney is only bright on Christmas Eve.
+      # The stove stays at its usual level: the chimney is only bright on Christmas Eve.
       - at: "24:00"
-        name: Happy New Year, he rings the dinner bell
+        name: Happy New Year, he rings the dinner bell on the porch
         fade: 1
         rooms:
-          stalls: bright
-          coop: bright
+          kitchen: bright
+          mudroom: bright
           silo: bright
           chimney: {look: lamp, bri: 110}
 
       - at: "24:02"
-        name: settling the animals after the noise
+        name: settling down after the noise
         fade: 6
         rooms:
-          stalls: warm
-          coop: {look: nightlight, color: [255, 70, 0, 60]}
+          kitchen: warm
+          mudroom: {look: nightlight, color: [255, 70, 0, 60]}
           silo: moonlight
           chimney: off
 
       - at: "24:20"
-        name: lantern out, very late for a farmer
+        name: lamp out, very late for a farmer
         fade: 12
         rooms:
-          stalls: off
+          kitchen: off
 
       - at: "24:45"
         name: the owl flies out to hunt
@@ -459,15 +461,15 @@ dates:
           silo: off
 
       - at: "29:30"
-        name: morning milking, a little late and very sleepy
+        name: stove lit, the morning milking is a little late and very sleepy
         fade: 6
         rooms:
-          stalls: warm
-          coop: {look: lamp, bri: 120, color: [255, 70, 0, 60]}
+          kitchen: warm
+          mudroom: {look: lamp, bri: 120, color: [255, 70, 0, 60]}
 
       - at: "29:55"
-        name: the farmer goes in to breakfast
+        name: out to the barn until daylight
         fade: 15
         rooms:
-          stalls: off
-          coop: {look: nightlight, color: [255, 70, 0, 60]}
+          kitchen: off
+          mudroom: {look: nightlight, color: [255, 70, 0, 60]}

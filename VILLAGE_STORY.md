@@ -13,7 +13,7 @@ Eleven buildings, set in clusters on snow under the real Christmas tree (not alo
 
 | Slug | Building | Part in Santa's visit |
 |---|---|---|
-| `farm` | Red barn with a silo | Stop 1: Santa lands here first |
+| `farm` | Red farm house with a silo | Stop 1: Santa lands here first |
 | `cottage` | Cream cottage, green door, two chimneys | Stop 2 |
 | `victorian` | Brick Victorian with a turret (the Whitlocks) | Stop 3: the lamp in the turret, the children peek |
 | `blue-house` | Blue and white house | Stop 4: quick |
@@ -101,7 +101,7 @@ Twelve parts, about 8 minutes told aloud. Times are estimates until the script i
 | 1 | Christmas Eve | church, all | Church windows glow, bell tower lit, houses dim | 45 |
 | 2 | Everyone goes home | all | Church dims, houses warm up, then go dark one by one to nightlights | 50 |
 | 3 | The hush | victorian, church, tree | Only the turret lamp, the bell tower and the tree, all low | 25 |
-| 4 | The farm | farm | Barn glows warm | 35 |
+| 4 | The farm | farm | Chimney blazes, kitchen glows red and gold | 35 |
 | 5 | The cottage | cottage | Glow up high, front room red and gold, fade | 40 |
 | 6 | The big brick house | victorian | Turret lamp brightens, fireplace room red and gold, fade, then the children's window flicks on and off | 50 |
 | 7 | The blue house | blue-house | Quick glow | 20 |
@@ -182,12 +182,15 @@ bell tower, so it could be seen from the sky. And the tree.
 And then, far away, so quiet you might miss it... sleigh bells.
 
 **4. The farm.** Santa always lands at the farm first. I bet you didn't know that. There's plenty of room for
-reindeer, and Farmer Tuttle leaves hay by the barn doors for them.
+reindeer, and Farmer Tuttle leaves hay out in the yard for them.
 
-See the barn? That's the animals waking up. The rooster wanted to crow. His name is the General, and he takes
+See the chimney? Down he goes, into Farmer Tuttle's kitchen. He left something on the kitchen table. Farmer
+Tuttle will tell you he's too old for presents. He is not.
+
+Out in the yard, the animals woke up. The rooster wanted to crow. His name is the General, and he takes
 his job very seriously. But Henrietta the hen told him to hush, and she's the only one he listens to.
 
-The reindeer get their snack, and Santa gets going. Up in the top of the silo, the owl saw the whole thing.
+Back up the chimney. The reindeer got their snack, and Santa gets going. Up in the top of the silo, the owl saw the whole thing.
 Nobody has named the owl. The owl would not like it.
 
 **5. The cottage.** First house: the little cottage with the green door, where Otis and Nell Birdwell live. It
