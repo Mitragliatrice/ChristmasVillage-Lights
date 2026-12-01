@@ -48,7 +48,9 @@ Six pixels in four zones. Segment names are the WLED segments in `village.yaml`.
 | `lantern` | 4 | The stationmaster's lantern | One pixel at the door (and the small window left of it). Amber, steady. On all night; also what the station shows when no story is playing. |
 | `signal` | 5 | The dormer | His room upstairs, and the signal lamp he keeps in its window: green when a train is due, warm when he goes up to bed. |
 
-The station has no chimney light; the lantern does that job (decision 4).
+The station has a hollow chimney (Colton, 2026-11-30), so it gets one chimney pixel (`chimney`, wired last)
+under the village chimney rule. No scenes use it yet: Santa never goes inside here, so the lantern is still
+his sign. An ordinary-night stove glow gets written when the station is built.
 
 ## Weeknights (Sunday to Thursday)
 
@@ -188,8 +190,8 @@ If this building's story changes any of this, change its part in `VILLAGE_STORY.
 3. **Christmas Eve's late train:** the train is still out during the hush, he waits in the dark, Santa comes, and
    the train arrives quietly at 12:40 AM. Part 10 of the bedtime story gains: "He's waiting for the last train.
    It's late tonight, because of the snow."
-4. **No chimney light.** If the station turns out to have a hollow chimney, it gets one pixel under the village
-   chimney rule.
+4. **Chimney light:** yes. Colton confirmed a hollow chimney on 2026-11-30, so the station has one chimney
+   pixel. The lantern stays Santa's sign.
 5. **The green signal lamp** in the dormer stays.
 6. **Train times:** 5:40, 7:10 and 9:30 PM on weeknights, plus 11:15 PM on Fridays and Saturdays, about eight
    minutes a stop.

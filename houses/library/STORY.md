@@ -45,7 +45,9 @@ baffles to keep the three front windows separate, and a floor shelf under the up
 | `reading` | 2 | Small front window, right of the doors | The reading room: long table, newspapers, the Book Society | Steady warm light, never a flicker (no fire in a library). |
 | `upstairs` | 3-5 | Big latticed window over the doors, plus the high side windows | Miss Pennyfeather's rooms | Lamp when she goes up, then a reading candle that gets lower and lower. |
 
-No chimney light: the photo shows no chimney on this building (question 5).
+**Two chimney lights (Colton, 2026-11-30, after a closer look: the library has two hollow chimneys).** One
+pixel up each, `chimney_down` and `chimney_up`, wired last. They follow the village chimney rule: low or off
+all month, bright only for Santa. No ordinary-night fire glow is written yet; add it when the library is built.
 
 ## Weeknights (Sunday to Thursday)
 
@@ -171,7 +173,8 @@ kids. This building's own story must not contradict these, and should build on t
 - The quick glow starts in the children's corner (`children`), red and gold, because that is where the book
   goes. Afterwards that window keeps one low pixel as the library's soft Christmas glow.
 - Miss Pennyfeather leaves a gap on the shelf every Christmas Eve, one book wide.
-- No chimney light here, so the glow in the window is the only sign of Santa.
+- Two chimneys (Colton, 2026-11-30). Santa has this building figured out: down one chimney, up the other.
+  The first chimney flares gold as he arrives and the second as he leaves (12:03:49 to 12:03:52 AM).
 
 If this building's story changes any of this, change its part in `VILLAGE_STORY.md` and the bedtime story too.
 
@@ -190,7 +193,8 @@ If this building's story changes any of this, change its part in `VILLAGE_STORY.
    1:00 AM.
 4. **After closing:** the door lamp stays as one low pixel until she is asleep. It is also the look when no
    story is playing.
-5. **Chimney:** no chimney light on the library.
+5. **Chimney:** two chimney lights. Colton looked again on 2026-11-30 and the library has two hollow chimneys
+   (this replaces the earlier "no chimney light").
 6. **Christmas Day dinner:** she is one of the Whitlocks' guests at the Victorian.
 7. **The gap on the shelf** is part of the story, and its line is in the bedtime story.
 8. **Green desk lamp:** try it at the bench test and decide by eye. Until then the desk lamp is plain warm.
