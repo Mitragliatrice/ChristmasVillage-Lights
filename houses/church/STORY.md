@@ -44,7 +44,8 @@ rooms. The stained glass is painted in color, so the pixels stay warm white and 
 | `tower` | 4-5 | The two lower tower arches | The stairs. Lit only while Mr. Finch is climbing. |
 | `belfry` | 6 | The top tower arch | The bell and the lantern. Lit at sunset every night; the church's part in the hush and the finale. |
 
-**No chimney light:** the church has no chimney.
+**No chimney light:** the church has no chimney. The steeple is hollow (Colton, 2026-11-30), so the tower
+and belfry lights can shine up through it.
 
 ## Weeknights (Sunday to Thursday)
 

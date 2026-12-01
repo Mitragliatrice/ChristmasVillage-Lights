@@ -196,7 +196,9 @@ Colton said he is happy with the draft and its suggested answers.
    follows her by a quarter hour: dark at 9:15 PM on weeknights, the farmer in the yard at 5:15 AM. Christmas
    morning is the one exception (barn 5:30 AM, Nell 6:30).
 2. **Two front windows lit separately**: cows on the left, the chicks' red lamp on the right, a baffle between.
-3. **No chimney on the barn, so the cupola stands in for the chimney light**: low all month, bright only when
+3. **The cupola is the barn's chimney light.** (On 2026-11-30 Colton said every building but the school and
+   church has a chimney. Asked him whether the barn's is the cupola or a separate one; until he answers, the
+   cupola keeps the job.) Earlier wording: **No chimney on the barn, so the cupola stands in for the chimney light**: low all month, bright only when
    Santa is there.
 4. **The names**: Farmer Silas Tuttle, Buttercup and Clover, Duke the horse, the General, Henrietta, Hamlet the
    pig, and an owl nobody has named.

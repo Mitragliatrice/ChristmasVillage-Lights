@@ -186,7 +186,8 @@ That is nearly all of them: another special date here would push catch-up out to
 2. **Zones:** eight pixels (classroom 4, desk end 2, stove 1, cupola 1) for now. To confirm when the school is
    built: does the other long wall have three windows too, is there a window in the back wall, and is the
    cupola open to the inside?
-3. **A light in the bell cupola,** treated as a chimney light, if the cupola is open to the inside. If it is
+3. **A light in the bell cupola,** treated as a chimney light. Colton confirmed on 2026-11-30 that the bell
+   tower is hollow, so the light works. (Earlier wording: if the cupola is open to the inside. If it is
    not, drop the `chimney_bell` zone and the story still works.
 4. **The teacher is Miss Bell.**
 5. **Santa comes down the bell rope,** and the bedtime story says so.

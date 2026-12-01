@@ -146,7 +146,8 @@ houses:
     hostname: village-library
     status: planned
     placeholder: true
-    pixel_count: 6           # PLACEHOLDER: zones proposed from the photo (houses/library/STORY.md), not measured
+    extras: [chimney]        # two hollow chimneys (Colton, 2026-11-30); not wired or placed yet
+    pixel_count: 8           # PLACEHOLDER: zones proposed from the photo (houses/library/STORY.md), not measured
     abl_ma: 500
     floors: 2
     segments:                # provisional; stop is exclusive
@@ -154,6 +155,8 @@ houses:
       - {name: desk, start: 1, stop: 2}       # fanlight over the door: the librarian's desk lamp
       - {name: reading, start: 2, stop: 3}    # front-right window: the reading room
       - {name: upstairs, start: 3, stop: 6}   # big window over the door + the high side windows: Miss Pennyfeather's rooms
+      - {name: chimney_down, start: 6, stop: 7}  # one pixel up the chimney Santa comes down (which side is not decided)
+      - {name: chimney_up, start: 7, stop: 8}    # one pixel up the other chimney, the one he leaves by
     show: {x: 0.70}
   - slug: general-store               # The general store and post office
     hostname: village-general-store
@@ -172,13 +175,15 @@ houses:
     hostname: village-train-station
     status: planned
     placeholder: true
-    pixel_count: 6           # PLACEHOLDER: zones proposed in houses/train-station/STORY.md, not measured
+    extras: [chimney]        # a hollow chimney (Colton, 2026-11-30); not wired or placed yet
+    pixel_count: 7           # PLACEHOLDER: zones proposed in houses/train-station/STORY.md, not measured
     abl_ma: 500
     segments:                # PLACEHOLDER zones; stop is exclusive
       - {name: waiting, start: 0, stop: 2}   # waiting room, the two right-hand front windows
       - {name: ticket, start: 2, stop: 4}    # ticket office, the bay window
       - {name: lantern, start: 4, stop: 5}   # the stationmaster's lantern, by the door
       - {name: signal, start: 5, stop: 6}    # the dormer: his room, and the green signal lamp
+      - {name: chimney, start: 6, stop: 7}   # one pixel up the chimney (the stove); no scenes use it yet
     show: {x: 0.90}
   - slug: church               # The church
     hostname: village-church

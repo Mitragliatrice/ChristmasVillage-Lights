@@ -62,11 +62,11 @@ The route is an ordered list, and Colton may reorder it to match how the village
   other night.
 - After the finale every building settles into a soft Christmas glow that stays all night.
 - **Chimney lights (Colton, 2026-11-30; he checked, the chimneys are hollow):** every building with a chimney
-  gets a light shining up it (cottage has two; Victorian, blue house, toy shoppe and general store one each). They follow the same rule as the tree: low or
+  gets a light shining up it (Colton's count after a closer look, 2026-11-30: every building has one except the school and the church. The cottage and the library have two; the Victorian, blue house, toy shoppe, general store and train station one each; on the farm the cupola does the job). They follow the same rule as the tree: low or
   moderate all month (a faint fire glow when a fire is lit), and really bright only during Santa's visit, to
   draw the eye to where he is. A chimney lights as he arrives and flares as he leaves. At the cottage the wrong
-  chimney lights first; at the toy shoppe color pours out of the big red chimney. The school has no chimney: its bell cupola gets the
-  light and follows the same rule (Santa comes down the bell rope).
+  chimney lights first; at the toy shoppe color pours out of the big red chimney. At the library he goes down one chimney and up the other. The school has no chimney: its bell cupola gets the
+  light and follows the same rule (Santa comes down the bell rope). The school's bell tower and the church steeple are both hollow, so those lights work.
 
 ## Who is who
 
@@ -241,7 +241,8 @@ every kid in the world.
 **9. School, library, general store.** Then quick as anything. The school has no chimney, so Santa slides down
 the bell rope. Careful. Careful! He almost rang it. New chalk for Miss Bell.
 
-The library: one new book. Miss Pennyfeather knows what every kid in the village is reading. She leaves a
+The library has two chimneys, just like the cottage, but Santa has this one figured out. Down one, up the
+other. One new book. Miss Pennyfeather knows what every kid in the village is reading. She leaves a
 space on the shelf, just one book wide. She says it's for dusting. There is always exactly one new book on
 Christmas morning, and nobody knows who put it there.
 
