@@ -2,7 +2,7 @@
 
 > **It is a barn, and it has no chimney** (Colton, 2026-11-30, with two new photos). The louvered box on the
 > roof ridge is the roost. It has no window that light can show through, so the barn has **no chimney light**.
-> The silo is open to the inside of the barn all the way up.
+> The silo gets **no light** either (Colton, 2026-11-30). Only the two front windows light up.
 
 **Agreed with Colton 2026-11-30** (see "Decisions"). `story.yaml` is the same story as timed scenes, and
 `python scripts/season.py farm` loads the whole season onto the board (preview any night with
@@ -30,7 +30,7 @@ farmer crosses the yard at 5:15 AM her kitchen window is already lit. At 5:55 th
 the general store together. Before dawn, those two are the only lights in the village.
 
 What only the farm has is light that isn't a person's: the red glow of the lamp that keeps the
-chicks warm, and moonlight in the silo where the owl lives.
+chicks warm. (The owl lives in the silo, in the dark: the silo has no light.)
 
 ## Who lives or works here
 
@@ -46,13 +46,12 @@ chicks warm, and moonlight in the silo where the owl lives.
 
 ## Rooms
 
-Proposed from the photo, not measured. Five pixels. Segment names are the WLED segments in `village.yaml`.
+Proposed from the photo, not measured. Four pixels. Segment names are the WLED segments in `village.yaml`.
 
 | Room (segment) | Pixels | Whose / what it is | Notes for lighting |
 |---|---|---|---|
 | `stalls` (left front window) | 0-1 | The cows and the horse; where the farmer hangs his lantern | The main light of the barn. Warm white when he is working, a lower amber "lantern" when he is just passing through. |
 | `coop` (right front window) | 2-3 | The hens' corner and the chicks' warm lamp | Red-orange, never white. Overnight it is one pixel, low: the farm's nightlight, and what the barn shows when no story is playing. Needs a baffle from `stalls` (the doors sit between the two windows) so the two windows can differ. |
-| `silo` (silo window) | 4 | The owl | One pixel up the silo. Dim blue moonlight in the evening. Only works if the silo window lets light through. |
 
 The white double doors are painted shut, so nothing shows there.
 
@@ -64,10 +63,8 @@ The white double doors are painted shut, so nothing shows there.
 | 5:30 PM | Evening milking; the hens are shut in | Stalls warm, the chicks' lamp comes on red-orange |
 | 6:15 PM | Up the ladder to fork down hay | Stalls bright |
 | 6:45 PM | Chores done, the farmer goes in to supper | Stalls dim, chicks' lamp down to a nightlight |
-| 7:30 PM | The moon is up, the owl wakes | Silo window, faint blue |
 | 9:00 PM | Last rounds, a pat for each cow | Stalls lantern |
-| 9:15 PM | Lantern out, a quarter hour after the cottage | Stalls dark. Only the chicks' lamp and the silo |
-| 10:00 PM | The owl flies out to hunt | Silo dark. Only the chicks' lamp, all night |
+| 9:15 PM | Lantern out, a quarter hour after the cottage | Stalls dark. Only the chicks' lamp, all night |
 | 5:15 AM | The farmer crosses the yard. Nell's kitchen window is already lit | Stalls lantern, chicks' lamp brighter |
 | 5:25 AM | Morning milking | Stalls warm |
 | 5:55 AM | Milk cans carried down to the general store, alongside Nell's bread | Back to just the chicks' lamp |
@@ -83,11 +80,9 @@ busy early, quiet while they are out, and awake again when they come home.
 | 5:15 PM | A quick milking; hens shut in | Stalls warm, chicks' lamp |
 | 6:00 PM | Harnessing Duke; bells and blankets come down from the loft | Stalls bright |
 | 6:30 PM | The sleigh is out giving rides | Stalls dim, chicks' nightlight |
-| 7:30 PM | The owl wakes | Silo faint blue |
 | 9:30 PM | The sleigh comes home, Duke gets a rubdown | Stalls warm |
 | 10:45 PM | Last rounds | Stalls lantern |
 | 11:00 PM | Lantern out, after the cottage (10:45) | Stalls dark |
-| 11:30 PM | The owl flies out | Silo dark |
 | 5:30 AM | Morning milking, a little late. The cows don't know it's the weekend | Stalls warm, chicks' lamp |
 | 5:55 AM | In to breakfast | Just the chicks' lamp |
 
@@ -108,7 +103,7 @@ calls everyone at sunset.
 | 9:10 PM | Lantern out, just after the cottage ("There goes the cottage") | Only the chicks' nightlight |
 | 11:00 PM | The hush. Henrietta tucks the chicks under her wing | The barn is completely dark |
 | 12:00:00 AM | **Santa lands at the farm first** | The 35 seconds under "Santa's visit" below |
-| 12:00:31 AM | Gone. The animals settle | Silo dark, stalls a low warm flicker |
+| 12:00:31 AM | Gone. The animals settle | Stalls a low warm flicker |
 | 12:05:05 AM | Goodnight, with the rest of the village | A soft Christmas glow that stays all night: stalls low, chicks' lamp |
 
 ## Christmas Day
@@ -124,10 +119,8 @@ in until 6:30 and makes cinnamon rolls).
 | 7:45 AM | Daylight | Everything fades out |
 | 4:00 PM | Early chores, so he can go to Christmas dinner | Stalls warm, chicks' lamp |
 | 4:45 PM | Off to Christmas dinner at the Calloways', upstairs over the general store | One low lantern for the cows |
-| 7:30 PM | The owl wakes | Silo faint blue |
 | 9:30 PM | Home, full of pie; last rounds | Stalls lantern |
 | 9:45 PM | Lantern out | Stalls dark |
-| 10:00 PM | The owl flies out | Only the chicks' lamp |
 | 5:15 AM | Back to work: morning milking as usual | As a weeknight morning |
 
 ## New Year's Eve (Dec 31)
@@ -137,14 +130,12 @@ The farmer says he'll stay up this year. He doesn't.
 | Story time | Scene | What the windows show |
 |---|---|---|
 | Sunset to 6:45 PM | Evening chores as on a weeknight | As a weeknight |
-| 7:30 PM | The owl wakes | Silo faint blue |
 | 8:30 PM | Last rounds. He sits down on a hay bale to wait for midnight | Stalls lantern |
 | 9:15 PM | He falls asleep; the lantern burns low | Stalls lantern, very low |
 | 11:55 PM | The General wakes him just in time | Stalls lantern up, chicks' lamp up |
-| 12:00 AM | **Happy New Year!** He rings the dinner bell | Stalls, coop and silo blaze for two minutes, with the rest of the village. |
-| 12:02 AM | Settling the animals after the noise | Stalls warm, silo back to moonlight |
+| 12:00 AM | **Happy New Year!** He rings the dinner bell | Stalls and coop blaze for two minutes, with the rest of the village. |
+| 12:02 AM | Settling the animals after the noise | Stalls warm |
 | 12:20 AM | Lantern out, very late for a farmer | Stalls dark |
-| 12:45 AM | The owl flies out | Only the chicks' lamp |
 | 5:30 AM | Morning milking, a little late and very sleepy | Stalls warm, until 5:55 |
 
 ## Ties to the rest of the village
@@ -183,12 +174,12 @@ only the animals.
 
 | About | Lights | In the story |
 |---|---|---|
-| 0 s | Barn dark, then the silo window comes up bright, cold and blue: the owl sees him first | "Santa always lands at the farm first." He is on the roof |
-| 7 s | Stalls come up in a warm flicker; the silo eases back | "See the barn? That's the animals waking up." |
+| 0 s | Barn dark, then a first low flicker in the stalls: one cow lifts her head | "Santa always lands at the farm first." He is on the roof |
+| 7 s | Stalls come up in a warm flicker | "See the barn? That's the animals waking up." |
 | 14 s | The coop jumps bright red-orange | "The rooster wanted to crow..." |
 | 17 s | The coop drops straight back down | "...but the hen told him to hush." |
 | 26 s | Both front windows surge bright: everybody is watching the sleigh lift off | "The reindeer get their snack, and Santa gets going." |
-| 31 s | Silo dark, stalls a low warm flicker | The sleigh is on its way to the cottage |
+| 31 s | Stalls a low warm flicker | The sleigh is on its way to the cottage |
 
 **What this story adds that the bedtime story could use:** the farmer is Silas Tuttle; the rooster is the
 General and the hen is Henrietta; the hay is by the barn doors, and it is gone on Christmas morning.
@@ -202,7 +193,7 @@ Colton said he is happy with the draft and its suggested answers.
    morning is the one exception (barn 5:30 AM, Nell 6:30).
 2. **Two front windows lit separately**: cows on the left, the chicks' red lamp on the right, a baffle between.
 3. **No chimney light on the barn** (Colton, 2026-11-30: "With no chimney"; the box on the roof is the roost
-   and has no window light can show through). Santa lands on the roof and the owl in the silo sees him first.
+   and has no window light can show through). Santa lands on the roof and the stalls stir first. **No silo light** either (Colton, same day): the owl stays in the story but has no light.
 4. **The names**: Farmer Silas Tuttle, Buttercup and Clover, Duke the horse, the General, Henrietta, Hamlet the
    pig, and an owl nobody has named.
 5. **A milking light every morning**, 5:15 to 5:55 AM.
@@ -217,13 +208,12 @@ Colton is building the lights one building at a time (2026-11-30). When he gets 
 better photos, measurements and the lighting specs, and the zones, pixel counts, brightness and colors here get
 finalized then. Until then they are proposals from one front photo. The story assumes yes and no to these:
 
-1. **Does the silo window let light through** (open slots, or thin enough to glow)? If it is solid, that zone
-   is dropped and its scenes go to the stalls.
+1. (Settled: no light in the silo or the roost.)
 2. **Does anything else light up** that the photo doesn't show: windows on the sides or back, an open hayloft
    door?
 
 ## Timer budget
 
-`season.py farm --dry-run`: 147 of 250 presets, **64 of 64 timers**, catch-up every 90 minutes. The nights are
+`season.py farm --dry-run`: 136 of 250 presets, **64 of 64 timers**, catch-up every 90 minutes. The nights are
 long (sunset to almost 6 AM), which is what uses the timers; the compiler widened catch-up from 60 to 90
 minutes to fit. It is full: one more special date would push catch-up to every 2 hours.

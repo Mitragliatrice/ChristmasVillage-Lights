@@ -11,7 +11,7 @@
 # Looks used again and again:
 #   lantern   = stalls: lamp            the farmer's lantern hanging on its nail
 #   brooder   = coop: nightlight in a red-orange color: the lamp that keeps the chicks warm, one pixel
-#   owl       = silo: moonlight         moonlight in the silo window, the owl is up
+#   The silo has no light either (Colton, 2026-11-30). The owl lives there in the story, in the dark.
 #   The barn has NO chimney light (Colton, 2026-11-30): the box on the roof is the roost and shows no light.
 
 house: farm
@@ -47,12 +47,6 @@ nightly:
       stalls: dim
       coop: {look: nightlight, color: [255, 70, 0, 60]}
 
-  - at: "19:30"
-    name: the moon is up, the owl wakes in the silo
-    fade: 20
-    rooms:
-      silo: moonlight
-
   - at: "21:00"
     name: last rounds, a pat for each cow
     rooms:
@@ -63,12 +57,6 @@ nightly:
     fade: 12
     rooms:
       stalls: off
-
-  - at: "22:00"
-    name: the owl flies out to hunt
-    fade: 20
-    rooms:
-      silo: off
 
   # Before dawn: only the cottage kitchen (5:00 AM) is up before the barn.
   - at: "29:15"
@@ -118,12 +106,6 @@ weekend:
       stalls: dim
       coop: {look: nightlight, color: [255, 70, 0, 60]}
 
-  - at: "19:30"
-    name: the moon is up, the owl wakes in the silo
-    fade: 20
-    rooms:
-      silo: moonlight
-
   - at: "21:30"
     name: the sleigh comes home, the horse gets a rubdown
     fade: 6
@@ -141,12 +123,6 @@ weekend:
     fade: 12
     rooms:
       stalls: off
-
-  - at: "23:30"
-    name: the owl flies out to hunt
-    fade: 20
-    rooms:
-      silo: off
 
   # The cows don't know it's the weekend. Half an hour later is all he gets.
   - at: "29:30"
@@ -222,11 +198,11 @@ dates:
       # Santa's stop, village story part 4, "The farm": 12:00:00 to 12:00:35 AM (VILLAGE_STORY.md timetable).
       # He lands on the roof and never goes inside, so there is no red and gold in the barn: only the animals.
       - at: "24:00:00"
-        name: Santa lands on the barn roof, the owl in the silo sees him first
+        name: Santa lands on the barn roof, one cow lifts her head
         santa: true
         fade: 2
         rooms:
-          silo: {look: moonlight, bri: 255}   # no chimney on the barn: the owl sees him first
+          stalls: {look: candle, bri: 60}     # no roof or silo light on the barn: the first stir is in the stalls
 
       - at: "24:00:07"
         name: the cows wake up
@@ -234,7 +210,6 @@ dates:
         fade: 3
         rooms:
           stalls: {look: candle, bri: 200}
-          silo: {look: moonlight, bri: 120}
 
       - at: "24:00:14"
         name: the rooster wants to crow
@@ -264,7 +239,6 @@ dates:
         rooms:
           stalls: {look: candle, bri: 120}
           coop: {look: lamp, bri: 70, color: [255, 70, 0, 60]}
-          silo: off
 
       # Village story part 12, "Goodnight": the soft glow every building keeps for the rest of the night.
       - at: "24:05:05"
@@ -317,12 +291,6 @@ dates:
           stalls: {look: lamp, bri: 60}
           coop: {look: nightlight, color: [255, 70, 0, 60]}
 
-      - at: "19:30"
-        name: the moon is up, the owl wakes in the silo
-        fade: 20
-        rooms:
-          silo: moonlight
-
       - at: "21:30"
         name: home, full of pie, last rounds
         rooms:
@@ -333,12 +301,6 @@ dates:
         fade: 12
         rooms:
           stalls: off
-
-      - at: "22:00"
-        name: the owl flies out to hunt
-        fade: 20
-        rooms:
-          silo: off
 
       - at: "29:15"
         name: the baker's window is already lit when the farmer crosses the yard
@@ -388,12 +350,6 @@ dates:
           stalls: dim
           coop: {look: nightlight, color: [255, 70, 0, 60]}
 
-      - at: "19:30"
-        name: the moon is up, the owl wakes in the silo
-        fade: 20
-        rooms:
-          silo: moonlight
-
       - at: "20:30"
         name: last rounds, he says he'll stay up this year
         rooms:
@@ -419,7 +375,6 @@ dates:
         rooms:
           stalls: bright
           coop: bright
-          silo: bright
 
       - at: "24:02"
         name: settling the animals after the noise
@@ -427,19 +382,12 @@ dates:
         rooms:
           stalls: warm
           coop: {look: nightlight, color: [255, 70, 0, 60]}
-          silo: moonlight
 
       - at: "24:20"
         name: lantern out, very late for a farmer
         fade: 12
         rooms:
           stalls: off
-
-      - at: "24:45"
-        name: the owl flies out to hunt
-        fade: 20
-        rooms:
-          silo: off
 
       - at: "29:30"
         name: morning milking, a little late and very sleepy
